@@ -9,7 +9,7 @@ import { FiArrowUpRight } from "react-icons/fi";
 export const ExperienceSection: React.FC = () => {
   // Show key professional, venture, and event roles
   const displayExperiences = experiencesData.filter(
-    (e) => e.type !== "Education" || e.featured
+    (e) => e.type !== "Education"
   );
 
   return (
