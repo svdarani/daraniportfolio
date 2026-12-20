@@ -7,9 +7,8 @@ import { achievementsData } from "@/data/achievements";
 import { FiArrowLeft, FiAward } from "react-icons/fi";
 
 export const metadata: Metadata = {
-  title: "Achievements & Milestones | Darani Viswanathan",
-  description:
-    "Documented achievements, hackathon awards, leadership mentorship, and technical certifications of Darani Viswanathan.",
+  title: "Certifications | Darani Viswanathan",
+  description: "Certifications of Darani Viswanathan.",
 };
 
 export default function AchievementsPage() {
@@ -34,14 +33,11 @@ export default function AchievementsPage() {
       <main className="container mx-auto px-6 py-12 max-w-5xl">
         <div className="mb-14">
           <p className="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
-            DOCUMENTED RECOGNITION
+            CERTIFICATIONS
           </p>
           <h1 className="text-4xl md:text-6xl font-light tracking-tight mb-4 text-neutral-900 dark:text-white">
-            Achievements &amp; Certifications
+            Certifications
           </h1>
-          <p className="text-neutral-600 dark:text-gray-400 text-sm md:text-base max-w-2xl font-light leading-relaxed">
-            Documented awards, mentorship honors under distinguished leaders, and technical trainings.
-          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

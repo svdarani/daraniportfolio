@@ -12,7 +12,6 @@ import {
   FiMapPin,
   FiGithub,
   FiLinkedin,
-  FiInstagram,
   FiCheckCircle,
   FiAlertCircle,
 } from "react-icons/fi";
@@ -181,18 +180,6 @@ export default function ContactPage() {
                     aria-label="LinkedIn profile"
                   >
                     <FiLinkedin className="w-5 h-5" />
-                  </motion.a>
-                  <motion.a
-                    href={socialsData.links.find((l) => l.platform === "Instagram")?.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ scale: 1.1, y: -2 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                    data-cursor="LINK"
-                    className="w-10 h-10 rounded-xl bg-white dark:bg-[#0a0a0a] border border-neutral-200 dark:border-white/10 flex items-center justify-center text-neutral-600 hover:text-black hover:border-black/40 dark:text-neutral-400 dark:hover:text-white dark:hover:border-white/40 transition-colors shadow-xs"
-                    aria-label="Instagram profile"
-                  >
-                    <FiInstagram className="w-5 h-5" />
                   </motion.a>
                 </div>
               </div>

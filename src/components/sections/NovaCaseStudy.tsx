@@ -9,72 +9,38 @@ import { FiAlertCircle, FiActivity, FiCheckCircle, FiAward } from "react-icons/f
 
 const caseStudies = [
   {
-    id: "artza-designs",
-    slug: "artza-designs",
-    badge: "CREATIVE VENTURE",
-    title: "ArtZa Designs — Creative Branding & Venture Identity",
+    id: "saas-connect-2025",
+    slug: "saas-connect-2025",
+    badge: "EVENT BRANDING",
+    title: "SaaS.Connect 2025 — Event Branding & Graphic Design",
     summary:
-      "A creative design venture founded to bridge strategic brand thinking with high-impact visual design, posters, and digital communication.",
-    image: "/images/project/artza-designs.svg",
+      "Designed event branding materials, promotional posters, social media creatives, and marketing assets to support event promotions and audience engagement.",
+    image: "/images/project/event-branding.svg",
     problem:
-      "Early-stage startups and small creators often struggle with disjointed visual communication, weak typography, and inconsistent assets, which directly damages market perception and trust.",
+      "Supporting event promotions and audience engagement with consistent event branding.",
     process:
-      "Audited client brand goals, structured typographic and color guidelines, designed modular poster/social media templates, and tested visual recall across audiences.",
+      "Designed event branding materials, promotional posters, social media creatives, and marketing assets.",
     solution:
-      "Built a unified visual identity framework and social media design kit that allowed rapid, consistent production of branded digital collaterals.",
+      "Maintained consistent branding across event-related visual communication and creative design activities.",
     result:
-      "Crafted 800+ creative assets, gained 2K+ followers across creative channels, and delivered visual branding support for startup initiatives.",
+      "Contributed to visual communication and creative design activities, maintaining consistent branding across event-related materials.",
   },
   {
-    id: "namma-stay",
-    slug: "namma-stay",
-    badge: "STARTUP CONCEPT",
-    title: "Namma Stay — Accommodation Discovery & UX Concept",
+    id: "the-next-startup-summit-2026",
+    slug: "the-next-startup-summit-2026",
+    badge: "EVENT BRANDING",
+    title: "The NEXT Startup Summit 2026 — Event Branding & Creative Design",
     summary:
-      "A rental discovery platform concept designed to eliminate broker friction, unverified properties, and hidden fees for students and young professionals.",
-    image: "/images/project/namma-stay.svg",
+      "Contributed to website design and content presentation, helping create an engaging and user-friendly digital experience for the startup summit.",
+    image: "/images/project/event-branding.svg",
     problem:
-      "Students moving to university towns face opaque rental listings, unreliable brokers, inaccurate photos, and unexpected markups with zero transparency.",
+      "Creating an engaging and user-friendly digital experience and consistent identity for the startup summit.",
     process:
-      "Conducted student interviews, mapped tenant discovery journeys, created low-fidelity wireframes in Figma, and developed interactive high-fidelity prototypes.",
+      "Worked on website design, content presentation, sponsorship-related creative materials, and event promotions.",
     solution:
-      "Designed a clean 3-step search flow with verified owner badges, transparent fee breakdowns, and neighborhood campus proximity filters.",
+      "Aligned digital presentation and visual content to support the startup summit.",
     result:
-      "Produced comprehensive UI/UX wireframes, interactive user flows, and startup pitch deck materials for concept validation.",
-  },
-  {
-    id: "resq-helmet",
-    slug: "resq-helmet",
-    badge: "AI / IOT CONCEPT",
-    title: "ResQ Helmet — Smart Accident Detection & Alert Flow",
-    summary:
-      "An IoT and road safety concept exploring automated crash impact detection, GPS coordinate logging, and emergency escalation workflows.",
-    image: "/images/project/resq-helmet.svg",
-    problem:
-      "Critical delays during the 'golden hour' occur when two-wheeler riders encounter accidents in remote locations without immediate emergency assistance.",
-    process:
-      "Defined accelerometer impact thresholds, designed GPS logging architecture, formulated emergency contact SMS/call sequences, and mocked companion app screens.",
-    solution:
-      "Engineered an automated emergency alert pipeline with a 60-second false-alarm cancellation window to prevent false triggers.",
-    result:
-      "Complete sensor workflow diagrams, data architecture models, and mobile dashboard UI concepts developed for academic and technical presentation.",
-  },
-  {
-    id: "ai-drug-detection",
-    slug: "ai-drug-detection",
-    badge: "AI & COMPUTER VISION",
-    title: "AI Drug Detection — Packaging Anomaly Screening Concept",
-    summary:
-      "An exploratory AI concept examining computer vision techniques for identifying subtle counterfeit anomalies in pharmaceutical packaging.",
-    image: "/images/project/ai-drug-detection.svg",
-    problem:
-      "Manual visual inspection of pharmaceutical packaging for counterfeit anomalies is slow and error-prone across high-volume distribution channels.",
-    process:
-      "Researched packaging print standards, tested contour matching and histogram analysis in Python/OpenCV, and mocked operator screening interfaces.",
-    solution:
-      "Formulated a dual-stage vision pipeline checking contour alignment and texture histograms against verified authentic packaging references.",
-    result:
-      "Prototyped image feature extraction scripts in Python and designed an operator inspection dashboard UI mockup.",
+      "Worked on sponsorship-related creative materials, event promotions, and visual content to maintain a consistent event identity.",
   },
 ];
 

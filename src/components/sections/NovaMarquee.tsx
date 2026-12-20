@@ -3,15 +3,13 @@
 import React from "react";
 
 const ecosystems = [
-  { name: "ArtZa Designs", role: "Creative Venture" },
-  { name: "Aakam Shine Incubation", role: "Design Contributor" },
-  { name: "StartNet Ventures", role: "Design Intern" },
-  { name: "SaaS.Connect 2025", role: "Event Design" },
-  { name: "The NEXT Connect", role: "Branding Associate" },
-  { name: "StartupTN Spark", role: "Hackathon Winner" },
-  { name: "Sri Shanmugha College", role: "AI & DS Student" },
-  { name: "Namma Stay", role: "Startup Concept" },
-  { name: "ResQ Helmet", role: "IoT Concept" },
+  { name: "Aakam Shine Incubation Centre", role: "UI/UX & Branding Intern" },
+  { name: "Aakam360 Venture Studio", role: "Venture Branding & Design Intern" },
+  { name: "StartNet Ventures Pvt. Ltd.", role: "Graphic Designer Intern" },
+  { name: "Artza Designs", role: "Design Strategist & Founder" },
+  { name: "SaaS.Connect 2025", role: "Event Branding & Graphic Design" },
+  { name: "The NEXT Startup Summit 2026", role: "Event Branding & Creative Design" },
+  { name: "Sri Shanmugha College of Engineering and Technology", role: "B.Tech., AI & DS" },
 ];
 
 export const NovaMarquee: React.FC = () => {

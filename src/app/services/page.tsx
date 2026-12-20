@@ -41,7 +41,7 @@ const servicesList = [
       "Promotional Assets & Print Collaterals",
       "Visual Campaign Design",
     ],
-    tools: ["Canva", "Adobe Photoshop", "CorelDRAW"],
+    tools: ["Canva", "Adobe Photoshop", "Affinity"],
   },
   {
     number: "03",
@@ -82,7 +82,7 @@ const servicesList = [
 const faqs = [
   {
     q: "What tools do you actively use for design and development?",
-    a: "For UI/UX and interface prototyping, I primarily work in Figma. For graphic design, posters, and visual communication, I use Canva, Adobe Photoshop, and CorelDRAW. For web development, I build with Next.js, React, TypeScript, and Tailwind CSS.",
+    a: "For design and prototyping, I use Figma, Canva, Adobe Photoshop, and Affinity. For development, I work with Java, Python, HTML5, CSS3, React.js, Node.js, SQL, Firebase, GitHub, and VS Code.",
   },
   {
     q: "How does the project collaboration process work?",

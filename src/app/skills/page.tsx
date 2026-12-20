@@ -23,9 +23,10 @@ const Skills = () => {
           Technical Skills &amp; Design Competencies - Darani Viswanathan
         </h1>
         <p>
-          Explore Darani Viswanathan&apos;s technical skills in Artificial Intelligence,
-          Data Science, Machine Learning, Python, Java, C, React, Next.js, and design tools
-          including Figma, Canva, Adobe Photoshop, and CorelDRAW.
+          Languages &amp; Frameworks: Java, Python, HTML5, CSS3, React.js, Node.js.
+          Databases: SQL, Firebase.
+          Tools &amp; Platforms: Figma, Canva, Adobe Photoshop, Affinity, GitHub, VS Code.
+          Soft Skills: Creativity, Time Management, Problem-Solving, Communication, Adaptability, Team Collaboration.
         </p>
       </div>
 

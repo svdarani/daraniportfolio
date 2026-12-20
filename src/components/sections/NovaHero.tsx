@@ -93,7 +93,7 @@ export const NovaHero: React.FC = () => {
           {/* Identity Pill Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/35 bg-white/10 backdrop-blur-md text-white text-[11px] xl:text-xs font-modernist tracking-wide select-none shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Darani Viswanathan — Creative Technologist</span>
+            <span>Darani Viswanathan — Graphic Designer &amp; Front-end Developer</span>
           </div>
         </div>
 
@@ -103,7 +103,7 @@ export const NovaHero: React.FC = () => {
         {/* ----------------------------------------------------------------------- */}
         <div className="absolute top-[31.8%] left-[5.2%] z-30 max-w-[34%]">
           <h1 className="font-debata text-[38px] xl:text-[46px] 2xl:text-[54px] font-extrabold text-white leading-[1.02] tracking-[-0.035em] drop-shadow-[0_2px_14px_rgba(0,0,0,0.25)] select-none">
-            Creative<br />
+            Graphic<br />
             Designer &amp;<br />
             Developer
           </h1>
@@ -143,24 +143,24 @@ export const NovaHero: React.FC = () => {
             className="bg-white rounded-2xl px-4 py-2.5 xl:py-3 shadow-[0_12px_32px_rgba(0,0,0,0.12)] border border-white/80 min-w-[105px] xl:min-w-[118px]"
           >
             <div className="text-xl xl:text-2xl font-debata font-extrabold text-[#FF8500] leading-none mb-1">
-              2+ Yrs
+              20+ Mo
             </div>
             <div className="text-[11px] xl:text-xs font-modernist font-semibold text-neutral-800 leading-tight">
               Experience
             </div>
           </motion.div>
 
-          {/* Card 2: Creative Output */}
+          {/* Card 2: UI Screens */}
           <motion.div
             whileHover={{ y: -3 }}
             transition={{ type: "spring", stiffness: 350, damping: 25 }}
             className="bg-white rounded-2xl px-4 py-2.5 xl:py-3 shadow-[0_12px_32px_rgba(0,0,0,0.12)] border border-white/80 min-w-[125px] xl:min-w-[140px]"
           >
             <div className="text-xl xl:text-2xl font-debata font-extrabold text-neutral-950 leading-none mb-1">
-              100%
+              20+
             </div>
             <div className="text-[11px] xl:text-xs font-modernist font-semibold text-neutral-800 leading-tight">
-              Creative Output
+              UI Screens
             </div>
           </motion.div>
         </div>
@@ -266,18 +266,14 @@ export const NovaHero: React.FC = () => {
               OVERVIEW
             </div>
             <h2 className="font-debata text-base xl:text-[20px] 2xl:text-[22px] font-bold text-neutral-950 leading-[1.26] tracking-tight mb-2">
-              Hey there, I&apos;m{" "}
-              <span className="text-[#FF4B0A] underline decoration-[#FF4B0A]/30 underline-offset-4">
-                Darani
-              </span>
-              . I combine{" "}
-              <span className="text-[#FF4B0A]">creative design</span>,{" "}
-              <span className="text-[#FF4B0A]">frontend engineering</span>, and{" "}
-              <span className="text-[#FF4B0A]">artificial intelligence</span> to transform ideas
-              into functional digital products. Ready to build something extraordinary?
+              Third-year B.Tech student in{" "}
+              <span className="text-[#FF4B0A]">Artificial Intelligence &amp; Data Science</span>{" "}
+              with <span className="text-[#FF4B0A]">20+ months</span> of hands-on experience across{" "}
+              <span className="text-[#FF4B0A]">graphic design</span>,{" "}
+              <span className="text-[#FF4B0A]">UI/UX design</span>, web development, and branding.
             </h2>
             <p className="text-[10px] xl:text-[11px] font-mono text-neutral-400 tracking-wider">
-              Aesthetics. Code. Measurable Impact.
+              Graphic Designer | Front-end Developer | AI &amp; Data Science (2028)
             </p>
           </div>
 
@@ -303,28 +299,25 @@ export const NovaHero: React.FC = () => {
                   <span className="font-debata font-bold text-xs xl:text-sm text-neutral-950 truncate">
                     Darani Viswanathan
                   </span>
-                  <span className="px-1.5 py-0.2 rounded bg-black text-white text-[8px] xl:text-[9px] font-bold tracking-wider">
-                    VERIFIED
-                  </span>
                 </div>
                 <p className="text-[10px] xl:text-[11px] font-modernist text-neutral-500 truncate">
-                  Founder, ArtZa Designs · Aakam Shine Contributor
+                  Design Strategist &amp; Founder, Artza Designs
                 </p>
               </div>
             </div>
 
-            <p className="font-debata text-xs xl:text-[13px] font-medium text-neutral-900 leading-snug italic mb-2">
-              &ldquo;Combining aesthetic perfection with functional frontend code and artificial intelligence.&rdquo;
+            <p className="font-debata text-xs xl:text-[13px] font-medium text-neutral-900 leading-snug mb-2">
+              B.Tech., Artificial Intelligence and Data Science · CGPA: 7.9 (2024 – 2028)
             </p>
 
             <div className="pt-2 border-t border-neutral-200/70 flex flex-col gap-1 text-[10px] xl:text-[11px] font-modernist text-neutral-600">
               <div className="flex items-center gap-1.5">
                 <FiCheckCircle className="w-3 h-3 text-[#FF4B0A] flex-shrink-0" />
-                <span>2+ Years Hands-on Creative Design Experience</span>
+                <span>20+ Months Hands-on Experience</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <FiCheckCircle className="w-3 h-3 text-[#FF4B0A] flex-shrink-0" />
-                <span>Founder of ArtZa Designs Venture</span>
+                <span>Design Strategist &amp; Founder, Artza Designs</span>
               </div>
             </div>
 
@@ -447,7 +440,7 @@ export const NovaHero: React.FC = () => {
         {/* Middle Headline, Buttons & Stats for Mobile */}
         <div className="p-5 bg-gradient-to-b from-[#8F1D00] to-[#550A00] text-white flex flex-col gap-4">
           <h1 className="font-debata text-3xl font-extrabold text-white leading-[1.04] tracking-tight">
-            Creative<br />
+            Graphic<br />
             Designer &amp;<br />
             Developer
           </h1>
@@ -471,7 +464,7 @@ export const NovaHero: React.FC = () => {
           <div className="flex items-center gap-3 pt-2">
             <div className="bg-white rounded-xl p-3 min-w-[100px] text-neutral-950 shadow-sm">
               <div className="text-xl font-debata font-extrabold text-[#FF8500] leading-none mb-0.5">
-                2+ Yrs
+                20+ Mo
               </div>
               <div className="text-[11px] font-medium text-neutral-700">
                 Experience
@@ -480,10 +473,10 @@ export const NovaHero: React.FC = () => {
 
             <div className="bg-white rounded-xl p-3 min-w-[110px] text-neutral-950 shadow-sm">
               <div className="text-xl font-debata font-extrabold text-neutral-950 leading-none mb-0.5">
-                100%
+                20+
               </div>
               <div className="text-[11px] font-medium text-neutral-700">
-                Creative Output
+                UI Screens
               </div>
             </div>
           </div>
@@ -514,15 +507,14 @@ export const NovaHero: React.FC = () => {
               OVERVIEW
             </div>
             <h2 className="font-debata text-base sm:text-lg font-bold text-neutral-950 leading-snug mb-2">
-              Hey there, I&apos;m{" "}
-              <span className="text-[#FF4B0A]">Darani</span>. I combine{" "}
-              <span className="text-[#FF4B0A]">creative design</span>,{" "}
-              <span className="text-[#FF4B0A]">frontend engineering</span>, and{" "}
-              <span className="text-[#FF4B0A]">artificial intelligence</span> to transform ideas
-              into functional digital products. Ready to build something extraordinary?
+              Third-year B.Tech student in{" "}
+              <span className="text-[#FF4B0A]">Artificial Intelligence &amp; Data Science</span>{" "}
+              with <span className="text-[#FF4B0A]">20+ months</span> of hands-on experience across{" "}
+              <span className="text-[#FF4B0A]">graphic design</span>,{" "}
+              <span className="text-[#FF4B0A]">UI/UX design</span>, web development, and branding.
             </h2>
             <p className="text-[10px] font-mono text-neutral-400 tracking-wider">
-              Aesthetics. Code. Measurable Impact.
+              Graphic Designer | Front-end Developer | AI &amp; Data Science (2028)
             </p>
           </div>
 
@@ -541,28 +533,25 @@ export const NovaHero: React.FC = () => {
                   <span className="font-debata font-bold text-xs text-neutral-950">
                     Darani Viswanathan
                   </span>
-                  <span className="px-1.5 py-0.2 rounded bg-black text-white text-[8px] font-bold">
-                    VERIFIED
-                  </span>
                 </div>
                 <p className="text-[10px] text-neutral-500">
-                  Founder, ArtZa Designs · Aakam Shine Contributor
+                  Design Strategist &amp; Founder, Artza Designs
                 </p>
               </div>
             </div>
 
-            <p className="font-debata text-xs font-medium text-neutral-800 italic mb-2">
-              &ldquo;Combining aesthetic perfection with functional frontend code and artificial intelligence.&rdquo;
+            <p className="font-debata text-xs font-medium text-neutral-800 mb-2">
+              B.Tech., Artificial Intelligence and Data Science · CGPA: 7.9 (2024 – 2028)
             </p>
 
             <div className="pt-2 border-t border-neutral-200/70 flex flex-col gap-1 text-[10px] text-neutral-600">
               <div className="flex items-center gap-1">
                 <FiCheckCircle className="w-3 h-3 text-[#FF4B0A]" />
-                <span>2+ Years Hands-on Creative Design Experience</span>
+                <span>20+ Months Hands-on Experience</span>
               </div>
               <div className="flex items-center gap-1">
                 <FiCheckCircle className="w-3 h-3 text-[#FF4B0A]" />
-                <span>Founder of ArtZa Designs Venture</span>
+                <span>Design Strategist &amp; Founder, Artza Designs</span>
               </div>
             </div>
 

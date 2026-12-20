@@ -55,17 +55,17 @@ export default function GetToKnow() {
             {
               number: "01",
               title: "UI/UX & Design",
-              text: "From brand identities and social media campaigns to intuitive digital prototypes. I craft visual storytelling with Figma, Photoshop, Canva, and CorelDRAW to communicate concepts with clarity and impact.",
+              text: "Figma, Canva, Adobe Photoshop, and Affinity for UI/UX design, branding, and promotional creatives.",
             },
             {
               number: "02",
-              title: "Creative Development",
-              text: "Engineering fast, modern web interfaces with React, Next.js, and Tailwind CSS. Bridging visual aesthetics with structured component logic and smooth micro-interactions.",
+              title: "Languages & Frameworks",
+              text: "Java, Python, HTML5, CSS3, React.js, and Node.js with SQL and Firebase databases.",
             },
             {
               number: "03",
-              title: "AI & Data Science",
-              text: "Developing machine learning concepts, NLP text classification pipelines, and data processing workflows using Python. Grounding modern technology in structured analytical problem-solving.",
+              title: "Soft Skills",
+              text: "Creativity, Time Management, Problem-Solving, Communication, Adaptability, and Team Collaboration.",
             },
           ].map((item, index) => (
             <motion.div

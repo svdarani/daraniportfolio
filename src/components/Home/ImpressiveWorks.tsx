@@ -165,43 +165,16 @@ export const ImpressiveWorks: React.FC = () => {
                 </span>
                 <div className="flex flex-wrap items-center gap-x-6 sm:gap-x-8 gap-y-3">
                   <a
-                    href="https://www.instagram.com/dextro_kiddo/"
+                    href="https://in.linkedin.com/in/darani-viswanathan"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-modernist font-semibold uppercase tracking-wider text-white hover:text-neutral-400 transition-colors"
                   >
-                    <span>INSTAGRAM</span>
+                    <span>LINKEDIN</span>
                     <FiArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                   <a
-                    href="https://www.behance.net"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-modernist font-semibold uppercase tracking-wider text-white hover:text-neutral-400 transition-colors"
-                  >
-                    <span>BEHANCE</span>
-                    <FiArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                  <a
-                    href="https://twitter.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-modernist font-semibold uppercase tracking-wider text-white hover:text-neutral-400 transition-colors"
-                  >
-                    <span>TWITTER</span>
-                    <FiArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                  <a
-                    href="https://dribbble.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-modernist font-semibold uppercase tracking-wider text-white hover:text-neutral-400 transition-colors"
-                  >
-                    <span>DRIBBBLE</span>
-                    <FiArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                  <a
-                    href="https://github.com/darani-sv"
+                    href="https://github.com/svdarani"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-modernist font-semibold uppercase tracking-wider text-white hover:text-neutral-400 transition-colors"

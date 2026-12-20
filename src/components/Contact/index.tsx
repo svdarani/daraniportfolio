@@ -39,11 +39,11 @@ const Index: React.FC = () => {
             <div>
               <span>
                 <h3>Email</h3>
-                <p>help.artdesigns@gmail.com</p>
+                <p>svdarani21@gmail.com</p>
               </span>
               <span>
                 <h3>Location</h3>
-                <p>Tamil Nadu, India</p>
+                <p>Pallipalayam, Namakkal Dt, TamilNadu.</p>
               </span>
             </div>
           </div>

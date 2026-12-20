@@ -10,34 +10,29 @@ export const socialsData: {
   email: string;
   phone: string;
   location: string;
+  portfolioUrl: string;
   githubUsername: string;
   links: SocialLink[];
 } = {
-  email: "help.artdesigns@gmail.com",
-  phone: "+91 76391 11957",
-  location: "Tamil Nadu, India",
-  githubUsername: "darani-sv",
+  email: "svdarani21@gmail.com",
+  phone: "+91 7639 111 957",
+  location: "Pallipalayam, Namakkal Dt, TamilNadu.",
+  portfolioUrl: "https://darani-portfolio.vercel.app/",
+  githubUsername: "svdarani",
   links: [
     {
       platform: "GitHub",
-      url: "https://github.com/darani-sv",
-      username: "darani-sv",
-      description: "Explore my development projects, experiments, and code.",
+      url: "https://github.com/svdarani",
+      username: "svdarani",
+      description: "GitHub profile of Darani Viswanathan.",
       ariaLabel: "Visit Darani Viswanathan's GitHub profile",
     },
     {
       platform: "LinkedIn",
-      url: "https://www.linkedin.com/in/darani-s-v-79659b28b/",
-      username: "darani-s-v",
-      description: "Connect with me professionally and follow my journey in technology, design, and startups.",
+      url: "https://in.linkedin.com/in/darani-viswanathan",
+      username: "darani-viswanathan",
+      description: "LinkedIn profile of Darani Viswanathan.",
       ariaLabel: "Visit Darani Viswanathan's LinkedIn profile",
-    },
-    {
-      platform: "Instagram",
-      url: "https://www.instagram.com/dextro_kiddo/",
-      username: "@dextro_kiddo",
-      description: "Follow my creative work, designs, and visual projects.",
-      ariaLabel: "Visit Darani Viswanathan's Instagram profile",
     },
   ],
 };

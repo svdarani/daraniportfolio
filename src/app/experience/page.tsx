@@ -12,8 +12,8 @@ import { FiArrowUpRight, FiCheckCircle } from "react-icons/fi";
 const filterTabs = [
   "All",
   "Professional Roles",
-  "Academics",
-  "Honors & Awards",
+  "Education",
+  "Certifications",
 ];
 
 export default function ExperiencePage() {
@@ -22,7 +22,7 @@ export default function ExperiencePage() {
   const filteredExperiences = experiencesData.filter((item) => {
     if (activeTab === "All") return true;
     if (activeTab === "Professional Roles") return item.type !== "Education";
-    if (activeTab === "Academics") return item.type === "Education";
+    if (activeTab === "Education") return item.type === "Education";
     return false;
   });
 
@@ -44,7 +44,7 @@ export default function ExperiencePage() {
           </h1>
 
           <p className="font-modernist text-base sm:text-xl text-neutral-600 dark:text-neutral-400 max-w-3xl font-normal leading-relaxed">
-            A comprehensive record of my design internships, venture founding, startup incubation engagements, and academic training.
+            Professional experience, education, and certifications.
           </p>
         </div>
 
@@ -76,8 +76,8 @@ export default function ExperiencePage() {
           })}
         </div>
 
-        {/* Experience List matching Reference Image */}
-        {(activeTab === "All" || activeTab === "Professional Roles" || activeTab === "Academics") && (
+        {/* Experience List */}
+        {(activeTab === "All" || activeTab === "Professional Roles" || activeTab === "Education") && (
           <div className="border-t border-neutral-300/80 dark:border-white/10 mb-20 sm:mb-28">
             <AnimatePresence mode="popLayout">
               {filteredExperiences.map((item, idx) => (
@@ -139,16 +139,13 @@ export default function ExperiencePage() {
           </div>
         )}
 
-        {/* Honors & Achievements Section */}
-        {(activeTab === "All" || activeTab === "Honors & Awards") && (
+        {/* Certifications Section */}
+        {(activeTab === "All" || activeTab === "Certifications") && (
           <section className="mb-24 sm:mb-32">
             <div className="mb-10">
               <h2 className="font-debata text-3xl sm:text-5xl font-bold tracking-tight text-neutral-950 dark:text-white mb-3">
-                Honors &amp; Recognitions.
+                Certifications.
               </h2>
-              <p className="font-modernist text-sm sm:text-base text-neutral-500 dark:text-neutral-400">
-                Verified hackathon accomplishments, student leadership, and professional certifications.
-              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

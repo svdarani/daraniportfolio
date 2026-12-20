@@ -16,52 +16,22 @@ interface DesignItem {
 
 const designGallery: DesignItem[] = [
   {
-    id: "artza-brand",
-    title: "ArtZa Designs Visual Identity",
-    category: "BRANDING",
-    role: "Brand Identity & Guideline",
-    image: "/images/project/artza-designs.svg",
-    description: "Complete visual identity, palette curation, and typographic system for creative services.",
-  },
-  {
-    id: "artza-frames-ui",
-    title: "ArtZa Frames Custom Framing Flow",
-    category: "UI/UX",
-    role: "Product Flow & Interactive UI",
-    image: "/images/project/artza-frames.svg",
-    description: "Step-by-step personalized frame selection and live mockup visualization interface.",
-  },
-  {
-    id: "namma-stay-app",
-    title: "Namma Stay Rental Platform",
-    category: "STARTUPS",
-    role: "Stay-Tech Mobile & Web UI",
-    image: "/images/project/namma-stay.svg",
-    description: "Zero-brokerage rental discovery experience designed for university students and relocating youth.",
-  },
-  {
-    id: "aakam-incubation-event",
-    title: "Aakam Shine Incubation Summit Collateral",
+    id: "saas-connect-2025",
+    title: "SaaS.Connect 2025",
     category: "GRAPHIC DESIGN",
-    role: "Event Creatives & Stage Signage",
-    image: "/images/project/artza-designs.svg",
-    description: "Marketing posters, stage banners, and digital creatives for state incubation programs.",
+    role: "Event Branding & Graphic Design",
+    image: "/images/project/event-branding.svg",
+    description:
+      "Designed event branding materials, promotional posters, social media creatives, and marketing assets to support event promotions and audience engagement.",
   },
   {
-    id: "carlic-mobile-design",
-    title: "Carlic Mobility & Food Delivery",
-    category: "UI/UX",
-    role: "User Journey & Mobile Wireframes",
-    image: "/images/project/carlic.png",
-    description: "End-to-end Figma UI/UX prototype optimizing dual booking workflows.",
-  },
-  {
-    id: "social-campaigns",
-    title: "Venture Studio Social Campaigns",
-    category: "SOCIAL MEDIA",
-    role: "Digital Content & Posters",
-    image: "/images/project/artza-designs.svg",
-    description: "High-engagement social media creatives tailored for Instagram and LinkedIn audiences.",
+    id: "next-startup-summit-2026",
+    title: "The NEXT Startup Summit 2026",
+    category: "STARTUPS",
+    role: "Event Branding & Creative Design",
+    image: "/images/project/event-branding.svg",
+    description:
+      "Contributed to website design and content presentation, helping create an engaging and user-friendly digital experience for the startup summit.",
   },
 ];
 

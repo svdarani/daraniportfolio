@@ -15,32 +15,33 @@ export interface Profile {
     location: string;
     currentYear: string;
     period: string;
+    cgpa: string;
   };
 }
 
 export const profileData: Profile = {
   name: "Darani Viswanathan",
-  alternateName: "Darani S V",
-  tamilName: "தரணி ச.வி",
-  headline: "AI & Data Science Student",
+  alternateName: "DARANI VISWANATHAN",
+  tamilName: "Darani Viswanathan",
+  headline: "Graphic Designer | Front-end Developer | AI & Data Science Graduate (2028)",
   supportingRoles: [
-    "Creative Developer",
-    "UI/UX Designer",
     "Graphic Designer",
-    "Digital Creator",
+    "Front-end Developer",
+    "AI & Data Science Graduate (2028)",
   ],
-  positioning: "AI & Data Science × Design × Technology",
+  positioning: "Graphic Designer · Front-end Developer · AI & Data Science (2028)",
   shortBio:
-    "I’m an AI & Data Science student with a strong interest in programming, design, UI/UX, and startup ecosystems. I enjoy working at the intersection of technology and creativity, turning ideas into clear, user-focused solutions.",
+    "Third-year B.Tech student in Artificial Intelligence & Data Science with 20+ months of hands-on experience across graphic design, UI/UX design, web development, and branding.",
   longBio:
-    "I’m Darani Viswanathan, an Artificial Intelligence & Data Science student who enjoys combining technology, creativity, and visual communication. My interests span programming, UI/UX design, graphic design, artificial intelligence, data science, and startup ecosystems. Alongside academics, I work on real-world design and digital projects, explore modern web technologies, and contribute to startup and incubation activities. I enjoy transforming ideas into practical digital experiences that are simple, visually engaging, and useful.",
+    "Third-year B.Tech student in Artificial Intelligence & Data Science with 20+ months of hands-on experience across graphic design, UI/UX design, web development, and branding. Skilled in creating responsive websites, designing user-friendly interfaces, and developing creative digital solutions using modern design and development tools. Experienced in working on real-world projects, collaborating with teams, and managing multiple tasks effectively. A quick learner and motivated individual with strong problem-solving, communication, and creative thinking skills. Actively seeking opportunities to apply technical knowledge, gain industry experience, and contribute to innovative projects.",
   education: {
-    degree: "B.Tech",
-    field: "Artificial Intelligence & Data Science",
+    degree: "B.Tech.",
+    field: "Artificial Intelligence and Data Science",
     institution: "Sri Shanmugha College of Engineering and Technology",
-    campus: "Sri Shanmugha Educational Institutions",
-    location: "Tamil Nadu, India",
+    campus: "Sri Shanmugha College of Engineering and Technology",
+    location: "Pallipalayam, Namakkal Dt, TamilNadu.",
     currentYear: "3rd Year",
-    period: "2023 — Present",
+    period: "2024 – 2028 (Expected)",
+    cgpa: "7.9",
   },
 };

@@ -544,7 +544,7 @@ export const HomeWorkSection: React.FC = () => {
         {/* Bottom Explore All Link */}
         <div className="mt-16 sm:mt-20 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <p className="text-sm text-neutral-400 font-modernist">
-            Showing {featuredProjects.length} featured projects &amp; design concepts.
+            Showing {featuredProjects.length} projects.
           </p>
           <Link
             href="/projects"

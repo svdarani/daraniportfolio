@@ -16,12 +16,10 @@ export default function Home() {
       {/* Accessible SEO Content */}
       <div className="sr-only">
         <h1>
-          Darani Viswanathan - Creative Designer &amp; Developer | AI &amp; Data Science Student
+          Darani Viswanathan — Graphic Designer | Front-end Developer | AI &amp; Data Science Graduate (2028)
         </h1>
         <p>
-          Portfolio of Darani Viswanathan, an AI &amp; Data Science student, Creative Designer,
-          UI/UX Designer, Graphic Designer, and Developer working across branding, digital experiences,
-          and technology. Founder of ArtZa Designs.
+          Third-year B.Tech student in Artificial Intelligence &amp; Data Science with 20+ months of hands-on experience across graphic design, UI/UX design, web development, and branding.
         </p>
       </div>
 

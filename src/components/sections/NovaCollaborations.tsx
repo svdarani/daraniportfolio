@@ -6,58 +6,58 @@ import { NovaSectionHeader } from "../ui/NovaSectionHeader";
 
 const collaborations = [
   {
-    organization: "StartNet Ventures Pvt. Ltd.",
-    role: "Graphic Designer Intern",
-    period: "Jan 2025 — Apr 2025",
-    type: "Internship Engagement",
+    organization: "Aakam Shine Incubation Centre",
+    role: "UI/UX & Branding Intern",
+    period: "Nov 2025 – Jan 2026",
+    type: "Internship",
     description:
-      "Collaborated on visual communication, digital marketing creatives, and brand assets for startup venture requirements.",
-    focus: ["Digital Marketing Creatives", "Promotional Assets", "Brand Guidelines"],
+      "Designed 20+ UI screens and digital assets, including website layouts, landing pages, registration forms, and dashboard interfaces. Created 100+ promotional designs and branding materials.",
+    focus: ["UI/UX Design", "Branding", "Promotional Design"],
   },
   {
-    organization: "Aakam Shine Incubation Centre",
-    role: "UI/UX & Graphic Designer Intern",
-    period: "2024 — Present",
-    type: "Incubation Centre",
+    organization: "Aakam360 Venture Studio",
+    role: "Venture Branding & Design Intern",
+    period: "Sep 2025 – Oct 2025",
+    type: "Internship",
     description:
-      "Contributed creative design and digital communication work in a startup incubation environment supporting early founders and summit events.",
-    focus: ["Incubatee UI Concepts", "Social Media Campaigns", "Summit Creatives"],
+      "Created 30+ branding and marketing creatives for startup initiatives, venture programs, and promotional campaigns.",
+    focus: ["Branding", "Event Branding", "Social Media"],
+  },
+  {
+    organization: "StartNet Ventures Pvt. Ltd.",
+    role: "Graphic Designer Intern",
+    period: "Jan 2025 – Apr 2025",
+    type: "Internship",
+    description:
+      "Designed 50+ creative assets, including promotional posters, social media graphics, and marketing materials for digital campaigns.",
+    focus: ["Graphic Design", "Brand Identity", "Visual Communication"],
+  },
+  {
+    organization: "Artza Designs",
+    role: "Design Strategist & Founder",
+    period: "Apr 2025 – Present",
+    type: "Venture",
+    description:
+      "Led creative strategy, developed brand identities, and delivered 100+ promotional designs for client projects and digital campaigns.",
+    focus: ["Creative Strategy", "UI/UX Design", "Website Development"],
   },
   {
     organization: "SaaS.Connect 2025",
-    role: "Junior Graphic Designer",
+    role: "Event Branding & Graphic Design",
     period: "2025",
-    type: "Industry Conference",
+    type: "Project",
     description:
-      "Delivered event visual branding, social media announcements, digital banners, and presentation deck collaterals.",
-    focus: ["Event Branding", "Speaker Highlight Cards", "Stage Visuals"],
+      "Designed event branding materials, promotional posters, social media creatives, and marketing assets to support event promotions and audience engagement.",
+    focus: ["Event Branding", "Graphic Design", "Promotional Posters"],
   },
   {
-    organization: "The NEXT Startup Connect 2026",
-    role: "Graphic Designer & Branding Associate",
+    organization: "The NEXT Startup Summit 2026",
+    role: "Event Branding & Creative Design",
     period: "2026",
-    type: "Startup Summit",
+    type: "Project",
     description:
-      "Supported visual design and branding consistency across multi-channel event communication and promotional collateral.",
-    focus: ["Summit Identity", "Digital Signage", "Promotional Banners"],
-  },
-  {
-    organization: "StartupTN (Government of Tamil Nadu)",
-    role: "Startup Spark Hackathon Winner",
-    period: "2024",
-    type: "State Innovation Ecosystem",
-    description:
-      "Recognized for innovative entrepreneurial and technological problem-solving within the state-level startup competition.",
-    focus: ["Ideation & Prototyping", "Pitch Presentation", "Tech Innovation"],
-  },
-  {
-    organization: "Sri Shanmugha Educational Institutions",
-    role: "Student Ambassador & AI/DS Scholar",
-    period: "2023 — Present",
-    type: "Academic Institution",
-    description:
-      "Representing institution technical initiatives, symposiums, and bridging artificial intelligence coursework with practical design work.",
-    focus: ["Technical Symposiums", "Student Leadership", "Coursework & Labs"],
+      "Contributed to website design and content presentation, helping create an engaging and user-friendly digital experience for the startup summit.",
+    focus: ["Website Design", "Event Promotions", "Visual Content"],
   },
 ];
 

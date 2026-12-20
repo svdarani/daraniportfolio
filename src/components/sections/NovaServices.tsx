@@ -41,7 +41,7 @@ const services = [
       "Promotional Assets & Rollups",
       "Digital Campaign Visuals",
     ],
-    tools: ["Canva", "Adobe Photoshop", "CorelDRAW"],
+    tools: ["Canva", "Adobe Photoshop", "Affinity"],
     ctaText: "Explore Graphic Design",
     link: "/works?filter=Graphic Design",
   },
