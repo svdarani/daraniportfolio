@@ -3,51 +3,60 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   01. GENERAL SANS TYPOGRAPHY SYSTEM (Fontshare)
-   Primary Font: General Sans (Weights: 300, 400, 500, 600, 700)
-   Source: https://www.fontshare.com/fonts/general-sans
+   01. CHILLAX TYPOGRAPHY SYSTEM (Fontshare)
+   Primary Font: Chillax (Weights: 200, 300, 400, 500, 600, 700)
+   Source: https://www.fontshare.com/fonts/chillax
    ========================================================================== */
 
 @font-face {
-  font-family: "General Sans";
-  src: url("/fonts/general-sans/GeneralSans-Light.woff2") format("woff2"),
-       url("//cdn.fontshare.com/wf/HFTXPYOBEE22ON2ZH2TDSTBQLGERA7LU/4AOH2PGTMHZO2YX5HMTOAV52ONC3WIXE/TW4KNQIPR4LNP4I6I6C6HKQ23B2EQAU5.woff2") format("woff2");
+  font-family: "Chillax";
+  src: url("/fonts/chillax/Chillax-Extralight.woff2") format("woff2"),
+       url("//cdn.fontshare.com/wf/VPEI4URMTKIBEJ3ML5QGYTUN7QZSA7PZ/X6BNVDN4VAFADO6MXX3KIYTEI47EOMBE/DT44ALCE3XZMBI43JDI76R6HUUPFXQXV.woff2") format("woff2");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Chillax";
+  src: url("/fonts/chillax/Chillax-Light.woff2") format("woff2"),
+       url("//cdn.fontshare.com/wf/SVYQ5C47KQ7Q4A6527WD7JA6PUG6HK55/I2UFEJWWBDNRZ5HKD3V4ASSUY3YYEMOJ/JEWCW7XRBNTGIANRIQOD4DIZJG4HEHFJ.woff2") format("woff2");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "General Sans";
-  src: url("/fonts/general-sans/GeneralSans-Regular.woff2") format("woff2"),
-       url("//cdn.fontshare.com/wf/MFQT7HFGCR2L5ULQTW6YXYZXXHMPKLJ3/YWQ244D6TACUX5JBKATPOW5I5MGJ3G73/7YY3ZAAE3TRV2LANYOLXNHTPHLXVWTKH.woff2") format("woff2");
+  font-family: "Chillax";
+  src: url("/fonts/chillax/Chillax-Regular.woff2") format("woff2"),
+       url("//cdn.fontshare.com/wf/WSPWZKQM26GGKSLVGSP2CFUHUMS5BCYQ/UE3YJANJM3SE3IWT4TOMYQVMLCQ6GZGG/XESIRBQU62YFBC7YQZI6D2NT5CNZ4PPU.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "General Sans";
-  src: url("/fonts/general-sans/GeneralSans-Medium.woff2") format("woff2"),
-       url("//cdn.fontshare.com/wf/3RZHWSNONLLWJK3RLPEKUZOMM56GO4LJ/BPDRY7AHVI3MCDXXVXTQQ76H3UXA63S3/SB2OEB6IKZPRR6JT4GFJ2TFT6HBB6AZN.woff2") format("woff2");
+  font-family: "Chillax";
+  src: url("/fonts/chillax/Chillax-Medium.woff2") format("woff2"),
+       url("//cdn.fontshare.com/wf/XASL35KKT35X3ACCBCOQKKABSR6AT3FX/6MU5BWUUPHCFUHM2F3E3QPQGKXCVBUOO/WZY5PMNTII6NKOB2TTIAX7QVAWMSY2DQ.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "General Sans";
-  src: url("/fonts/general-sans/GeneralSans-Semibold.woff2") format("woff2"),
-       url("//cdn.fontshare.com/wf/K46YRH762FH3QJ25IQM3VAXAKCHEXXW4/ISLWQPUZHZF33LRIOTBMFOJL57GBGQ4B/3ZLMEXZEQPLTEPMHTQDAUXP5ZZXCZAEN.woff2") format("woff2");
+  font-family: "Chillax";
+  src: url("/fonts/chillax/Chillax-Semibold.woff2") format("woff2"),
+       url("//cdn.fontshare.com/wf/2T24MWUOKZU65SZJ33GPRGNOKE4KPOBX/T6LIXZJIPB23UDPMTIKURYWSZLXZBJ3A/THF5L6EHVL4N4NNE3GYDZNZSHABL5CH5.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "General Sans";
-  src: url("/fonts/general-sans/GeneralSans-Bold.woff2") format("woff2"),
-       url("//cdn.fontshare.com/wf/KWXO5X3YW4X7OLUMPO4X24HQJGJU7E2Q/VOWUQZS3YLP66ZHPTXAFSH6YACY4WJHT/NIQ54PVBBIWVK3PFSOIOUJSXIJ5WTNDP.woff2") format("woff2");
+  font-family: "Chillax";
+  src: url("/fonts/chillax/Chillax-Bold.woff2") format("woff2"),
+       url("//cdn.fontshare.com/wf/UM553GIXLG5E46TUH763VYPGAQ77BPQ5/NN4EI53RUGC4BO5HP5F46SYQ4WY4U4CE/T2KA2X72VGASVXFVB7QCOIFYVH5GZJTW.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -56,7 +65,7 @@
 /* Fallback local aliases for legacy classes */
 @font-face {
   font-family: "Debata";
-  src: url("/fonts/general-sans/GeneralSans-Regular.woff2") format("woff2");
+  src: url("/fonts/chillax/Chillax-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -64,16 +73,7 @@
 
 @font-face {
   font-family: "Modernist";
-  src: url("/fonts/general-sans/GeneralSans-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Modernist Mono";
-  src: url("/fonts/modernist/Sk-Modernist-Mono.woff2") format("woff2"),
-       local("JetBrains Mono");
+  src: url("/fonts/chillax/Chillax-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -81,15 +81,15 @@
 
 @layer base {
   :root {
-    /* Global Primary Font Tokens (General Sans) */
-    --font-primary: "General Sans", Arial, Helvetica, sans-serif;
+    /* Global Primary Font Tokens (Chillax) */
+    --font-primary: "Chillax", Arial, Helvetica, sans-serif;
     --font-heading: var(--font-primary);
     --font-body: var(--font-primary);
     --font-ui: var(--font-primary);
     --font-debata: var(--font-primary);
     --font-modernist: var(--font-primary);
-    --font-mono: "JetBrains Mono", monospace;
-    --font-modernist-mono: var(--font-mono);
+    --font-mono: var(--font-primary);
+    --font-modernist-mono: var(--font-primary);
 
     /* Monochrome Light Theme Palette */
     --background: 0 0% 100%;
@@ -238,19 +238,18 @@
    ========================================================================== */
 
 .font-primary,
+.font-chillax,
 .font-general-sans,
 .font-debata,
 .font-modernist,
 .font-sans,
 .font-body,
 .font-heading,
-.font-display {
-  font-family: var(--font-primary);
-}
-
+.font-display,
+.font-outfit,
 .font-modernist-mono,
 .font-mono {
-  font-family: var(--font-modernist-mono);
+  font-family: var(--font-primary);
 }
 
 /* Swiss Eyebrow Label: 12–14px, regular weight, letter-spacing */

@@ -10,16 +10,17 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-primary)", '"General Sans"', "Arial", "Helvetica", "sans-serif"],
-        primary: ["var(--font-primary)", '"General Sans"', "Arial", "Helvetica", "sans-serif"],
-        display: ["var(--font-primary)", '"General Sans"', "Arial", "Helvetica", "sans-serif"],
-        heading: ["var(--font-primary)", '"General Sans"', "Arial", "Helvetica", "sans-serif"],
-        body: ["var(--font-primary)", '"General Sans"', "Arial", "Helvetica", "sans-serif"],
-        ui: ["var(--font-primary)", '"General Sans"', "Arial", "Helvetica", "sans-serif"],
-        debata: ["var(--font-primary)", '"General Sans"', "Arial", "Helvetica", "sans-serif"],
-        modernist: ["var(--font-primary)", '"General Sans"', "Arial", "Helvetica", "sans-serif"],
-        outfit: ['"Outfit"', '"General Sans"', "Arial", "Helvetica", "sans-serif"],
-        mono: ["var(--font-mono)", '"JetBrains Mono"', "monospace"],
+        chillax: ["var(--font-primary)", '"Chillax"', "Arial", "Helvetica", "sans-serif"],
+        sans: ["var(--font-primary)", '"Chillax"', "Arial", "Helvetica", "sans-serif"],
+        primary: ["var(--font-primary)", '"Chillax"', "Arial", "Helvetica", "sans-serif"],
+        display: ["var(--font-primary)", '"Chillax"', "Arial", "Helvetica", "sans-serif"],
+        heading: ["var(--font-primary)", '"Chillax"', "Arial", "Helvetica", "sans-serif"],
+        body: ["var(--font-primary)", '"Chillax"', "Arial", "Helvetica", "sans-serif"],
+        ui: ["var(--font-primary)", '"Chillax"', "Arial", "Helvetica", "sans-serif"],
+        debata: ["var(--font-primary)", '"Chillax"', "Arial", "Helvetica", "sans-serif"],
+        modernist: ["var(--font-primary)", '"Chillax"', "Arial", "Helvetica", "sans-serif"],
+        outfit: ["var(--font-primary)", '"Chillax"', "Arial", "Helvetica", "sans-serif"],
+        mono: ["var(--font-primary)", '"Chillax"', "Arial", "Helvetica", "sans-serif"],
       },
       colors: {
         brand: {
