@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { NovaNavbar } from "@/components/layout/NovaNavbar";
 import { NovaFooter } from "@/components/layout/NovaFooter";
-import { NovaButton } from "@/components/ui/NovaButton";
 import { socialsData } from "@/data/socials";
 import {
   FiMail,
@@ -75,24 +74,24 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-black dark:bg-black dark:text-white font-modernist selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors">
+    <div className="min-h-screen cobalt-atmosphere text-white selection:bg-[#2845EC] selection:text-white transition-colors">
       <NovaNavbar />
 
       <main className="pt-32 pb-24 max-w-[1320px] mx-auto px-5 sm:px-8">
         {/* Page Hero: Debata Display Headline */}
         <div className="mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 dark:bg-[#121212] border border-neutral-200 dark:border-white/10 text-[11px] uppercase tracking-[0.14em] font-modernist font-semibold text-neutral-900 dark:text-neutral-300 mb-5 shadow-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-black dark:bg-white" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/25 text-[11px] uppercase tracking-[0.14em] font-medium text-white mb-5 shadow-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#B8C8EB]" />
             <span>CONNECT WITH DARANI</span>
           </div>
 
-          <h1 className="font-debata text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.035em] text-neutral-950 dark:text-white leading-[1.08] mb-6 max-w-4xl">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-medium tracking-[-0.03em] text-white leading-[1.08] mb-6 max-w-4xl">
             Reach me anytime,{" "}
             <span className="nova-gradient-text">anywhere.</span>
           </h1>
 
-          <p className="font-modernist text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-3xl font-normal">
-            Whether you&apos;re building a startup brand, seeking UI/UX design, or exploring creative web development, I&apos;d love to hear from you.
+          <p className="text-lg sm:text-xl text-[#DCE4F5] leading-relaxed max-w-3xl font-normal">
+            Actively seeking opportunities to apply technical knowledge, gain industry experience, and contribute to innovative projects.
           </p>
         </div>
 
@@ -100,24 +99,24 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-24">
           {/* Left Column: Direct Inquiries */}
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="p-8 sm:p-10 rounded-3xl bg-neutral-50 dark:bg-[#121212] border border-neutral-200 dark:border-white/10 shadow-sm">
-              <h2 className="font-debata text-xl sm:text-2xl font-semibold text-neutral-950 dark:text-white mb-2 tracking-tight">
+            <div className="p-8 sm:p-10 rounded-[30px] bg-[#7F9AD1]/80 backdrop-blur-xl text-white border border-white/25 shadow-[0_24px_60px_rgba(5,11,46,0.28)]">
+              <h2 className="text-xl sm:text-2xl font-medium text-white mb-2 tracking-tight">
                 I&apos;d love to hear from you
               </h2>
-              <p className="font-modernist text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-8">
+              <p className="text-sm text-white/85 leading-relaxed mb-8">
                 Send a message through the form or reach out directly via email, phone, or LinkedIn.
               </p>
 
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white dark:bg-[#0a0a0a] border border-neutral-200 dark:border-white/10 flex items-center justify-center text-black dark:text-white flex-shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-white text-[#070B1E] flex items-center justify-center flex-shrink-0">
                     <FiMail className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-[11px] font-modernist uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium">Email</div>
+                    <div className="text-[11px] uppercase tracking-wider text-white/75 font-medium">Email</div>
                     <a
                       href={`mailto:${socialsData.email}`}
-                      className="text-base font-modernist font-semibold text-neutral-950 dark:text-white hover:text-neutral-600 dark:hover:text-neutral-300 transition-colors"
+                      className="text-base font-medium text-white hover:underline transition-colors"
                     >
                       {socialsData.email}
                     </a>
@@ -125,14 +124,14 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white dark:bg-[#0a0a0a] border border-neutral-200 dark:border-white/10 flex items-center justify-center text-black dark:text-white flex-shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-white text-[#070B1E] flex items-center justify-center flex-shrink-0">
                     <FiPhone className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-[11px] font-modernist uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium">Phone</div>
+                    <div className="text-[11px] uppercase tracking-wider text-white/75 font-medium">Phone</div>
                     <a
-                      href={`tel:${socialsData.phone}`}
-                      className="text-base font-modernist font-semibold text-neutral-950 dark:text-white hover:text-neutral-600 dark:hover:text-neutral-300 transition-colors"
+                      href={`tel:${socialsData.phone.replace(/\s+/g, "")}`}
+                      className="text-base font-medium text-white hover:underline transition-colors"
                     >
                       {socialsData.phone}
                     </a>
@@ -140,20 +139,20 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white dark:bg-[#0a0a0a] border border-neutral-200 dark:border-white/10 flex items-center justify-center text-black dark:text-white flex-shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-white text-[#070B1E] flex items-center justify-center flex-shrink-0">
                     <FiMapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-[11px] font-modernist uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium">Location</div>
-                    <div className="text-base font-modernist font-semibold text-neutral-950 dark:text-white">
+                    <div className="text-[11px] uppercase tracking-wider text-white/75 font-medium">Location</div>
+                    <div className="text-base font-medium text-white">
                       {socialsData.location}
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-8 pt-8 border-t border-neutral-200 dark:border-white/10">
-                <div className="text-[11px] font-modernist uppercase tracking-[0.12em] text-neutral-500 dark:text-neutral-400 mb-4">
+              <div className="mt-8 pt-8 border-t border-white/25">
+                <div className="text-[11px] uppercase tracking-[0.12em] text-white/80 mb-4">
                   Social Channels:
                 </div>
                 <div className="flex items-center gap-3">
@@ -164,7 +163,7 @@ export default function ContactPage() {
                     whileHover={{ scale: 1.1, y: -2 }}
                     transition={{ type: "spring", stiffness: 400, damping: 20 }}
                     data-cursor="LINK"
-                    className="w-10 h-10 rounded-xl bg-white dark:bg-[#0a0a0a] border border-neutral-200 dark:border-white/10 flex items-center justify-center text-neutral-600 hover:text-black hover:border-black/40 dark:text-neutral-400 dark:hover:text-white dark:hover:border-white/40 transition-colors shadow-xs"
+                    className="w-10 h-10 rounded-full bg-white text-[#070B1E] flex items-center justify-center hover:bg-[#070B1E] hover:text-white transition-colors shadow-xs"
                     aria-label="GitHub profile"
                   >
                     <FiGithub className="w-5 h-5" />
@@ -176,7 +175,7 @@ export default function ContactPage() {
                     whileHover={{ scale: 1.1, y: -2 }}
                     transition={{ type: "spring", stiffness: 400, damping: 20 }}
                     data-cursor="LINK"
-                    className="w-10 h-10 rounded-xl bg-white dark:bg-[#0a0a0a] border border-neutral-200 dark:border-white/10 flex items-center justify-center text-neutral-600 hover:text-black hover:border-black/40 dark:text-neutral-400 dark:hover:text-white dark:hover:border-white/40 transition-colors shadow-xs"
+                    className="w-10 h-10 rounded-full bg-white text-[#070B1E] flex items-center justify-center hover:bg-[#070B1E] hover:text-white transition-colors shadow-xs"
                     aria-label="LinkedIn profile"
                   >
                     <FiLinkedin className="w-5 h-5" />
@@ -186,24 +185,24 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Right Column: Contact Form */}
+          {/* Right Column: Contact Form (Crisp White Reference Card) */}
           <div className="lg:col-span-7">
-            <div className="p-8 sm:p-10 rounded-3xl bg-neutral-50 dark:bg-[#121212] border border-neutral-200 dark:border-white/10 shadow-sm">
+            <div className="p-8 sm:p-10 rounded-[30px] bg-white text-[#070B1E] border border-white shadow-[0_24px_60px_rgba(5,11,46,0.28)]">
               {submitted ? (
                 <div className="py-12 flex flex-col items-center text-center">
-                  <div className="w-16 h-16 rounded-2xl bg-neutral-100 dark:bg-[#0a0a0a] border border-neutral-300 dark:border-white/10 flex items-center justify-center text-black dark:text-white mb-6 shadow-sm">
+                  <div className="w-16 h-16 rounded-2xl bg-[#EEF1F8] border border-[#D7DFEF] flex items-center justify-center text-[#0F2BD8] mb-6 shadow-sm">
                     <FiCheckCircle className="w-8 h-8" />
                   </div>
-                  <h3 className="font-debata text-2xl font-semibold text-neutral-950 dark:text-white mb-2">
+                  <h3 className="text-2xl font-medium text-[#070B1E] mb-2">
                     Message Sent Successfully!
                   </h3>
-                  <p className="font-modernist text-base text-neutral-600 dark:text-neutral-400 max-w-md mb-8">
+                  <p className="text-base text-[#5D6884] max-w-md mb-8">
                     Thank you for reaching out. I will get back to you shortly.
                   </p>
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="px-6 py-2.5 rounded-full bg-neutral-100 dark:bg-[#0a0a0a] border border-neutral-200 dark:border-white/10 text-xs font-modernist text-neutral-900 dark:text-white hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
+                    className="px-6 py-2.5 rounded-full bg-[#070B1E] hover:bg-[#0F2BD8] text-white text-xs font-medium transition-colors cursor-pointer"
                   >
                     Send Another Message
                   </button>
@@ -214,9 +213,9 @@ export default function ContactPage() {
                     <div>
                       <label
                         htmlFor="name"
-                        className="block text-xs font-modernist text-neutral-600 dark:text-neutral-400 uppercase tracking-wider mb-2 font-medium"
+                        className="block text-xs text-[#45506C] uppercase tracking-wider mb-2 font-medium"
                       >
-                        Your Name <span className="text-black dark:text-white">*</span>
+                        Your Name <span className="text-[#0F2BD8]">*</span>
                       </label>
                       <input
                         type="text"
@@ -226,15 +225,15 @@ export default function ContactPage() {
                           setFormData({ ...formData, name: e.target.value });
                           if (errors.name) setErrors({ ...errors, name: "" });
                         }}
-                        placeholder="Darani Viswanathan"
-                        className={`w-full px-4 py-3 rounded-xl bg-white dark:bg-[#0a0a0a] border text-sm font-modernist text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:ring-1 transition-colors ${
+                        placeholder="Your name"
+                        className={`w-full px-5 py-3.5 rounded-full bg-[#E8ECF4] border text-sm text-[#070B1E] placeholder-[#7A86A3] focus:outline-none focus:ring-2 transition-colors ${
                           errors.name
-                            ? "border-red-500/50 focus:ring-red-500/50"
-                            : "border-neutral-200 dark:border-white/10 focus:border-black dark:focus:border-white focus:ring-black/20 dark:focus:ring-white/20"
+                            ? "border-red-500/60 focus:ring-red-500/30"
+                            : "border-transparent focus:border-[#0F2BD8] focus:ring-[#0F2BD8]/20"
                         }`}
                       />
                       {errors.name && (
-                        <p className="mt-1 text-xs text-red-500 flex items-center gap-1 font-modernist">
+                        <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
                           <FiAlertCircle className="w-3 h-3" />
                           <span>{errors.name}</span>
                         </p>
@@ -244,9 +243,9 @@ export default function ContactPage() {
                     <div>
                       <label
                         htmlFor="email"
-                        className="block text-xs font-modernist text-neutral-600 dark:text-neutral-400 uppercase tracking-wider mb-2 font-medium"
+                        className="block text-xs text-[#45506C] uppercase tracking-wider mb-2 font-medium"
                       >
-                        Email Address <span className="text-black dark:text-white">*</span>
+                        Email Address <span className="text-[#0F2BD8]">*</span>
                       </label>
                       <input
                         type="email"
@@ -256,15 +255,15 @@ export default function ContactPage() {
                           setFormData({ ...formData, email: e.target.value });
                           if (errors.email) setErrors({ ...errors, email: "" });
                         }}
-                        placeholder="yourname@example.com"
-                        className={`w-full px-4 py-3 rounded-xl bg-white dark:bg-[#0a0a0a] border text-sm font-modernist text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:ring-1 transition-colors ${
+                        placeholder="Your email"
+                        className={`w-full px-5 py-3.5 rounded-full bg-[#E8ECF4] border text-sm text-[#070B1E] placeholder-[#7A86A3] focus:outline-none focus:ring-2 transition-colors ${
                           errors.email
-                            ? "border-red-500/50 focus:ring-red-500/50"
-                            : "border-neutral-200 dark:border-white/10 focus:border-black dark:focus:border-white focus:ring-black/20 dark:focus:ring-white/20"
+                            ? "border-red-500/60 focus:ring-red-500/30"
+                            : "border-transparent focus:border-[#0F2BD8] focus:ring-[#0F2BD8]/20"
                         }`}
                       />
                       {errors.email && (
-                        <p className="mt-1 text-xs text-red-500 flex items-center gap-1 font-modernist">
+                        <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
                           <FiAlertCircle className="w-3 h-3" />
                           <span>{errors.email}</span>
                         </p>
@@ -276,7 +275,7 @@ export default function ContactPage() {
                     <div>
                       <label
                         htmlFor="organization"
-                        className="block text-xs font-modernist text-neutral-600 dark:text-neutral-400 uppercase tracking-wider mb-2 font-medium"
+                        className="block text-xs text-[#45506C] uppercase tracking-wider mb-2 font-medium"
                       >
                         Organization (Optional)
                       </label>
@@ -288,14 +287,14 @@ export default function ContactPage() {
                           setFormData({ ...formData, organization: e.target.value })
                         }
                         placeholder="Startup / Venture"
-                        className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#0a0a0a] border border-neutral-200 dark:border-white/10 text-sm font-modernist text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:border-black dark:focus:border-white focus:ring-1 focus:ring-black/20 dark:focus:ring-white/20 transition-colors"
+                        className="w-full px-5 py-3.5 rounded-full bg-[#E8ECF4] border border-transparent text-sm text-[#070B1E] placeholder-[#7A86A3] focus:outline-none focus:border-[#0F2BD8] focus:ring-2 focus:ring-[#0F2BD8]/20 transition-colors"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="projectType"
-                        className="block text-xs font-modernist text-neutral-600 dark:text-neutral-400 uppercase tracking-wider mb-2 font-medium"
+                        className="block text-xs text-[#45506C] uppercase tracking-wider mb-2 font-medium"
                       >
                         Project Type
                       </label>
@@ -305,10 +304,10 @@ export default function ContactPage() {
                         onChange={(e) =>
                           setFormData({ ...formData, projectType: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#0a0a0a] border border-neutral-200 dark:border-white/10 text-sm font-modernist text-neutral-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white focus:ring-1 focus:ring-black/20 dark:focus:ring-white/20 transition-colors"
+                        className="w-full px-5 py-3.5 rounded-full bg-[#E8ECF4] border border-transparent text-sm text-[#070B1E] focus:outline-none focus:border-[#0F2BD8] focus:ring-2 focus:ring-[#0F2BD8]/20 transition-colors"
                       >
                         {projectTypes.map((type) => (
-                          <option key={type} value={type} className="bg-white dark:bg-[#121212] text-neutral-900 dark:text-white">
+                          <option key={type} value={type} className="bg-white text-[#070B1E]">
                             {type}
                           </option>
                         ))}
@@ -319,9 +318,9 @@ export default function ContactPage() {
                   <div>
                     <label
                       htmlFor="message"
-                      className="block text-xs font-modernist text-neutral-600 dark:text-neutral-400 uppercase tracking-wider mb-2 font-medium"
+                      className="block text-xs text-[#45506C] uppercase tracking-wider mb-2 font-medium"
                     >
-                      Project Details &amp; Message <span className="text-black dark:text-white">*</span>
+                      Project Details &amp; Message <span className="text-[#0F2BD8]">*</span>
                     </label>
                     <textarea
                       id="message"
@@ -332,14 +331,14 @@ export default function ContactPage() {
                         if (errors.message) setErrors({ ...errors, message: "" });
                       }}
                       placeholder="Tell me about what you are planning, timelines, or requirements..."
-                      className={`w-full px-4 py-3 rounded-xl bg-white dark:bg-[#0a0a0a] border text-sm font-modernist text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:ring-1 transition-colors resize-none ${
+                      className={`w-full px-5 py-4 rounded-3xl bg-[#E8ECF4] border text-sm text-[#070B1E] placeholder-[#7A86A3] focus:outline-none focus:ring-2 transition-colors resize-none ${
                         errors.message
-                          ? "border-red-500/50 focus:ring-red-500/50"
-                          : "border-neutral-200 dark:border-white/10 focus:border-black dark:focus:border-white focus:ring-black/20 dark:focus:ring-white/20"
+                          ? "border-red-500/60 focus:ring-red-500/30"
+                          : "border-transparent focus:border-[#0F2BD8] focus:ring-[#0F2BD8]/20"
                       }`}
                     />
                     {errors.message && (
-                      <p className="mt-1 text-xs text-red-500 flex items-center gap-1 font-modernist">
+                      <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
                         <FiAlertCircle className="w-3 h-3" />
                         <span>{errors.message}</span>
                       </p>
@@ -347,17 +346,15 @@ export default function ContactPage() {
                   </div>
 
                   <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <NovaButton
+                    <button
                       type="submit"
-                      variant="primary"
-                      size="lg"
                       disabled={isSubmitting}
-                      className="w-full sm:w-auto"
+                      className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#070B1E] hover:bg-[#0F2BD8] text-white text-sm font-medium transition-colors disabled:opacity-60 cursor-pointer"
                     >
-                      {isSubmitting ? "Sending..." : "Submit Message"}
-                    </NovaButton>
+                      {isSubmitting ? "Sending..." : "Leave a request"}
+                    </button>
 
-                    <span className="text-[11px] font-modernist text-neutral-500 dark:text-neutral-400">
+                    <span className="text-[11px] text-[#5D6884]">
                       Responses typically within 24 hours.
                     </span>
                   </div>

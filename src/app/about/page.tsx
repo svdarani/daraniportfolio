@@ -19,22 +19,22 @@ export default function AboutPage() {
   const educationItems = experiencesData.filter((e) => e.type === "Education");
 
   return (
-    <div className="min-h-screen bg-white text-neutral-900 dark:bg-black dark:text-white font-modernist selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors">
+    <div className="min-h-screen cobalt-atmosphere text-white selection:bg-[#2845EC] selection:text-white transition-colors">
       <NovaNavbar />
 
       <main className="pt-32 pb-24 max-w-[1320px] mx-auto px-5 sm:px-8">
         {/* Page Hero */}
         <div className="mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 dark:bg-white/10 border border-neutral-200 dark:border-white/10 text-[11px] uppercase tracking-[0.14em] font-modernist font-semibold text-neutral-800 dark:text-neutral-200 mb-5 shadow-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-black dark:bg-white shadow-[0_0_8px_rgba(255,255,255,0.4)] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/25 text-[11px] uppercase tracking-[0.14em] font-medium text-white mb-5 shadow-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#B8C8EB] animate-pulse" />
             <span>ABOUT DARANI VISWANATHAN</span>
           </div>
 
-          <h1 className="font-debata text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.035em] text-neutral-950 dark:text-white leading-[1.08] mb-6 max-w-4xl">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-medium tracking-[-0.03em] text-white leading-[1.08] mb-6 max-w-4xl">
             {profileData.headline}
           </h1>
 
-          <p className="font-modernist text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-3xl font-normal">
+          <p className="text-lg sm:text-xl text-[#DCE4F5] leading-relaxed max-w-3xl font-normal">
             {profileData.shortBio}
           </p>
         </div>
@@ -42,18 +42,18 @@ export default function AboutPage() {
         {/* Summary & Portrait Section */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-28">
           <div className="lg:col-span-7 space-y-6">
-            <div className="p-8 sm:p-10 rounded-3xl bg-neutral-50 dark:bg-[#121212] border border-neutral-200 dark:border-white/10 shadow-sm">
-              <h2 className="font-debata text-2xl sm:text-3xl font-semibold text-neutral-950 dark:text-white mb-6 tracking-tight">
+            <div className="p-8 sm:p-10 rounded-[30px] bg-white text-[#070B1E] border border-white shadow-[0_24px_60px_rgba(5,11,46,0.3)]">
+              <h2 className="text-2xl sm:text-3xl font-medium text-[#070B1E] mb-6 tracking-tight">
                 Professional Summary
               </h2>
 
-              <p className="font-modernist text-base sm:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed font-normal">
+              <p className="text-base sm:text-lg text-[#45506C] leading-relaxed font-normal">
                 {profileData.longBio}
               </p>
 
-              <div className="mt-8 pt-8 border-t border-neutral-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2 text-xs font-modernist text-neutral-900 dark:text-white font-medium">
-                  <FiCompass className="w-4 h-4 text-black dark:text-white" />
+              <div className="mt-8 pt-8 border-t border-[#E3E8F4] flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-2 text-xs text-[#070B1E] font-medium">
+                  <FiCompass className="w-4 h-4 text-[#0F2BD8]" />
                   <span>{socialsData.location}</span>
                 </div>
 
@@ -91,20 +91,20 @@ export default function AboutPage() {
             </div>
 
             {/* Quick Facts Card (strictly from doc) */}
-            <div className="p-6 rounded-2xl bg-neutral-50 dark:bg-[#121212] border border-neutral-200 dark:border-white/10 space-y-3 shadow-sm">
-              <div className="text-[11px] font-modernist uppercase tracking-[0.14em] text-black dark:text-white font-semibold">
+            <div className="p-6 rounded-[24px] bg-[#7F9AD1]/80 backdrop-blur-md border border-white/25 space-y-3 shadow-sm text-white">
+              <div className="text-[11px] uppercase tracking-[0.14em] text-white/85 font-medium">
                 Profile
               </div>
-              <div className="text-sm font-modernist font-medium text-neutral-900 dark:text-white flex items-center gap-2">
-                <FiCheckCircle className="text-black dark:text-white w-4 h-4 flex-shrink-0" />
+              <div className="text-sm font-medium text-white flex items-center gap-2">
+                <FiCheckCircle className="text-white w-4 h-4 flex-shrink-0" />
                 <span>Design Strategist &amp; Founder, Artza Designs</span>
               </div>
-              <div className="text-sm font-modernist font-medium text-neutral-900 dark:text-white flex items-center gap-2">
-                <FiCheckCircle className="text-black dark:text-white w-4 h-4 flex-shrink-0" />
+              <div className="text-sm font-medium text-white flex items-center gap-2">
+                <FiCheckCircle className="text-white w-4 h-4 flex-shrink-0" />
                 <span>20+ Months Hands-on Experience</span>
               </div>
-              <div className="text-sm font-modernist font-medium text-neutral-900 dark:text-white flex items-center gap-2">
-                <FiCheckCircle className="text-black dark:text-white w-4 h-4 flex-shrink-0" />
+              <div className="text-sm font-medium text-white flex items-center gap-2">
+                <FiCheckCircle className="text-white w-4 h-4 flex-shrink-0" />
                 <span>B.Tech., AI &amp; Data Science · CGPA: {profileData.education.cgpa}</span>
               </div>
             </div>
@@ -124,22 +124,22 @@ export default function AboutPage() {
             {educationItems.map((edu) => (
               <div
                 key={edu.id}
-                className="p-8 rounded-3xl bg-neutral-50 dark:bg-[#121212] border border-neutral-200 dark:border-white/10 shadow-sm"
+                className="p-8 rounded-[28px] bg-white text-[#070B1E] border border-white shadow-[0_18px_44px_rgba(5,11,46,0.25)]"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
                   <div>
-                    <span className="text-[11px] font-modernist uppercase tracking-wider text-black dark:text-white font-semibold block mb-1">
+                    <span className="text-[11px] uppercase tracking-wider text-[#0F2BD8] font-medium block mb-1">
                       {edu.organization}
                     </span>
-                    <h3 className="font-debata text-xl sm:text-2xl font-semibold text-neutral-950 dark:text-white tracking-tight">
+                    <h3 className="text-xl sm:text-2xl font-medium text-[#070B1E] tracking-tight">
                       {edu.role}
                     </h3>
                   </div>
-                  <div className="text-xs font-modernist text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
+                  <div className="text-xs text-[#5D6884] whitespace-nowrap">
                     {edu.period}
                   </div>
                 </div>
-                <p className="font-modernist text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
+                <p className="text-sm sm:text-base text-[#45506C]">
                   {edu.description}
                 </p>
               </div>
@@ -148,12 +148,12 @@ export default function AboutPage() {
         </section>
 
         {/* Bottom CTA */}
-        <section className="p-10 sm:p-14 rounded-3xl bg-neutral-100 dark:bg-[#121212] border border-neutral-200 dark:border-white/10 flex flex-col md:flex-row items-center justify-between gap-8 shadow-sm">
+        <section className="p-10 sm:p-14 rounded-[30px] bg-white text-[#070B1E] border border-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-[0_24px_60px_rgba(5,11,46,0.22)]">
           <div>
-            <h2 className="font-debata text-2xl sm:text-4xl font-semibold text-neutral-950 dark:text-white mb-2 tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-medium text-[#070B1E] mb-2 tracking-tight">
               Let&apos;s Connect
             </h2>
-            <p className="font-modernist text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
+            <p className="text-sm sm:text-base text-[#5D6884]">
               {socialsData.email} · {socialsData.phone}
             </p>
           </div>

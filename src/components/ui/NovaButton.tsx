@@ -80,21 +80,21 @@ export const NovaButton: React.FC<NovaButtonProps> = ({
 
   const variantClasses = {
     primary:
-      "bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black shadow-[0_4px_20px_rgba(0,0,0,0.15)] dark:shadow-[0_4px_20px_rgba(255,255,255,0.18)]",
+      "bg-[#070B1E] hover:bg-[#0F2BD8] text-white shadow-[0_8px_24px_rgba(5,11,46,0.28)]",
     secondary:
-      "bg-neutral-100 hover:bg-neutral-200 text-neutral-900 border border-neutral-300 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] dark:text-white dark:border-white/15 dark:hover:border-white/30 shadow-sm",
+      "bg-white/15 hover:bg-white/25 text-white border border-white/30 shadow-sm",
     ghost:
-      "bg-transparent hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-700 hover:text-black dark:text-neutral-300 dark:hover:text-white border border-transparent",
+      "bg-transparent hover:bg-white/10 text-white/85 hover:text-white border border-transparent",
     cyan:
-      "bg-white hover:bg-neutral-100 text-black border border-neutral-300 dark:border-transparent dark:bg-white dark:hover:bg-neutral-200 dark:text-black font-semibold shadow-sm",
+      "bg-white hover:bg-[#DCE4F5] text-[#070B1E] font-medium shadow-sm",
   };
 
   const arrowBgClasses = {
-    primary: "bg-white/20 text-white dark:bg-black/15 dark:text-black",
+    primary: "bg-white/20 text-white",
     secondary:
-      "bg-black/5 text-neutral-900 dark:bg-white/10 dark:text-white group-hover:bg-black group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-black transition-colors",
-    ghost: "bg-black/5 text-neutral-900 dark:bg-white/10 dark:text-white",
-    cyan: "bg-black/10 text-black",
+      "bg-white/20 text-white group-hover:bg-white group-hover:text-[#070B1E] transition-colors",
+    ghost: "bg-white/10 text-white",
+    cyan: "bg-[#070B1E]/10 text-[#070B1E]",
   };
 
   const content = (

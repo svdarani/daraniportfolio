@@ -91,66 +91,76 @@
     --font-mono: var(--font-primary);
     --font-modernist-mono: var(--font-primary);
 
-    /* Monochrome Light Theme Palette */
-    --background: 0 0% 100%;
-    --foreground: 0 0% 0%;
-    --surface: 0 0% 97%;
-    --surface-foreground: 0 0% 0%;
+    /* Royal Cobalt & Midnight Navy Palette (Light fallback) */
+    --theme-navy: #050b2e;
+    --theme-navy-mid: #0a1552;
+    --theme-cobalt: #0f2bd8;
+    --theme-cobalt-bright: #2845ec;
+    --theme-periwinkle: #7f9ad1;
+    --theme-mist: #c7d4ef;
+    --theme-ink: #070b1e;
+    --theme-muted: #b8c4e4;
+
+    /* Semantic Theme Tokens */
+    --background: 230 80% 10%;
+    --foreground: 0 0% 100%;
+    --surface: 229 78% 15%;
+    --surface-foreground: 0 0% 100%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 0%;
-    --card-border: 0 0% 88%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 0%;
-    --primary: 0 0% 0%;
+    --card-foreground: 230 62% 7%;
+    --card-border: 225 45% 88%;
+    --popover: 229 78% 15%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 232 87% 45%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 94%;
-    --secondary-foreground: 0 0% 25%;
-    --muted: 0 0% 92%;
-    --muted-foreground: 0 0% 40%;
-    --accent: 0 0% 10%;
+    --secondary: 220 46% 66%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 228 50% 20%;
+    --muted-foreground: 223 43% 80%;
+    --accent: 231 84% 54%;
     --accent-foreground: 0 0% 100%;
-    --border: 0 0% 0% / 0.1;
-    --input: 0 0% 0% / 0.12;
-    --ring: 0 0% 0%;
-    --radius: 1rem;
+    --border: 0 0% 100% / 0.14;
+    --input: 0 0% 100% / 0.16;
+    --ring: 231 84% 54%;
+    --radius: 1.5rem;
   }
 
   .dark {
-    /* Pure Monochrome Dark Portfolio Palette */
-    --background: 0 0% 0%;
+    /* Royal Cobalt & Midnight Navy Palette */
+    --background: 230 80% 10%;
     --foreground: 0 0% 100%;
-    --surface: 0 0% 5%;
+    --surface: 229 78% 15%;
     --surface-foreground: 0 0% 100%;
-    --card: 0 0% 7%;
+    --card: 229 66% 18%;
     --card-foreground: 0 0% 100%;
-    --card-border: 0 0% 100% / 0.12;
-    --popover: 0 0% 7%;
+    --card-border: 0 0% 100% / 0.14;
+    --popover: 229 78% 15%;
     --popover-foreground: 0 0% 100%;
     --primary: 0 0% 100%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 0 0% 70%;
-    --muted: 0 0% 14%;
-    --muted-foreground: 0 0% 55%;
-    --accent: 0 0% 100%;
-    --accent-foreground: 0 0% 0%;
-    --border: 0 0% 100% / 0.12;
-    --input: 0 0% 100% / 0.14;
-    --ring: 0 0% 100%;
+    --primary-foreground: 230 62% 7%;
+    --secondary: 220 46% 66%;
+    --secondary-foreground: 230 62% 7%;
+    --muted: 228 50% 20%;
+    --muted-foreground: 223 43% 80%;
+    --accent: 231 84% 54%;
+    --accent-foreground: 0 0% 100%;
+    --border: 0 0% 100% / 0.14;
+    --input: 0 0% 100% / 0.16;
+    --ring: 231 84% 54%;
   }
 
   * {
-    border-color: rgba(0, 0, 0, 0.08);
+    border-color: rgba(255, 255, 255, 0.12);
   }
 
   .dark * {
-    border-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.12);
   }
 
   html {
-    background-color: #ffffff;
-    color: #090a0f;
-    color-scheme: light;
+    background-color: #050b2e;
+    color: #ffffff;
+    color-scheme: dark;
     font-family: var(--font-primary);
   }
 
@@ -161,8 +171,8 @@
   }
 
   html.dark {
-    background-color: #090a0f;
-    color: #f7f8fc;
+    background-color: #050b2e;
+    color: #ffffff;
     color-scheme: dark;
   }
 
@@ -309,51 +319,65 @@
 }
 
 /* ==========================================================================
-   03. MONOCHROME PALETTE & GRADIENTS
-   High-contrast, elegant black and white typography and surfaces.
+   03. ROYAL COBALT & MIDNIGHT NAVY ATMOSPHERE
+   Deep midnight navy base, vibrant cobalt glows, periwinkle frosted cards,
+   and crisp white foreground surfaces.
    ========================================================================== */
 
-.nova-gradient-text {
-  background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 45%, #999999 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.cobalt-atmosphere {
+  background:
+    radial-gradient(ellipse 85% 55% at 50% -10%, rgba(168, 190, 236, 0.92) 0%, rgba(45, 76, 224, 0.78) 38%, rgba(13, 28, 130, 0.35) 68%, transparent 100%),
+    linear-gradient(180deg, #1b36c4 0%, #0d1c85 38%, #071042 75%, #050b2e 100%);
 }
 
-:root:not(.dark) .nova-gradient-text {
-  background: linear-gradient(135deg, #000000 0%, #333333 45%, #666666 100%);
+.navy-surface {
+  background:
+    radial-gradient(ellipse 70% 50% at 80% 15%, rgba(24, 52, 195, 0.28) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 45% at 15% 85%, rgba(40, 69, 236, 0.2) 0%, transparent 65%),
+    linear-gradient(180deg, #050b2e 0%, #070f3d 55%, #050b2e 100%);
+}
+
+.contact-to-white {
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 82%, rgba(255, 255, 255, 0.95) 0%, rgba(196, 210, 240, 0.72) 45%, rgba(40, 68, 175, 0.25) 75%, transparent 100%),
+    linear-gradient(180deg, #050b2e 0%, #0d1852 38%, #7388bc 68%, #dce4f5 84%, #ffffff 100%);
+}
+
+.nova-gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #c8d5f7 50%, #86a1e3 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .nova-gradient-bg {
-  background: linear-gradient(135deg, #ffffff 0%, #d4d4d4 50%, #737373 100%);
+  background: linear-gradient(135deg, #2845ec 0%, #0f2bd8 55%, #09187a 100%);
 }
 
 .nova-gradient-border {
-  border-image: linear-gradient(135deg, #ffffff, #525252) 1;
+  border-image: linear-gradient(135deg, rgba(255, 255, 255, 0.45), rgba(127, 154, 209, 0.2)) 1;
 }
 
-/* Subtle, performant monochrome GPU glow effects */
+/* Subtle, performant cobalt glow effects */
 .glow-cyan,
 .glow-blue,
 .glow-violet,
 .glow-monochrome {
-  box-shadow: 0 4px 24px rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 40px rgba(15, 43, 216, 0.35);
 }
 
 /* Glassmorphism surface */
 .nova-glass {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(9, 17, 68, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .dark .nova-glass {
-  background: rgba(17, 19, 26, 0.85);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(9, 17, 68, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 /* Screen reader only class for SEO content */

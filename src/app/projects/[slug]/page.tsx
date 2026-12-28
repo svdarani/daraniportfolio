@@ -58,7 +58,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       : null;
 
   return (
-    <div className="min-h-screen bg-white text-black dark:bg-black dark:text-white font-modernist selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors">
+    <div className="min-h-screen cobalt-atmosphere text-white selection:bg-[#2845EC] selection:text-white transition-colors">
       <NovaNavbar />
 
       <main className="pt-32 pb-24 max-w-[1320px] mx-auto px-5 sm:px-8">
@@ -67,7 +67,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           <Link
             href="/works"
             data-cursor="LINK"
-            className="group inline-flex items-center gap-2 text-xs font-modernist text-neutral-600 hover:text-black dark:text-neutral-400 dark:hover:text-white transition-colors py-1"
+            className="group inline-flex items-center gap-2 text-xs text-[#DCE4F5] hover:text-white transition-colors py-1"
           >
             <FiArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-1" />
             <span className="group-hover:underline">Back to All Projects</span>
@@ -77,19 +77,19 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         {/* Case Study Header: Debata Headline */}
         <div className="mb-14">
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="px-3.5 py-1 rounded-full text-[11px] font-modernist font-semibold uppercase tracking-[0.14em] bg-neutral-100 dark:bg-[#121212] text-neutral-900 dark:text-white border border-neutral-200 dark:border-white/10 shadow-xs">
+            <span className="px-3.5 py-1 rounded-full text-[11px] font-medium uppercase tracking-[0.14em] bg-white text-[#070B1E] shadow-xs">
               {project.filterCategory}
             </span>
-            <span className="text-xs font-modernist text-neutral-500 dark:text-neutral-400">
+            <span className="text-xs text-[#DCE4F5]">
               {project.year} · Role: {project.role}
             </span>
           </div>
 
-          <h1 className="font-debata text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-neutral-950 dark:text-white mb-6 leading-tight max-w-4xl">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-white mb-6 leading-tight max-w-4xl">
             {project.title}
           </h1>
 
-          <p className="font-modernist text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-3xl font-normal">
+          <p className="text-lg sm:text-xl text-[#DCE4F5] leading-relaxed max-w-3xl font-normal">
             {project.longDescription || project.description}
           </p>
         </div>

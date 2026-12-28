@@ -29,49 +29,49 @@ function ProjectBrowserCard({
     <div
       className={`rounded-[26px] sm:rounded-[34px] overflow-hidden border transition-all duration-500 ${
         isLightTheme
-          ? "bg-[#F4F4F6] text-neutral-950 border-white/20"
-          : "bg-[#111216] text-white border-white/10"
+          ? "bg-white text-[#070B1E] border-white shadow-[0_24px_60px_rgba(5,11,46,0.35)]"
+          : "bg-[#7F9AD1]/85 backdrop-blur-xl text-white border-white/25 shadow-[0_24px_60px_rgba(5,11,46,0.3)]"
       }`}
     >
-      {/* Minimal Browser Chrome Bar matching reference video's framed showcase card */}
+      {/* Minimal Browser Chrome Bar */}
       <div
         className={`flex items-center justify-between gap-4 px-5 sm:px-7 py-3.5 sm:py-4 border-b ${
           isLightTheme
-            ? "border-black/[0.07] bg-white/70"
-            : "border-white/[0.08] bg-white/[0.02]"
+            ? "border-[#E3E8F4] bg-[#F4F6FB]"
+            : "border-white/20 bg-white/[0.08]"
         }`}
       >
         <div className="flex items-center gap-1.5 flex-shrink-0">
           <span
             className={`w-2.5 h-2.5 rounded-full ${
-              isLightTheme ? "bg-neutral-300" : "bg-white/20"
+              isLightTheme ? "bg-[#C7D4EF]" : "bg-white/40"
             }`}
           />
           <span
             className={`w-2.5 h-2.5 rounded-full ${
-              isLightTheme ? "bg-neutral-300" : "bg-white/20"
+              isLightTheme ? "bg-[#C7D4EF]" : "bg-white/40"
             }`}
           />
           <span
             className={`w-2.5 h-2.5 rounded-full ${
-              isLightTheme ? "bg-neutral-300" : "bg-white/20"
+              isLightTheme ? "bg-[#C7D4EF]" : "bg-white/40"
             }`}
           />
         </div>
 
         <div
-          className={`flex-1 max-w-[300px] mx-auto px-3.5 py-1 rounded-full text-[11px] font-mono truncate text-center ${
+          className={`flex-1 max-w-[300px] mx-auto px-3.5 py-1 rounded-full text-[11px] truncate text-center ${
             isLightTheme
-              ? "bg-neutral-100 text-neutral-500 border border-black/[0.05]"
-              : "bg-white/[0.06] text-neutral-400 border border-white/[0.06]"
+              ? "bg-white text-[#5D6884] border border-[#DCE3F2]"
+              : "bg-white/15 text-white/90 border border-white/20"
           }`}
         >
           /projects/{project.slug}
         </div>
 
         <span
-          className={`text-[11px] font-mono flex-shrink-0 ${
-            isLightTheme ? "text-neutral-400" : "text-neutral-500"
+          className={`text-[11px] flex-shrink-0 ${
+            isLightTheme ? "text-[#7A86A3]" : "text-white/75"
           }`}
         >
           {String(index + 1).padStart(2, "0")}
@@ -82,15 +82,15 @@ function ProjectBrowserCard({
       <div className="p-6 sm:p-9 lg:p-10 flex flex-col justify-between gap-6 sm:gap-8">
         <div>
           <p
-            className={`text-[11px] font-mono uppercase tracking-[0.16em] mb-3 ${
-              isLightTheme ? "text-neutral-500" : "text-neutral-400"
+            className={`text-[11px] uppercase tracking-[0.16em] mb-3 ${
+              isLightTheme ? "text-[#0F2BD8]" : "text-white/85"
             }`}
           >
             {project.subtitle || project.category}
           </p>
           <p
-            className={`font-debata text-lg sm:text-xl lg:text-[22px] font-semibold leading-[1.35] tracking-[-0.02em] ${
-              isLightTheme ? "text-neutral-900" : "text-white"
+            className={`text-lg sm:text-xl lg:text-[22px] font-medium leading-[1.35] tracking-[-0.02em] ${
+              isLightTheme ? "text-[#070B1E]" : "text-white"
             }`}
           >
             {project.problem || project.description}
@@ -105,16 +105,22 @@ function ProjectBrowserCard({
                 key={item}
                 className={`flex items-start gap-2.5 p-3.5 sm:p-4 rounded-2xl border ${
                   isLightTheme
-                    ? "bg-white border-black/[0.06]"
-                    : "bg-white/[0.04] border-white/[0.08]"
+                    ? "bg-[#F4F6FB] border-[#DCE3F2]"
+                    : "bg-white/10 border-white/20"
                 }`}
               >
-                <span className="mt-0.5 w-5 h-5 rounded-full bg-[#FF4B0A]/15 text-[#FF4B0A] flex items-center justify-center flex-shrink-0">
+                <span
+                  className={`mt-0.5 w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${
+                    isLightTheme
+                      ? "bg-[#0F2BD8]/10 text-[#0F2BD8]"
+                      : "bg-white text-[#070B1E]"
+                  }`}
+                >
                   <FiCheck className="w-3 h-3" />
                 </span>
                 <span
                   className={`text-xs sm:text-[13px] leading-snug font-medium ${
-                    isLightTheme ? "text-neutral-800" : "text-neutral-200"
+                    isLightTheme ? "text-[#1A2444]" : "text-white"
                   }`}
                 >
                   {item}
@@ -127,7 +133,7 @@ function ProjectBrowserCard({
         {/* Tech Stack + Actions Footer */}
         <div
           className={`pt-5 border-t flex flex-wrap items-center justify-between gap-4 ${
-            isLightTheme ? "border-black/[0.08]" : "border-white/[0.08]"
+            isLightTheme ? "border-[#E3E8F4]" : "border-white/20"
           }`}
         >
           <div className="flex flex-wrap items-center gap-1.5">
@@ -136,8 +142,8 @@ function ProjectBrowserCard({
                 key={tech}
                 className={`px-2.5 py-1 rounded-full text-[11px] font-medium ${
                   isLightTheme
-                    ? "bg-black/[0.05] text-neutral-700"
-                    : "bg-white/[0.08] text-neutral-300"
+                    ? "bg-[#E8ECF6] text-[#1A2444]"
+                    : "bg-white/20 text-white"
                 }`}
               >
                 {tech}
@@ -154,8 +160,8 @@ function ProjectBrowserCard({
                 aria-label={`${project.title} GitHub repository`}
                 className={`w-9 h-9 rounded-full flex items-center justify-center border transition-colors ${
                   isLightTheme
-                    ? "border-black/15 text-neutral-700 hover:bg-neutral-900 hover:text-white"
-                    : "border-white/15 text-neutral-200 hover:bg-white hover:text-black"
+                    ? "border-[#C7D4EF] text-[#070B1E] hover:bg-[#070B1E] hover:text-white"
+                    : "border-white/40 text-white hover:bg-white hover:text-[#070B1E]"
                 }`}
               >
                 <FiGithub className="w-4 h-4" />
@@ -173,8 +179,8 @@ function ProjectBrowserCard({
                 aria-label={`${project.title} live link`}
                 className={`w-9 h-9 rounded-full flex items-center justify-center border transition-colors ${
                   isLightTheme
-                    ? "border-black/15 text-neutral-700 hover:bg-neutral-900 hover:text-white"
-                    : "border-white/15 text-neutral-200 hover:bg-white hover:text-black"
+                    ? "border-[#C7D4EF] text-[#070B1E] hover:bg-[#070B1E] hover:text-white"
+                    : "border-white/40 text-white hover:bg-white hover:text-[#070B1E]"
                 }`}
               >
                 <FiExternalLink className="w-4 h-4" />
@@ -182,10 +188,10 @@ function ProjectBrowserCard({
             )}
             <Link
               href={`/projects/${project.slug}`}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium transition-all ${
                 isLightTheme
-                  ? "bg-neutral-950 text-white hover:bg-[#FF4B0A]"
-                  : "bg-white text-neutral-950 hover:bg-[#FF4B0A] hover:text-white"
+                  ? "bg-[#070B1E] text-white hover:bg-[#0F2BD8]"
+                  : "bg-white text-[#070B1E] hover:bg-[#E8ECF6]"
               }`}
             >
               <span>View Case Study</span>
@@ -269,7 +275,11 @@ export const HomeWorkSection: React.FC = () => {
   return (
     <section
       id="works"
-      className="relative w-full bg-[#000000] text-white py-16 sm:py-24 lg:py-28 border-t border-white/10"
+      className="relative w-full bg-[#060D38] text-white py-16 sm:py-24 lg:py-28 border-t border-white/10"
+      style={{
+        backgroundImage:
+          "radial-gradient(ellipse 70% 50% at 75% 20%, rgba(30, 58, 212, 0.35) 0%, transparent 65%), radial-gradient(ellipse 60% 45% at 15% 85%, rgba(127, 154, 209, 0.16) 0%, transparent 65%)",
+      }}
     >
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
         {/* Top Eyebrow Bar matching reference video */}
@@ -314,8 +324,8 @@ export const HomeWorkSection: React.FC = () => {
               >
                 {/* Tag Pills Row */}
                 <div className="flex flex-wrap items-center gap-2 mb-7">
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/25 bg-white/[0.04] text-xs font-medium text-white">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF4B0A]" />
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/25 bg-white/[0.06] text-xs font-medium text-white">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#7F9AD1]" />
                     {activeProject.filterCategory}
                   </span>
                   <span className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-white/20 bg-white/[0.03] text-xs font-medium text-neutral-200">
@@ -347,7 +357,7 @@ export const HomeWorkSection: React.FC = () => {
                     <span className="font-debata text-sm font-bold tracking-wide text-white uppercase">
                       {activeProject.result ? "Outcome" : "Overview"}
                     </span>
-                    <span className="w-1 h-1 rounded-full bg-[#FF4B0A]" />
+                    <span className="w-1 h-1 rounded-full bg-[#7F9AD1]" />
                     <span className="text-[11px] font-mono text-neutral-400">
                       {activeProject.status || "Featured Work"}
                     </span>
@@ -397,7 +407,7 @@ export const HomeWorkSection: React.FC = () => {
                   onClick={() => scrollToProject(activeIndex - 1)}
                   disabled={activeIndex === 0}
                   aria-label="Previous project"
-                  className="w-11 h-11 rounded-full bg-white/[0.12] hover:bg-white/[0.24] border border-white/15 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-white/[0.12]"
+                  className="w-11 h-11 rounded-full border border-white/40 bg-transparent hover:bg-white/15 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed"
                 >
                   <FiArrowUp className="w-4 h-4" />
                 </button>
@@ -406,7 +416,7 @@ export const HomeWorkSection: React.FC = () => {
                   onClick={() => scrollToProject(activeIndex + 1)}
                   disabled={activeIndex === featuredProjects.length - 1}
                   aria-label="Next project"
-                  className="w-11 h-11 rounded-full bg-white/[0.12] hover:bg-white/[0.24] border border-white/15 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-white/[0.12]"
+                  className="w-11 h-11 rounded-full bg-white hover:bg-[#DCE4F5] flex items-center justify-center text-[#070B1E] transition-all cursor-pointer active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed"
                 >
                   <FiArrowDown className="w-4 h-4" />
                 </button>
@@ -467,8 +477,8 @@ export const HomeWorkSection: React.FC = () => {
             >
               {/* Pills */}
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/25 bg-white/[0.04] text-[11px] font-medium text-white">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF4B0A]" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/25 bg-white/[0.06] text-[11px] font-medium text-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#7F9AD1]" />
                   {project.filterCategory}
                 </span>
                 <span className="inline-flex items-center px-3 py-1 rounded-full border border-white/20 text-[11px] font-medium text-neutral-300">
@@ -531,7 +541,7 @@ export const HomeWorkSection: React.FC = () => {
 
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-neutral-950 text-xs font-semibold flex-shrink-0 hover:bg-[#FF4B0A] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#070B1E] text-xs font-medium flex-shrink-0 hover:bg-[#DCE4F5] transition-colors"
                 >
                   <span>Case Study</span>
                   <FiArrowUpRight className="w-3.5 h-3.5" />
@@ -548,7 +558,7 @@ export const HomeWorkSection: React.FC = () => {
           </p>
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-neutral-950 text-sm font-semibold hover:bg-[#FF4B0A] hover:text-white transition-all"
+            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#070B1E] text-sm font-medium hover:bg-[#DCE4F5] transition-all"
           >
             <span>Explore All Projects &amp; Case Studies</span>
             <FiArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

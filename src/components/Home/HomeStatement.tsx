@@ -10,7 +10,7 @@ export const HomeStatement: React.FC = () => {
   return (
     <section
       id="about"
-      className="w-full py-20 sm:py-28 md:py-36 bg-white dark:bg-black text-neutral-900 dark:text-white transition-colors duration-300"
+      className="navy-surface w-full py-20 sm:py-28 md:py-32 text-white relative overflow-hidden"
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -22,41 +22,42 @@ export const HomeStatement: React.FC = () => {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7"
           >
-            <h2 className="font-debata text-2xl sm:text-4xl md:text-[42px] lg:text-[46px] font-semibold leading-[1.2] tracking-[-0.025em] text-neutral-950 dark:text-white">
+            <div className="text-[11px] uppercase tracking-[0.2em] text-[#B8C4E4] font-medium mb-5">
+              ABOUT
+            </div>
+            <h2 className="text-2xl sm:text-4xl md:text-[42px] lg:text-[44px] font-medium leading-[1.22] tracking-[-0.025em] text-white">
               {profileData.shortBio}
             </h2>
           </motion.div>
 
-          {/* Right Column: Rest of Professional Summary + CTA */}
+          {/* Right Column: Supporting Summary + Pill CTA */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-8 pt-1"
+            className="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-8 pt-6"
           >
-            <p className="font-modernist text-base sm:text-lg text-neutral-600 dark:text-[#A5ADBD] leading-relaxed max-w-md lg:text-right font-normal">
+            <p className="text-base sm:text-lg text-[#B8C4E4] leading-relaxed max-w-md lg:text-right font-normal">
               Skilled in creating responsive websites, designing user-friendly interfaces, and developing creative digital solutions using modern design and development tools. Experienced in working on real-world projects, collaborating with teams, and managing multiple tasks effectively.
             </p>
 
-            {/* "More about Darani" CTA with round arrow button */}
             <Link
               href="/about"
               data-cursor="LINK"
-              className="group inline-flex items-center gap-4 text-base sm:text-lg font-modernist font-medium text-neutral-900 dark:text-white hover:text-black dark:hover:text-neutral-200 transition-colors"
+              className="group inline-flex items-center gap-3 text-sm sm:text-base font-medium text-white transition-colors"
             >
-              <span className="relative">
+              <span className="px-5 py-2.5 rounded-full bg-white text-[#070B1E] group-hover:bg-[#DCE4F5] transition-colors shadow-[0_8px_24px_rgba(5,11,46,0.3)]">
                 More about Darani
-                <span className="absolute left-0 -bottom-1 w-0 h-[1.5px] bg-black dark:bg-white group-hover:w-full transition-all duration-300" />
               </span>
 
               <motion.div
-                whileHover={{ scale: 1.1, rotate: 45 }}
+                whileHover={{ scale: 1.08, rotate: 45 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                className="w-12 h-12 rounded-full border border-neutral-300 dark:border-white/20 bg-neutral-100 dark:bg-white/10 flex items-center justify-center text-black dark:text-white group-hover:bg-black group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-black transition-colors duration-300 shadow-sm"
+                className="w-11 h-11 rounded-full bg-white text-[#070B1E] flex items-center justify-center group-hover:bg-[#7F9AD1] group-hover:text-white transition-colors duration-300 shadow-sm"
               >
-                <FiArrowUpRight className="w-5 h-5 transition-transform duration-300" />
+                <FiArrowUpRight className="w-5 h-5" />
               </motion.div>
             </Link>
           </motion.div>

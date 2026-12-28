@@ -106,7 +106,7 @@ export const GlassHeader: React.FC = () => {
             <nav
               role="navigation"
               aria-label="Sticky Glass Navigation"
-              className="pointer-events-auto flex items-center gap-4 sm:gap-6 lg:gap-7 px-5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-white/80 dark:bg-[#121316]/80 backdrop-blur-xl sm:backdrop-blur-2xl border border-black/[0.08] dark:border-white/[0.12] shadow-[0_8px_32px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)] transition-all duration-300"
+              className="pointer-events-auto flex items-center gap-4 sm:gap-6 lg:gap-7 px-5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#0B1444]/75 backdrop-blur-2xl border border-white/20 shadow-[0_12px_36px_rgba(5,11,46,0.45),0_0_24px_rgba(31,63,232,0.2)] transition-all duration-300"
             >
               {navItems.map((item) => {
                 const active = isItemActive(item);
@@ -115,17 +115,17 @@ export const GlassHeader: React.FC = () => {
                     key={item.label}
                     href={item.href}
                     onClick={(e: React.MouseEvent<HTMLAnchorElement>) => handleItemClick(e, item)}
-                    className={`relative text-xs sm:text-sm font-modernist tracking-normal py-0.5 transition-colors duration-200 ${
+                    className={`relative text-xs sm:text-sm tracking-normal py-0.5 transition-colors duration-200 ${
                       active
-                        ? "font-bold text-neutral-950 dark:text-white"
-                        : "font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+                        ? "font-semibold text-white"
+                        : "font-medium text-[#B8C4E4] hover:text-white"
                     }`}
                   >
                     <span>{item.label}</span>
                     {active && (
                       <motion.span
                         layoutId="activeGlassDot"
-                        className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#FF4B0A]"
+                        className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#7F9AD1]"
                         transition={{ type: "spring", stiffness: 380, damping: 28 }}
                       />
                     )}

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function AchievementsPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-neutral-950 text-neutral-900 dark:text-white selection:bg-indigo-500 selection:text-white transition-colors duration-300">
+    <div className="min-h-screen cobalt-atmosphere text-white selection:bg-[#2845EC] selection:text-white transition-colors duration-300">
       <FloatingDock />
 
       {/* Top Header */}

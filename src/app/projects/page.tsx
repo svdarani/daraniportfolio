@@ -35,24 +35,24 @@ export default function ProjectsPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#0B0C10] text-neutral-900 dark:text-white font-modernist selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors duration-300">
+    <div className="min-h-screen cobalt-atmosphere text-white selection:bg-[#2845EC] selection:text-white transition-colors duration-300">
       {/* Global Navigation (Bottom Dock) */}
       <NovaNavbar />
 
       <main className="pt-20 sm:pt-28 pb-24 max-w-[1320px] mx-auto px-5 sm:px-8">
         {/* Page Header matching Reference Image */}
         <div className="mb-14 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-neutral-300 dark:border-white/15 bg-white/60 dark:bg-white/5 backdrop-blur-xs text-[11px] uppercase tracking-[0.14em] font-modernist font-semibold text-neutral-700 dark:text-neutral-300 mb-6 shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/25 bg-white/10 backdrop-blur-md text-[11px] uppercase tracking-[0.14em] font-medium text-white mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#B8C8EB] animate-pulse" />
             <span>PORTFOLIO &amp; ARCHIVE</span>
           </div>
 
-          <h1 className="font-debata text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight text-neutral-950 dark:text-white mb-3">
-            Work.
+          <h1 className="text-5xl sm:text-7xl lg:text-8xl font-medium tracking-[-0.03em] text-white mb-3">
+            Projects.
           </h1>
 
-          <p className="font-modernist text-base sm:text-xl text-neutral-500 dark:text-neutral-400 font-normal">
-            A selection of my latest work.
+          <p className="text-base sm:text-xl text-[#DCE4F5] font-normal">
+            Selected event branding &amp; creative design work.
           </p>
         </div>
 
@@ -67,16 +67,16 @@ export default function ProjectsPage() {
                   key={cat}
                   type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-modernist transition-all duration-200 cursor-pointer ${
+                  className={`relative px-4 py-2 rounded-full text-xs sm:text-sm transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? "text-white dark:text-black font-semibold shadow-xs"
-                      : "text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white bg-white/70 dark:bg-white/5 border border-neutral-200 dark:border-white/10 hover:border-neutral-400"
+                      ? "text-[#070B1E] font-semibold shadow-xs"
+                      : "text-white/80 hover:text-white bg-white/10 border border-white/20 hover:border-white/40"
                   }`}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="work-filter-pill"
-                      className="absolute inset-0 rounded-full bg-neutral-950 dark:bg-white z-0"
+                      className="absolute inset-0 rounded-full bg-white z-0"
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
@@ -94,7 +94,7 @@ export default function ProjectsPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search projects..."
-              className="w-full pl-10 pr-4 py-2 rounded-full bg-white/80 dark:bg-white/5 border border-neutral-300/80 dark:border-white/10 text-xs sm:text-sm font-modernist text-neutral-900 dark:text-white placeholder-neutral-400 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+              className="w-full pl-10 pr-4 py-2 rounded-full bg-white/10 border border-white/25 text-xs sm:text-sm text-white placeholder-white/60 focus:outline-none focus:border-white transition-colors"
             />
           </div>
         </div>
@@ -151,13 +151,13 @@ export default function ProjectsPage() {
                     {/* Typography below image matching Reference Image */}
                     <div className="pt-4 sm:pt-5">
                       <div className="flex items-center justify-between gap-3">
-                        <h2 className="font-debata text-xl sm:text-2xl font-bold text-neutral-950 dark:text-white tracking-tight group-hover:text-neutral-600 dark:group-hover:text-neutral-300 transition-colors">
+                        <h2 className="text-xl sm:text-2xl font-medium text-white tracking-tight group-hover:text-[#DCE4F5] transition-colors">
                           {project.title}
                         </h2>
-                        <FiArrowUpRight className="w-5 h-5 text-neutral-400 group-hover:text-neutral-950 dark:group-hover:text-white transition-all transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0" />
+                        <FiArrowUpRight className="w-5 h-5 text-[#B8C8EB] group-hover:text-white transition-all transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0" />
                       </div>
 
-                      <p className="font-modernist text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 line-clamp-2 leading-relaxed mt-1 font-normal">
+                      <p className="text-xs sm:text-sm text-[#C8D5F7] line-clamp-2 leading-relaxed mt-1 font-normal">
                         {project.description}
                       </p>
                     </div>
@@ -169,18 +169,18 @@ export default function ProjectsPage() {
         )}
 
         {/* Minimalist Bottom CTA Block */}
-        <section className="p-8 sm:p-14 rounded-3xl bg-white dark:bg-[#121318] border border-neutral-300/80 dark:border-white/10 flex flex-col md:flex-row items-center justify-between gap-8 shadow-xs">
+        <section className="p-8 sm:p-14 rounded-[30px] bg-white text-[#070B1E] border border-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-[0_24px_60px_rgba(5,11,46,0.22)]">
           <div>
-            <h2 className="font-debata text-2xl sm:text-4xl font-bold text-neutral-950 dark:text-white mb-2 tracking-tight">
-              Have a concept in mind?
+            <h2 className="text-2xl sm:text-4xl font-medium text-[#070B1E] mb-2 tracking-tight">
+              Have a project in mind?
             </h2>
-            <p className="font-modernist text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
-              Let&apos;s turn your requirements into intuitive interfaces, brand systems, and production web apps.
+            <p className="text-sm sm:text-base text-[#5D6884]">
+              Let&apos;s connect and build something meaningful together.
             </p>
           </div>
           <Link
             href="/contact"
-            className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black font-modernist font-semibold text-sm transition-all duration-300 shadow-sm"
+            className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#070B1E] hover:bg-[#0F2BD8] text-white font-medium text-sm transition-all duration-300 shadow-sm"
           >
             <span>Let&apos;s Connect</span>
             <FiArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

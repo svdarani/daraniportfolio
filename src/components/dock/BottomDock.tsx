@@ -168,7 +168,7 @@ export const BottomDock: React.FC<{ className?: string }> = ({ className = "" })
         onMouseLeave={() => mouseX.set(Infinity)}
         role="navigation"
         aria-label="Bottom Dock Navigation"
-        className="flex items-end gap-2 md:gap-2.5 px-3 pb-2.5 pt-2.5 rounded-[24px] bg-[#141517]/95 backdrop-blur-xl border border-white/10 shadow-[0_14px_45px_rgba(0,0,0,0.65),0_2px_8px_rgba(0,0,0,0.4)] select-none h-[60px]"
+        className="flex items-end gap-2 md:gap-2.5 px-3 pb-2.5 pt-2.5 rounded-[24px] bg-[#07103F]/90 backdrop-blur-2xl border border-white/15 shadow-[0_14px_45px_rgba(5,11,46,0.7),0_0_24px_rgba(15,43,216,0.22)] select-none h-[60px]"
       >
         {dockItems.map((item) => (
           <DockIconItem
@@ -241,7 +241,7 @@ function DockIconItem({
             animate={{ opacity: 1, y: 0, x: "-50%" }}
             exit={{ opacity: 0, y: 4, x: "-50%" }}
             transition={{ duration: 0.12, ease: "easeOut" }}
-            className="absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-[#2b2c31] border border-white/10 text-[12px] font-medium tracking-wide text-white whitespace-nowrap shadow-lg pointer-events-none z-50 select-none"
+            className="absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-[#0F1E6B] border border-white/15 text-[12px] font-medium tracking-wide text-white whitespace-nowrap shadow-lg pointer-events-none z-50 select-none"
           >
             {item.title}
           </motion.div>
@@ -259,8 +259,8 @@ function DockIconItem({
             whileTap={{ scale: 0.92 }}
             className={`relative rounded-full overflow-hidden flex items-center justify-center transition-shadow duration-200 ${
               isActive
-                ? "ring-2 ring-white shadow-[0_0_16px_rgba(34,211,238,0.5)]"
-                : "ring-1 ring-white/20 hover:ring-2 hover:ring-white/70"
+                ? "ring-2 ring-white shadow-[0_0_18px_rgba(127,154,209,0.75)]"
+                : "ring-1 ring-white/25 hover:ring-2 hover:ring-white/80"
             }`}
           >
             <Image
@@ -278,8 +278,8 @@ function DockIconItem({
             whileTap={{ scale: 0.92 }}
             className={`rounded-full flex items-center justify-center transition-colors duration-200 ${
               isActive
-                ? "bg-white/[0.22] text-white ring-1 ring-white/40 shadow-[0_0_12px_rgba(255,255,255,0.2)]"
-                : "bg-[#25262a] text-neutral-200 hover:text-white hover:bg-[#2e2f35]"
+                ? "bg-[#2845EC] text-white ring-1 ring-white/40 shadow-[0_0_14px_rgba(40,69,236,0.5)]"
+                : "bg-white/[0.08] text-[#C8D5F7] hover:text-white hover:bg-white/[0.16]"
             }`}
           >
             <motion.div

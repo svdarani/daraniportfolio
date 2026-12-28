@@ -165,7 +165,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           }}
         />
       </head>
-      <body className="font-sans bg-white text-black dark:bg-black dark:text-white antialiased selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors duration-200">
+      <body className="font-sans bg-[#050B2E] text-white antialiased selection:bg-[#2845EC] selection:text-white transition-colors duration-200">
         <ThemeProvider defaultTheme="dark">
           <CustomCursor />
           <SmoothScroll>{children}</SmoothScroll>
