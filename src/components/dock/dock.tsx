@@ -1,6 +1,6 @@
 "use client";
 
-import { BottomDock } from "./BottomDock";
+import { GlassHeader } from "@/components/layout/GlassHeader";
 
-export { BottomDock };
-export default BottomDock;
+export { GlassHeader as BottomDock };
+export default GlassHeader;

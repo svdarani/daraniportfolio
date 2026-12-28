@@ -24,21 +24,11 @@ export const navItems: NavItem[] = [
 
 export const GlassHeader: React.FC = () => {
   const pathname = usePathname();
-  const [isVisible, setIsVisible] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("About");
 
   useEffect(() => {
     const handleScroll = () => {
       if (pathname === "/") {
-        const heroEl = document.getElementById("hero-section");
-        if (heroEl) {
-          const rect = heroEl.getBoundingClientRect();
-          const passedHero = window.scrollY > 300 || rect.bottom <= 350;
-          setIsVisible(passedHero);
-        } else {
-          setIsVisible(window.scrollY > 250);
-        }
-
         const sections = [
           { id: "skills", label: "Skills" },
           { id: "works", label: "Projects" },
@@ -61,8 +51,6 @@ export const GlassHeader: React.FC = () => {
         if (!found) {
           setActiveSection("About");
         }
-      } else {
-        setIsVisible(true);
       }
     };
 
@@ -116,14 +104,13 @@ export const GlassHeader: React.FC = () => {
       </svg>
 
       <AnimatePresence>
-        {isVisible && (
-          <motion.header
-            initial={{ opacity: 0, y: -26, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20, scale: 0.96 }}
-            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed top-3.5 sm:top-5 left-0 w-full z-50 flex justify-center px-3 pointer-events-none select-none"
-          >
+        <motion.header
+          initial={{ opacity: 0, y: 26, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 20, scale: 0.96 }}
+          transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed bottom-4 sm:bottom-6 left-0 w-full z-50 flex justify-center px-3 pointer-events-none select-none"
+        >
             {/* Outer Container with Gooey Drop Shadow */}
             <nav
               role="navigation"
@@ -245,7 +232,6 @@ export const GlassHeader: React.FC = () => {
               </div>
             </nav>
           </motion.header>
-        )}
       </AnimatePresence>
     </>
   );
