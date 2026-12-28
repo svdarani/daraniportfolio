@@ -2,13 +2,16 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { FiVideo } from "react-icons/fi";
 
 export interface NavItem {
   label: string;
   href: string;
   targetId?: string;
+  dividerBefore?: boolean;
 }
 
 export const navItems: NavItem[] = [
@@ -16,7 +19,7 @@ export const navItems: NavItem[] = [
   { label: "Skills", href: "/skills", targetId: "skills" },
   { label: "Experience", href: "/experience", targetId: "experience" },
   { label: "Projects", href: "/projects", targetId: "works" },
-  { label: "Contact", href: "/contact", targetId: "contact" },
+  { label: "Resume", href: "/resume", dividerBefore: true },
 ];
 
 export const GlassHeader: React.FC = () => {
@@ -26,21 +29,17 @@ export const GlassHeader: React.FC = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      // If we are on the homepage, show after scrolling past the hero section
       if (pathname === "/") {
         const heroEl = document.getElementById("hero-section");
         if (heroEl) {
           const rect = heroEl.getBoundingClientRect();
-          // Trigger when hero section top has scrolled past (~300px) or its bottom is passing view
           const passedHero = window.scrollY > 300 || rect.bottom <= 350;
           setIsVisible(passedHero);
         } else {
           setIsVisible(window.scrollY > 250);
         }
 
-        // Section spy for homepage to update active section indicator
         const sections = [
-          { id: "contact", label: "Contact" },
           { id: "skills", label: "Skills" },
           { id: "works", label: "Projects" },
           { id: "experience", label: "Experience" },
@@ -52,7 +51,7 @@ export const GlassHeader: React.FC = () => {
           const el = document.getElementById(sec.id);
           if (el) {
             const rect = el.getBoundingClientRect();
-            if (rect.top <= 320) {
+            if (rect.top <= 340) {
               setActiveSection(sec.label);
               found = true;
               break;
@@ -63,8 +62,7 @@ export const GlassHeader: React.FC = () => {
           setActiveSection("About");
         }
       } else {
-        // On subpages, show when scrolled past initial banner
-        setIsVisible(window.scrollY > 60);
+        setIsVisible(true);
       }
     };
 
@@ -73,12 +71,16 @@ export const GlassHeader: React.FC = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [pathname]);
 
-  const handleItemClick = (e: React.MouseEvent<HTMLAnchorElement>, item: NavItem) => {
+  const handleItemClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    item: NavItem
+  ) => {
     if (pathname === "/" && item.targetId) {
       const el = document.getElementById(item.targetId);
       if (el) {
         e.preventDefault();
         el.scrollIntoView({ behavior: "smooth" });
+        setActiveSection(item.label);
       }
     }
   };
@@ -91,52 +93,161 @@ export const GlassHeader: React.FC = () => {
   };
 
   return (
-    <AnimatePresence>
-      {isVisible && (
-        <motion.header
-          initial={{ opacity: 0, y: -22, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -18, scale: 0.97 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed top-0 left-0 w-full z-40 pointer-events-none select-none"
-        >
-          {/* Max-width container matching Hero Billboard bounds, aligning nav to the right */}
-          <div className="w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-5 flex items-center justify-end">
-            {/* Right-aligned Glassmorphism Navigation Capsule */}
+    <>
+      {/* Hidden SVG Gooey Metaball Filter — applied ONLY to the dark outer shell */}
+      <svg
+        width="0"
+        height="0"
+        className="absolute pointer-events-none"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="aboichuk-gooey-nav">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="6.5" result="blur" />
+            <feColorMatrix
+              in="blur"
+              mode="matrix"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"
+              result="goo"
+            />
+            <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+          </filter>
+        </defs>
+      </svg>
+
+      <AnimatePresence>
+        {isVisible && (
+          <motion.header
+            initial={{ opacity: 0, y: -26, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.96 }}
+            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed top-3.5 sm:top-5 left-0 w-full z-50 flex justify-center px-3 pointer-events-none select-none"
+          >
+            {/* Outer Container with Gooey Drop Shadow */}
             <nav
               role="navigation"
-              aria-label="Sticky Glass Navigation"
-              className="pointer-events-auto flex items-center gap-4 sm:gap-6 lg:gap-7 px-5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#0B1444]/75 backdrop-blur-2xl border border-white/20 shadow-[0_12px_36px_rgba(5,11,46,0.45),0_0_24px_rgba(31,63,232,0.2)] transition-all duration-300"
+              aria-label="Primary Floating Navigation"
+              className="pointer-events-auto relative flex items-center"
+              style={{
+                filter: "drop-shadow(0 16px 36px rgba(3, 7, 28, 0.52))",
+              }}
             >
-              {navItems.map((item) => {
-                const active = isItemActive(item);
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    onClick={(e: React.MouseEvent<HTMLAnchorElement>) => handleItemClick(e, item)}
-                    className={`relative text-xs sm:text-sm tracking-normal py-0.5 transition-colors duration-200 ${
-                      active
-                        ? "font-semibold text-white"
-                        : "font-medium text-[#B8C4E4] hover:text-white"
-                    }`}
+              {/* LAYER 1: Liquid Gooey Dark Shell (exact concave necks between the 3 pills) */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 flex items-center gap-[5px] sm:gap-[7px] pointer-events-none"
+                style={{ filter: "url(#aboichuk-gooey-nav)" }}
+              >
+                {/* Left circle backing */}
+                <div className="w-[50px] h-[50px] sm:w-[54px] sm:h-[54px] rounded-full bg-[#06091A] flex-shrink-0" />
+                {/* Center nav capsule backing (matches foreground nav width exactly) */}
+                <div className="h-[50px] sm:h-[54px] flex-1 min-w-0 rounded-full bg-[#06091A]" />
+                {/* Right CTA pill backing */}
+                <div className="w-[50px] sm:w-[152px] h-[50px] sm:h-[54px] rounded-full bg-[#06091A] flex-shrink-0" />
+              </div>
+
+              {/* LAYER 2: Razor-Sharp Foreground Controls & Luminous Inner Bevels */}
+              <div className="relative z-10 flex items-center gap-[5px] sm:gap-[7px]">
+                {/* 1. Left Circular Avatar / Brand Mark */}
+                <Link
+                  href="/"
+                  aria-label="Home — Darani Viswanathan"
+                  className="w-[50px] h-[50px] sm:w-[54px] sm:h-[54px] p-[6px] flex items-center justify-center rounded-full flex-shrink-0 group"
+                >
+                  <div className="relative w-full h-full rounded-full overflow-hidden ring-1 ring-white/25 group-hover:ring-white/60 transition-all duration-300 bg-[#0A1344]">
+                    <Image
+                      src="/images/darani-avatar.png"
+                      alt="Darani Viswanathan"
+                      fill
+                      sizes="44px"
+                      className="object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-300"
+                    />
+                  </div>
+                </Link>
+
+                {/* 2. Center Recessed Glass Navigation Pill */}
+                <div className="h-[50px] sm:h-[54px] p-[6px] flex items-center">
+                  <div className="h-full px-1.5 sm:px-2 flex items-center gap-0.5 sm:gap-1 rounded-full bg-white/[0.06] border border-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md">
+                    {navItems.map((item) => {
+                      const active = isItemActive(item);
+                      const hideOnTiny = item.label === "Experience" || item.label === "Resume";
+                      return (
+                        <React.Fragment key={item.label}>
+                          {item.dividerBefore && (
+                            <span
+                              aria-hidden="true"
+                              className="hidden sm:block w-px h-3.5 bg-white/20 mx-1"
+                            />
+                          )}
+                          <Link
+                            href={item.href}
+                            onClick={(e: React.MouseEvent<HTMLAnchorElement>) =>
+                              handleItemClick(e, item)
+                            }
+                            className={`relative px-2.5 sm:px-3.5 py-1.5 rounded-full text-[12px] sm:text-[13.5px] leading-none transition-colors duration-200 whitespace-nowrap ${
+                              hideOnTiny ? "hidden sm:inline-flex" : "inline-flex"
+                            } items-center justify-center ${
+                              active
+                                ? "text-white font-semibold"
+                                : "text-[#9CA7C4] hover:text-white font-medium"
+                            }`}
+                          >
+                            {active && (
+                              <motion.span
+                                layoutId="aboichukActivePill"
+                                transition={{
+                                  type: "spring",
+                                  stiffness: 420,
+                                  damping: 32,
+                                }}
+                                className="absolute inset-0 rounded-full bg-white/[0.14] border border-white/[0.14] shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]"
+                              />
+                            )}
+                            <span className="relative z-10">{item.label}</span>
+                          </Link>
+                        </React.Fragment>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 3. Right Specular "Book a call" / Contact Pill */}
+                <Link
+                  href="/contact"
+                  aria-label="Book a call — Contact Darani"
+                  className="h-[50px] sm:h-[54px] p-[6px] flex items-center flex-shrink-0 group"
+                >
+                  <div
+                    className="h-full w-[38px] sm:w-[140px] rounded-full flex items-center justify-center gap-2 border border-white/25 group-hover:border-white/55 transition-all duration-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),inset_0_-1px_6px_rgba(127,154,209,0.25)] overflow-hidden relative"
+                    style={{
+                      background:
+                        "radial-gradient(120% 140% at 85% 90%, rgba(127, 154, 209, 0.34) 0%, rgba(30, 50, 120, 0.22) 45%, rgba(18, 22, 42, 0.92) 100%)",
+                    }}
                   >
-                    <span>{item.label}</span>
-                    {active && (
-                      <motion.span
-                        layoutId="activeGlassDot"
-                        className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#7F9AD1]"
-                        transition={{ type: "spring", stiffness: 380, damping: 28 }}
-                      />
-                    )}
-                  </Link>
-                );
-              })}
+                    {/* Subtle diagonal silk sheen */}
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 pointer-events-none opacity-45 group-hover:opacity-70 transition-opacity duration-300"
+                      style={{
+                        background:
+                          "linear-gradient(125deg, transparent 30%, rgba(255,255,255,0.22) 48%, transparent 64%)",
+                      }}
+                    />
+                    <span className="relative z-10 w-5 h-5 rounded-md bg-gradient-to-br from-[#FFE14D] to-[#F59E0B] text-[#1A1300] flex items-center justify-center shadow-[0_0_12px_rgba(255,214,64,0.45)] flex-shrink-0">
+                      <FiVideo className="w-3 h-3 stroke-[2.5]" />
+                    </span>
+                    <span className="relative z-10 hidden sm:inline text-[13.5px] font-semibold text-white tracking-[-0.01em] whitespace-nowrap">
+                      Book a call
+                    </span>
+                  </div>
+                </Link>
+              </div>
             </nav>
-          </div>
-        </motion.header>
-      )}
-    </AnimatePresence>
+          </motion.header>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 
