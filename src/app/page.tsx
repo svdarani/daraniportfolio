@@ -6,6 +6,7 @@ import { NovaHero } from "@/components/sections/NovaHero";
 import { HomeStatement } from "@/components/Home/HomeStatement";
 import { ExperienceSection } from "@/components/Home/ExperienceSection";
 import { HomeWorkSection } from "@/components/Home/HomeWorkSection";
+import { ProcessSection } from "@/components/Home/ProcessSection";
 import { CreativeDeveloperPillars } from "@/components/Home/CreativeDeveloperPillars";
 import { TalkContactSection } from "@/components/Home/TalkContactSection";
 import { OversizedFooter } from "@/components/Home/OversizedFooter";
@@ -38,7 +39,10 @@ export default function Home() {
       {/* 03. Work Section (matching reference model) */}
       <HomeWorkSection />
 
-      {/* 03. The Creative Developer You Wish You Hired Sooner! */}
+      {/* 04. 5 steps from the first call to launch */}
+      <ProcessSection />
+
+      {/* 05. Skills Section */}
       <CreativeDeveloperPillars />
 
       {/* 04. That's all for now. Got a project in mind? Let's Talk */}

@@ -10,15 +10,14 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { FiArrowRight, FiVideo } from "react-icons/fi";
+import { FiArrowRight, FiLayers } from "react-icons/fi";
 import { profileData } from "@/data/profile";
-import { BookCallModal, ProjectBriefModal } from "@/components/ui/ProjectModals";
+import { ProjectBriefModal } from "@/components/ui/ProjectModals";
 import { SpotlightButton } from "@/components/ui/SpotlightButton";
 
 export const NovaHero: React.FC = () => {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const [tipOpen, setTipOpen] = useState(false);
-  const [bookOpen, setBookOpen] = useState(false);
   const [briefOpen, setBriefOpen] = useState(false);
 
   // Scroll-linked pinned hero choreography
@@ -226,13 +225,16 @@ export const NovaHero: React.FC = () => {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto mb-4">
               <SpotlightButton
                 variant="dark"
-                onClick={() => setBookOpen(true)}
+                onClick={() => {
+                  const el = document.getElementById("works");
+                  if (el) el.scrollIntoView({ behavior: "smooth" });
+                }}
                 className="px-6 h-12 text-[15px] leading-[1.25] tracking-[-0.006em] font-medium"
               >
                 <span className="w-5 h-5 rounded-md bg-gradient-to-br from-[#FFE14D] to-[#F59E0B] text-[#1A1300] flex items-center justify-center shadow-[0_0_12px_rgba(255,214,64,0.45)]">
-                  <FiVideo className="w-3 h-3 stroke-[2.5]" />
+                  <FiLayers className="w-3 h-3 stroke-[2.5]" />
                 </span>
-                <span>Book a call</span>
+                <span>View My Creatives</span>
               </SpotlightButton>
 
               <SpotlightButton
@@ -266,8 +268,7 @@ export const NovaHero: React.FC = () => {
         </section>
       </div>
 
-      {/* Working Interactive Modals */}
-      <BookCallModal isOpen={bookOpen} onClose={() => setBookOpen(false)} />
+      {/* Working Interactive Modal */}
       <ProjectBriefModal isOpen={briefOpen} onClose={() => setBriefOpen(false)} />
     </>
   );
