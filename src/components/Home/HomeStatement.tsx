@@ -1,155 +1,332 @@
 "use client";
 
-import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import React, { useRef, useState } from "react";
+import Link from "next/link";
+import {
+  AnimatePresence,
+  motion,
+  MotionValue,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import { FiFileText, FiGithub, FiLinkedin, FiMail, FiPhone } from "react-icons/fi";
+import { socialsData } from "@/data/socials";
 
-function HighlightWord({
-  children,
-  variant = "underline",
-  color = "#7F9AD1",
+type Token =
+  | { kind: "word"; text: string }
+  | { kind: "marker"; text: string }
+  | { kind: "circlePink"; text: string }
+  | { kind: "circleCyan"; text: string }
+  | { kind: "tip"; text: string; detail: string };
+
+const paragraphs: Token[][] = [
+  [
+    { kind: "word", text: "Third-year" },
+    { kind: "word", text: "B.Tech" },
+    { kind: "word", text: "student" },
+    { kind: "word", text: "in" },
+    { kind: "word", text: "Artificial" },
+    { kind: "word", text: "Intelligence" },
+    { kind: "word", text: "&" },
+    { kind: "word", text: "Data" },
+    { kind: "word", text: "Science" },
+    { kind: "word", text: "with" },
+    { kind: "marker", text: "20+ months" },
+    { kind: "word", text: "of" },
+    { kind: "word", text: "hands-on" },
+    { kind: "word", text: "experience" },
+    { kind: "word", text: "across" },
+    { kind: "word", text: "graphic" },
+    { kind: "word", text: "design," },
+    { kind: "word", text: "UI/UX" },
+    { kind: "word", text: "design," },
+    { kind: "word", text: "web" },
+    { kind: "word", text: "development," },
+    { kind: "word", text: "and" },
+    { kind: "word", text: "branding." },
+  ],
+  [
+    { kind: "word", text: "At" },
+    {
+      kind: "tip",
+      text: "Aakam Shine Incubation Centre",
+      detail: "UI/UX & Branding Intern · Nov 2025 – Jan 2026",
+    },
+    { kind: "word", text: "I" },
+    { kind: "word", text: "designed" },
+    { kind: "circlePink", text: "20+ UI screens" },
+    { kind: "word", text: "and" },
+    { kind: "circleCyan", text: "100+ promotional designs," },
+    { kind: "word", text: "alongside" },
+    { kind: "word", text: "roles" },
+    { kind: "word", text: "at" },
+    {
+      kind: "tip",
+      text: "Aakam360 Venture Studio",
+      detail: "Venture Branding & Design Intern · Sep 2025 – Oct 2025",
+    },
+    {
+      kind: "tip",
+      text: "StartNet Ventures Pvt. Ltd.",
+      detail: "Graphic Designer Intern · Jan 2025 – Apr 2025",
+    },
+    { kind: "word", text: "and" },
+    {
+      kind: "tip",
+      text: "Artza Designs.",
+      detail: "Design Strategist & Founder · Apr 2025 – Present",
+    },
+  ],
+  [
+    { kind: "word", text: "Skilled" },
+    { kind: "word", text: "in" },
+    { kind: "word", text: "creating" },
+    { kind: "word", text: "responsive" },
+    { kind: "word", text: "websites," },
+    { kind: "word", text: "designing" },
+    { kind: "word", text: "user-friendly" },
+    { kind: "word", text: "interfaces," },
+    { kind: "word", text: "and" },
+    { kind: "word", text: "developing" },
+    { kind: "word", text: "creative" },
+    { kind: "word", text: "digital" },
+    { kind: "word", text: "solutions" },
+    { kind: "word", text: "using" },
+    { kind: "word", text: "modern" },
+    { kind: "word", text: "tools." },
+  ],
+];
+
+const totalTokens = paragraphs.reduce((sum, p) => sum + p.length, 0);
+
+function ScrollToken({
+  token,
+  index,
+  progress,
 }: {
-  children: React.ReactNode;
-  variant?: "underline" | "circle";
-  color?: string;
+  token: Token;
+  index: number;
+  progress: MotionValue<number>;
 }) {
-  return (
-    <span className="relative inline-block whitespace-nowrap mx-0.5">
-      <span className="relative z-10 text-white">{children}</span>
-      {variant === "underline" ? (
+  const [hovered, setHovered] = useState(false);
+
+  const start = (index / totalTokens) * 0.85;
+  const end = Math.min(1, start + 0.14);
+  const opacity = useTransform(progress, [start, end], [0.16, 1]);
+  const strokeLength = useTransform(progress, [start, Math.min(1, end + 0.08)], [0, 1]);
+
+  if (token.kind === "marker") {
+    return (
+      <motion.span style={{ opacity }} className="relative inline-block mx-1 px-2 py-0.5 whitespace-nowrap">
+        <motion.span
+          aria-hidden="true"
+          style={{ scaleX: strokeLength, transformOrigin: "left center" }}
+          className="absolute inset-0 rounded-[6px] bg-[#FFE64D] -rotate-[0.8deg] z-0"
+        />
+        <span className="relative z-10 text-[#070B1E] font-medium">{token.text}</span>
+      </motion.span>
+    );
+  }
+
+  if (token.kind === "circlePink" || token.kind === "circleCyan") {
+    const color = token.kind === "circlePink" ? "#FF4D8D" : "#38BDF8";
+    return (
+      <motion.span style={{ opacity }} className="relative inline-block mx-1 whitespace-nowrap">
+        <span className="relative z-10 text-white font-medium">{token.text}</span>
         <svg
           aria-hidden="true"
-          viewBox="0 0 220 18"
+          viewBox="0 0 260 68"
           fill="none"
           preserveAspectRatio="none"
-          className="absolute -bottom-1 left-[-4%] w-[108%] h-[14px] pointer-events-none z-0"
+          className="absolute -inset-x-2.5 -inset-y-1.5 w-[calc(100%+20px)] h-[calc(100%+12px)] pointer-events-none z-0"
         >
           <motion.path
-            d="M3 12C55 5 140 3 217 11"
-            stroke={color}
-            strokeWidth="7"
-            strokeLinecap="round"
-            initial={{ pathLength: 0, opacity: 0 }}
-            whileInView={{ pathLength: 1, opacity: 0.72 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          />
-        </svg>
-      ) : (
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 260 72"
-          fill="none"
-          preserveAspectRatio="none"
-          className="absolute -inset-x-3 -inset-y-1.5 w-[calc(100%+24px)] h-[calc(100%+12px)] pointer-events-none z-0"
-        >
-          <motion.path
-            d="M16 36C14 14 78 6 142 8C206 10 248 20 245 38C242 56 186 66 120 65C54 64 12 52 24 28"
+            d="M14 34C12 12 76 5 140 7C204 9 248 19 246 36C244 54 188 64 122 63C56 62 12 51 22 28"
             stroke={color}
             strokeWidth="3.5"
             strokeLinecap="round"
-            initial={{ pathLength: 0, opacity: 0 }}
-            whileInView={{ pathLength: 1, opacity: 0.8 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{ duration: 0.95, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            style={{ pathLength: strokeLength }}
           />
         </svg>
-      )}
-    </span>
-  );
-}
+      </motion.span>
+    );
+  }
 
-function TooltipRole({
-  label,
-  detail,
-}: {
-  label: string;
-  detail: string;
-}) {
-  const [open, setOpen] = useState(false);
+  if (token.kind === "tip") {
+    return (
+      <motion.span
+        style={{ opacity }}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setHovered(true)}
+        onBlur={() => setHovered(false)}
+        tabIndex={0}
+        className="relative inline-block mr-[0.26em] border-b border-dashed border-[#B8C8EB]/70 text-white cursor-pointer outline-none"
+      >
+        {token.text}
+        <AnimatePresence>
+          {hovered && (
+            <motion.span
+              role="tooltip"
+              initial={{ opacity: 0, y: 6, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 4, scale: 0.94 }}
+              transition={{ duration: 0.16 }}
+              className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 px-3 py-1.5 rounded-xl bg-white text-[#070B1E] text-xs font-medium whitespace-nowrap shadow-[0_12px_28px_rgba(3,7,28,0.5)] z-30 pointer-events-none"
+            >
+              {token.detail}
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </motion.span>
+    );
+  }
+
   return (
-    <span
-      className="relative inline-block cursor-pointer border-b border-dashed border-[#B8C8EB]/60 text-white hover:text-[#DCE4F5] transition-colors"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      onFocus={() => setOpen(true)}
-      onBlur={() => setOpen(false)}
-      tabIndex={0}
-    >
-      {label}
-      <AnimatePresence>
-        {open && (
-          <motion.span
-            role="tooltip"
-            initial={{ opacity: 0, y: 6, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 4, scale: 0.95 }}
-            transition={{ duration: 0.16 }}
-            className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 px-3 py-1.5 rounded-xl bg-white text-[#070B1E] text-xs font-medium whitespace-nowrap shadow-[0_12px_28px_rgba(3,7,28,0.45)] z-30 pointer-events-none"
-          >
-            {detail}
-          </motion.span>
-        )}
-      </AnimatePresence>
-    </span>
+    <motion.span style={{ opacity }} className="inline-block mr-[0.26em]">
+      {token.text}
+    </motion.span>
   );
 }
 
 export const HomeStatement: React.FC = () => {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 82%", "end 52%"],
+  });
+
+  const linkedin = socialsData.links.find((l) => l.platform === "LinkedIn");
+  const github = socialsData.links.find((l) => l.platform === "GitHub");
+
+  const socialButtons = [
+    linkedin && {
+      label: "LinkedIn",
+      href: linkedin.url,
+      external: true,
+      bg: "bg-[#0A66C2] text-white",
+      icon: <FiLinkedin className="w-5 h-5" />,
+    },
+    github && {
+      label: "GitHub",
+      href: github.url,
+      external: true,
+      bg: "bg-[#070B1E] text-white",
+      icon: <FiGithub className="w-5 h-5" />,
+    },
+    {
+      label: "Email",
+      href: `mailto:${socialsData.email}`,
+      external: false,
+      bg: "bg-gradient-to-br from-[#3B82F6] to-[#1D4ED8] text-white",
+      icon: <FiMail className="w-5 h-5" />,
+    },
+    {
+      label: "Call",
+      href: `tel:${socialsData.phone.replace(/\s+/g, "")}`,
+      external: false,
+      bg: "bg-gradient-to-br from-[#22C55E] to-[#16A34A] text-white",
+      icon: <FiPhone className="w-5 h-5" />,
+    },
+    {
+      label: "Resume",
+      href: "/resume",
+      external: false,
+      bg: "bg-gradient-to-br from-[#EC4899] to-[#DB2777] text-white",
+      icon: <FiFileText className="w-5 h-5" />,
+    },
+  ].filter(Boolean) as {
+    label: string;
+    href: string;
+    external: boolean;
+    bg: string;
+    icon: React.ReactNode;
+  }[];
+
+  let runningIndex = 0;
+
   return (
     <section
       id="about"
       className="navy-surface w-full py-24 sm:py-32 lg:py-36 text-white relative overflow-hidden"
     >
-      <div className="max-w-[960px] mx-auto px-5 sm:px-8 text-center md:text-left">
-        <div className="text-[11px] uppercase tracking-[0.2em] text-[#B8C4E4] font-medium mb-8">
-          ABOUT
+      <div
+        ref={containerRef}
+        className="max-w-[920px] mx-auto px-5 sm:px-8"
+      >
+        <div className="space-y-9 text-[25px] sm:text-[34px] lg:text-[40px] font-normal leading-[1.34] tracking-[-0.025em] text-white">
+          {paragraphs.map((tokens, pIdx) => (
+            <p key={pIdx} className="leading-[1.38]">
+              {tokens.map((token, tIdx) => {
+                const idx = runningIndex++;
+                return (
+                  <ScrollToken
+                    key={`${pIdx}-${tIdx}`}
+                    token={token}
+                    index={idx}
+                    progress={scrollYProgress}
+                  />
+                );
+              })}
+            </p>
+          ))}
+
+          <p className="text-white pt-1">Let&apos;s connect.</p>
         </div>
 
-        <div className="space-y-8 text-[24px] sm:text-[32px] lg:text-[38px] font-normal leading-[1.36] tracking-[-0.025em] text-[#B8C4E4]">
-          <p>
-            Third-year B.Tech student in Artificial Intelligence &amp; Data Science with{" "}
-            <HighlightWord variant="underline" color="#3B66FF">
-              20+ months
-            </HighlightWord>{" "}
-            of hands-on experience across graphic design, UI/UX design, web development, and branding.
-          </p>
-
-          <p>
-            At{" "}
-            <TooltipRole
-              label="Aakam Shine Incubation Centre"
-              detail="UI/UX & Branding Intern · Nov 2025 – Jan 2026"
-            />
-            , I designed{" "}
-            <HighlightWord variant="circle" color="#7F9AD1">
-              20+ UI screens
-            </HighlightWord>{" "}
-            and{" "}
-            <HighlightWord variant="underline" color="#93B2F8">
-              100+ promotional designs
-            </HighlightWord>
-            , alongside work at{" "}
-            <TooltipRole
-              label="Aakam360 Venture Studio"
-              detail="Venture Branding & Design Intern · Sep 2025 – Oct 2025"
-            />
-            ,{" "}
-            <TooltipRole
-              label="StartNet Ventures Pvt. Ltd."
-              detail="Graphic Designer Intern · Jan 2025 – Apr 2025"
-            />{" "}
-            and{" "}
-            <TooltipRole
-              label="Artza Designs"
-              detail="Design Strategist & Founder · Apr 2025 – Present"
-            />
-            .
-          </p>
-
-          <p>
-            Skilled in creating responsive websites, designing user-friendly interfaces, and developing creative digital solutions using modern design and development tools.
-          </p>
-        </div>
+        {/* Floating Colored Brand Social Pill Dock (matches video 00:10 -> 00:11!) */}
+        <motion.div
+          initial={{ opacity: 0, y: 20, scale: 0.96 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-14 flex justify-center"
+        >
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-3 rounded-[24px] bg-white shadow-[0_20px_55px_rgba(3,7,28,0.45)] border border-white/80">
+            {socialButtons.map((item) => {
+              const cls = `group relative w-11 h-11 sm:w-12 sm:h-12 rounded-[14px] flex items-center justify-center shadow-sm transition-transform duration-200 hover:-translate-y-1.5 hover:scale-110 active:scale-95 ${item.bg}`;
+              if (item.external) {
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={item.label}
+                    title={item.label}
+                    className={cls}
+                  >
+                    {item.icon}
+                  </a>
+                );
+              }
+              if (item.href.startsWith("/")) {
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    aria-label={item.label}
+                    title={item.label}
+                    className={cls}
+                  >
+                    {item.icon}
+                  </Link>
+                );
+              }
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  aria-label={item.label}
+                  title={item.label}
+                  className={cls}
+                >
+                  {item.icon}
+                </a>
+              );
+            })}
+          </div>
+        </motion.div>
       </div>
     </section>
   );
