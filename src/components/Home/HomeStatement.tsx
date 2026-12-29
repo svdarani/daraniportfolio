@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   AnimatePresence,
@@ -9,8 +10,6 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { SiGithub, SiLinkedin } from "react-icons/si";
-import { FaEnvelope, FaFileLines, FaPhone } from "react-icons/fa6";
 import { socialsData } from "@/data/socials";
 
 type Token =
@@ -194,56 +193,52 @@ export const HomeStatement: React.FC = () => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start 82%", "end 52%"],
+    offset: ["start 88%", "end 52%"],
   });
 
   const linkedin = socialsData.links.find((l) => l.platform === "LinkedIn");
-  const github = socialsData.links.find((l) => l.platform === "GitHub");
+  const whatsappDigits = socialsData.phone.replace(/\D/g, "");
 
   const socialButtons = [
+    {
+      label: "Mail",
+      href: `mailto:${socialsData.email}`,
+      external: false,
+      src: "/images/social/mail.webp",
+      imgClass: "scale-[1.06]",
+      shadow: "shadow-[0_6px_14px_rgba(0,122,255,0.24)]",
+    },
+    {
+      label: "Instagram",
+      href: "#contact",
+      external: false,
+      src: "/images/social/instagram.jpg",
+      imgClass: "scale-[1.04]",
+      shadow: "shadow-[0_6px_14px_rgba(225,48,108,0.24)]",
+    },
     linkedin && {
       label: "LinkedIn",
       href: linkedin.url,
       external: true,
-      bg: "bg-[#0A66C2] text-white shadow-[0_6px_14px_rgba(10,102,194,0.3)]",
-      icon: <SiLinkedin className="w-[22px] h-[22px]" />,
+      src: "/images/social/linkedin.jpg",
+      imgClass: "scale-[1.04]",
+      shadow: "shadow-[0_6px_14px_rgba(10,102,194,0.24)]",
     },
-    github && {
-      label: "GitHub",
-      href: github.url,
+    {
+      label: "WhatsApp",
+      href: `https://wa.me/${whatsappDigits}`,
       external: true,
-      bg: "bg-[#0D1117] text-white shadow-[0_6px_14px_rgba(13,17,23,0.28)]",
-      icon: <SiGithub className="w-[23px] h-[23px]" />,
-      dividerAfter: true,
-    },
-    {
-      label: "Email",
-      href: `mailto:${socialsData.email}`,
-      external: false,
-      bg: "bg-gradient-to-b from-[#2CA8FF] to-[#007AFF] text-white shadow-[0_6px_14px_rgba(0,122,255,0.28)]",
-      icon: <FaEnvelope className="w-[20px] h-[20px]" />,
-    },
-    {
-      label: "Call",
-      href: `tel:${socialsData.phone.replace(/\s+/g, "")}`,
-      external: false,
-      bg: "bg-gradient-to-b from-[#4CD964] to-[#28A745] text-white shadow-[0_6px_14px_rgba(40,167,69,0.28)]",
-      icon: <FaPhone className="w-[18px] h-[18px]" />,
-    },
-    {
-      label: "Resume",
-      href: "/resume",
-      external: false,
-      bg: "bg-gradient-to-b from-[#FF5EA0] to-[#EA4C89] text-white shadow-[0_6px_14px_rgba(234,76,137,0.28)]",
-      icon: <FaFileLines className="w-[19px] h-[19px]" />,
+      src: "/images/social/whatsapp.jpg",
+      imgClass: "scale-[1.04]",
+      shadow: "shadow-[0_6px_14px_rgba(37,211,102,0.24)]",
     },
   ].filter(Boolean) as {
     label: string;
     href: string;
     external: boolean;
-    bg: string;
-    icon: React.ReactNode;
-    dividerAfter?: boolean;
+    src: string;
+    imgClass: string;
+    shadow: string;
   }[];
 
   let runningIndex = 0;
@@ -251,7 +246,7 @@ export const HomeStatement: React.FC = () => {
   return (
     <section
       id="about"
-      className="bg-white w-full py-24 sm:py-32 lg:py-36 text-[#141628] relative overflow-hidden"
+      className="bg-white w-full pt-4 sm:pt-8 lg:pt-10 pb-24 sm:pb-32 text-[#141628] relative overflow-hidden"
     >
       <div
         ref={containerRef}
@@ -279,7 +274,7 @@ export const HomeStatement: React.FC = () => {
           </p>
         </div>
 
-        {/* Floating Colored Brand Social Pill Dock (exact aboichuk.com 00:10 -> 00:11!) */}
+        {/* Floating App-Icon Social Pill Dock */}
         <motion.div
           initial={{ opacity: 0, y: 20, scale: 0.96 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -287,9 +282,18 @@ export const HomeStatement: React.FC = () => {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mt-14 flex justify-center"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-2.5 rounded-full bg-white shadow-[0_14px_40px_rgba(20,22,40,0.09),0_2px_8px_rgba(20,22,40,0.05)] border border-[#E1E2E3]">
+          <div className="inline-flex items-center gap-2.5 px-3 py-2.5 rounded-full bg-white shadow-[0_14px_40px_rgba(20,22,40,0.09),0_2px_8px_rgba(20,22,40,0.05)] border border-[#E1E2E3]">
             {socialButtons.map((item) => {
-              const cls = `group relative w-11 h-11 sm:w-[46px] sm:h-[46px] rounded-[13px] flex items-center justify-center transition-transform duration-200 hover:-translate-y-1.5 hover:scale-110 active:scale-95 ${item.bg}`;
+              const cls = `group relative w-11 h-11 sm:w-[46px] sm:h-[46px] rounded-[13px] overflow-hidden flex items-center justify-center transition-transform duration-200 hover:-translate-y-1.5 hover:scale-110 active:scale-95 ${item.shadow}`;
+              const content = (
+                <Image
+                  src={item.src}
+                  alt={item.label}
+                  width={46}
+                  height={46}
+                  className={`w-full h-full object-cover ${item.imgClass}`}
+                />
+              );
               const node = item.external ? (
                 <a
                   href={item.href}
@@ -299,7 +303,7 @@ export const HomeStatement: React.FC = () => {
                   title={item.label}
                   className={cls}
                 >
-                  {item.icon}
+                  {content}
                 </a>
               ) : item.href.startsWith("/") ? (
                 <Link
@@ -308,7 +312,7 @@ export const HomeStatement: React.FC = () => {
                   title={item.label}
                   className={cls}
                 >
-                  {item.icon}
+                  {content}
                 </Link>
               ) : (
                 <a
@@ -317,20 +321,10 @@ export const HomeStatement: React.FC = () => {
                   title={item.label}
                   className={cls}
                 >
-                  {item.icon}
+                  {content}
                 </a>
               );
-              return (
-                <React.Fragment key={item.label}>
-                  {node}
-                  {item.dividerAfter && (
-                    <span
-                      aria-hidden="true"
-                      className="w-px h-7 bg-[#E1E2E3] mx-0.5 flex-shrink-0"
-                    />
-                  )}
-                </React.Fragment>
-              );
+              return <React.Fragment key={item.label}>{node}</React.Fragment>;
             })}
           </div>
         </motion.div>

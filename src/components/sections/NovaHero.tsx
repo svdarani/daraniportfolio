@@ -24,20 +24,21 @@ export const NovaHero: React.FC = () => {
   // Scroll-linked pinned hero choreography
   const { scrollYProgress } = useScroll({
     target: wrapRef,
-    offset: ["start start", "end end"],
+    offset: ["start start", "end start"],
   });
 
   // Split left & right halves of the user's hero-ribbons.png so they glide & part dynamically on scroll
-  const leftX = useTransform(scrollYProgress, [0, 1], [0, -110]);
-  const leftY = useTransform(scrollYProgress, [0, 1], [0, -90]);
-  const rightX = useTransform(scrollYProgress, [0, 1], [0, 110]);
-  const rightY = useTransform(scrollYProgress, [0, 1], [0, -60]);
-  const ribbonScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.1]);
-  const ribbonOpacity = useTransform(scrollYProgress, [0, 0.85, 1], [1, 0.9, 0.25]);
+  const leftX = useTransform(scrollYProgress, [0, 0.85], [0, -110]);
+  const leftY = useTransform(scrollYProgress, [0, 0.85], [0, -70]);
+  const rightX = useTransform(scrollYProgress, [0, 0.85], [0, 110]);
+  const rightY = useTransform(scrollYProgress, [0, 0.85], [0, -50]);
+  const ribbonScale = useTransform(scrollYProgress, [0, 0.9], [1.02, 1.09]);
+  const ribbonOpacity = useTransform(scrollYProgress, [0, 0.6, 1], [1, 0.85, 0.25]);
 
-  const centerY = useTransform(scrollYProgress, [0, 0.75, 1], [0, -28, -110]);
-  const centerScale = useTransform(scrollYProgress, [0, 0.85, 1], [1, 0.96, 0.9]);
-  const centerOpacity = useTransform(scrollYProgress, [0, 0.72, 1], [1, 0.88, 0]);
+  const centerY = useTransform(scrollYProgress, [0, 0.75, 1], [0, -24, -85]);
+  const centerScale = useTransform(scrollYProgress, [0, 0.8, 1], [1, 0.97, 0.92]);
+  const centerOpacity = useTransform(scrollYProgress, [0, 0.55, 0.9], [1, 0.92, 0.2]);
+  const cueOpacity = useTransform(scrollYProgress, [0, 0.16], [1, 0]);
 
   // Subtle interactive cursor-tracking parallax on the ribbon walls
   const px = useMotionValue(0);
@@ -65,11 +66,11 @@ export const NovaHero: React.FC = () => {
 
   return (
     <>
-      {/* PINNED SCROLL WRAPPER */}
+      {/* COMPACT SCROLL WRAPPER (ribbons glide out cleanly into statement below) */}
       <div
         id="hero-section"
         ref={wrapRef}
-        className="relative w-full h-[175vh] md:h-[195vh] bg-white"
+        className="relative w-full h-[108vh] md:h-[115vh] bg-white"
       >
         {/* STICKY VIEWPORT STAGE */}
         <section
@@ -252,7 +253,7 @@ export const NovaHero: React.FC = () => {
 
           {/* Subtle Scroll Cue */}
           <motion.div
-            style={{ opacity: centerOpacity }}
+            style={{ opacity: cueOpacity }}
             className="hidden sm:flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#6B6967] absolute bottom-24 left-1/2 -translate-x-1/2 pointer-events-none z-10"
           >
             <motion.span
