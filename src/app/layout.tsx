@@ -138,7 +138,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="en"
-      className="dark"
+      className="light"
       suppressHydrationWarning
     >
       <head>
@@ -154,7 +154,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <script
           id="theme-init"
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('portfolio-theme');if(t==='light'){document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');}else{document.documentElement.classList.add('dark');document.documentElement.classList.remove('light');}}catch(e){}})();`,
+            __html: `(function(){try{document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');document.documentElement.style.colorScheme='light';}catch(e){}})();`,
           }}
         />
         <Script
@@ -165,8 +165,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
           }}
         />
       </head>
-      <body className="font-sans bg-[#050B2E] text-white antialiased selection:bg-[#2845EC] selection:text-white transition-colors duration-200">
-        <ThemeProvider defaultTheme="dark">
+      <body className="font-sans bg-white text-[#141628] antialiased selection:bg-[#141628] selection:text-white transition-colors duration-200">
+        <ThemeProvider defaultTheme="light">
           <CustomCursor />
           <SmoothScroll>{children}</SmoothScroll>
         </ThemeProvider>

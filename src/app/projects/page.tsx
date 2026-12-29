@@ -35,29 +35,29 @@ export default function ProjectsPage() {
   });
 
   return (
-    <div className="min-h-screen cobalt-atmosphere text-white selection:bg-[#2845EC] selection:text-white transition-colors duration-300">
+    <div className="min-h-screen bg-white text-[#141628] selection:bg-[#141628] selection:text-white transition-colors duration-300">
       {/* Global Navigation (Bottom Dock) */}
       <NovaNavbar />
 
       <main className="pt-20 sm:pt-28 pb-24 max-w-[1320px] mx-auto px-5 sm:px-8">
         {/* Page Header matching Reference Image */}
         <div className="mb-14 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/25 bg-white/10 backdrop-blur-md text-[11px] uppercase tracking-[0.14em] font-medium text-white mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#B8C8EB] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#E1E2E3] bg-[#F3F4F7] text-[11px] uppercase tracking-[0.14em] font-medium text-[#141628] mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#3CCD29] animate-pulse" />
             <span>PORTFOLIO &amp; ARCHIVE</span>
           </div>
 
-          <h1 className="text-5xl sm:text-7xl lg:text-8xl font-medium tracking-[-0.03em] text-white mb-3">
-            Projects.
+          <h1 className="text-5xl sm:text-7xl lg:text-8xl font-medium tracking-[-0.03em] text-[#141628] mb-3">
+            Projects
           </h1>
 
-          <p className="text-base sm:text-xl text-[#DCE4F5] font-normal">
+          <p className="text-base sm:text-xl text-[#4C4D61] font-normal">
             Selected event branding &amp; creative design work.
           </p>
         </div>
 
         {/* Filter & Search Bar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 mb-14 pb-6 border-b border-neutral-300/80 dark:border-white/10">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 mb-14 pb-6 border-b border-[#E1E2E3]">
           {/* Category Filter Pills */}
           <div className="flex flex-wrap items-center gap-2">
             {categories.map((cat) => {
@@ -69,14 +69,14 @@ export default function ProjectsPage() {
                   onClick={() => setActiveCategory(cat)}
                   className={`relative px-4 py-2 rounded-full text-xs sm:text-sm transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? "text-[#070B1E] font-semibold shadow-xs"
-                      : "text-white/80 hover:text-white bg-white/10 border border-white/20 hover:border-white/40"
+                      ? "text-white font-semibold shadow-xs"
+                      : "text-[#4C4D61] hover:text-[#141628] bg-[#F3F4F7] border border-[#E1E2E3] hover:border-[#C9CAD6]"
                   }`}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="work-filter-pill"
-                      className="absolute inset-0 rounded-full bg-white z-0"
+                      className="absolute inset-0 rounded-full bg-[#141628] z-0"
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
@@ -94,7 +94,7 @@ export default function ProjectsPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search projects..."
-              className="w-full pl-10 pr-4 py-2 rounded-full bg-white/10 border border-white/25 text-xs sm:text-sm text-white placeholder-white/60 focus:outline-none focus:border-white transition-colors"
+              className="w-full pl-10 pr-4 py-2 rounded-full bg-[#F3F4F7] border border-[#E1E2E3] text-xs sm:text-sm text-[#141628] placeholder-[#6B6967] focus:outline-none focus:border-[#141628] transition-colors"
             />
           </div>
         </div>
@@ -151,13 +151,13 @@ export default function ProjectsPage() {
                     {/* Typography below image matching Reference Image */}
                     <div className="pt-4 sm:pt-5">
                       <div className="flex items-center justify-between gap-3">
-                        <h2 className="text-xl sm:text-2xl font-medium text-white tracking-tight group-hover:text-[#DCE4F5] transition-colors">
+                        <h2 className="text-xl sm:text-2xl font-medium text-[#141628] tracking-tight">
                           {project.title}
                         </h2>
-                        <FiArrowUpRight className="w-5 h-5 text-[#B8C8EB] group-hover:text-white transition-all transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0" />
+                        <FiArrowUpRight className="w-5 h-5 text-[#6B6967] group-hover:text-[#141628] transition-all transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0" />
                       </div>
 
-                      <p className="text-xs sm:text-sm text-[#C8D5F7] line-clamp-2 leading-relaxed mt-1 font-normal">
+                      <p className="text-xs sm:text-sm text-[#4C4D61] line-clamp-2 leading-relaxed mt-1 font-normal">
                         {project.description}
                       </p>
                     </div>
@@ -169,7 +169,7 @@ export default function ProjectsPage() {
         )}
 
         {/* Minimalist Bottom CTA Block */}
-        <section className="p-8 sm:p-14 rounded-[30px] bg-white text-[#070B1E] border border-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-[0_24px_60px_rgba(5,11,46,0.22)]">
+        <section className="p-8 sm:p-14 rounded-[30px] bg-[#F6F7FA] text-[#141628] border border-[#E1E2E3] flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
             <h2 className="text-2xl sm:text-4xl font-medium text-[#070B1E] mb-2 tracking-tight">
               Have a project in mind?

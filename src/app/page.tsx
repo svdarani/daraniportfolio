@@ -12,7 +12,7 @@ import { OversizedFooter } from "@/components/Home/OversizedFooter";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#050B2E] text-white font-primary relative overflow-x-clip selection:bg-[#2845EC] selection:text-white transition-colors duration-200">
+    <main className="min-h-screen bg-white text-[#141628] font-primary relative overflow-x-clip selection:bg-[#141628] selection:text-white transition-colors duration-200">
       {/* Accessible SEO Content */}
       <div className="sr-only">
         <h1>

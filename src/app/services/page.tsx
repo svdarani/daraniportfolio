@@ -102,7 +102,7 @@ export default function ServicesPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <div className="min-h-screen cobalt-atmosphere text-white selection:bg-[#2845EC] selection:text-white transition-colors">
+    <div className="min-h-screen bg-white text-[#141628] selection:bg-[#141628] selection:text-white transition-colors">
       <NovaNavbar />
 
       <main className="pt-32 pb-24 max-w-[1320px] mx-auto px-5 sm:px-8">

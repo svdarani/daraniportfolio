@@ -59,8 +59,8 @@ export const SpotlightButton: React.FC<SpotlightButtonProps> = ({
       transition={{ type: "spring", stiffness: 420, damping: 26 }}
       className={`group relative overflow-hidden inline-flex items-center justify-center rounded-full cursor-pointer select-none transition-shadow duration-300 ${
         isDark
-          ? "bg-[#06091A] text-white border border-white/25 shadow-[0_14px_34px_rgba(3,7,28,0.45),inset_0_1px_0_rgba(255,255,255,0.2)] hover:shadow-[0_18px_42px_rgba(15,43,216,0.4)]"
-          : "bg-white text-[#070B1E] border border-[#DCE3F2] shadow-[0_14px_34px_rgba(3,7,28,0.22)] hover:shadow-[0_18px_42px_rgba(15,43,216,0.22)]"
+          ? "bg-[#141628] text-white border border-[#141628] shadow-[0_10px_28px_rgba(20,22,40,0.18),inset_0_1px_0_rgba(255,255,255,0.18)] hover:shadow-[0_14px_34px_rgba(20,22,40,0.28)]"
+          : "bg-[#F3F4F7] text-[#141628] border border-[#E1E2E3] shadow-[0_4px_14px_rgba(20,22,40,0.05)] hover:bg-[#EBEDF2] hover:shadow-[0_8px_20px_rgba(20,22,40,0.08)]"
       } ${className}`}
     >
       {/* Interactive Cursor-Tracking Radial Spotlight Glow */}
@@ -70,8 +70,8 @@ export const SpotlightButton: React.FC<SpotlightButtonProps> = ({
         style={{
           opacity: spot.active ? 1 : 0,
           background: isDark
-            ? `radial-gradient(120px circle at ${spot.x}px ${spot.y}px, rgba(127,154,209,0.55), rgba(40,69,236,0.25) 45%, transparent 75%)`
-            : `radial-gradient(120px circle at ${spot.x}px ${spot.y}px, rgba(15,43,216,0.16), rgba(127,154,209,0.18) 45%, transparent 75%)`,
+            ? `radial-gradient(120px circle at ${spot.x}px ${spot.y}px, rgba(255,255,255,0.26), rgba(255,255,255,0.06) 45%, transparent 75%)`
+            : `radial-gradient(120px circle at ${spot.x}px ${spot.y}px, rgba(20,22,40,0.09), transparent 72%)`,
         }}
       />
       <span className="relative z-10 inline-flex items-center justify-center gap-2.5">

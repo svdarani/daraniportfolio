@@ -74,23 +74,23 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen cobalt-atmosphere text-white selection:bg-[#2845EC] selection:text-white transition-colors">
+    <div className="min-h-screen bg-white text-[#141628] selection:bg-[#141628] selection:text-white transition-colors">
       <NovaNavbar />
 
       <main className="pt-32 pb-24 max-w-[1320px] mx-auto px-5 sm:px-8">
         {/* Page Hero: Debata Display Headline */}
         <div className="mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/25 text-[11px] uppercase tracking-[0.14em] font-medium text-white mb-5 shadow-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#B8C8EB]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3F4F7] border border-[#E1E2E3] text-[11px] uppercase tracking-[0.14em] font-medium text-[#141628] mb-5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#3CCD29]" />
             <span>CONNECT WITH DARANI</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-medium tracking-[-0.03em] text-white leading-[1.08] mb-6 max-w-4xl">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-medium tracking-[-0.03em] text-[#141628] leading-[1.08] mb-6 max-w-4xl">
             Reach me anytime,{" "}
             <span className="nova-gradient-text">anywhere.</span>
           </h1>
 
-          <p className="text-lg sm:text-xl text-[#DCE4F5] leading-relaxed max-w-3xl font-normal">
+          <p className="text-lg sm:text-xl text-[#4C4D61] leading-relaxed max-w-3xl font-normal">
             Actively seeking opportunities to apply technical knowledge, gain industry experience, and contribute to innovative projects.
           </p>
         </div>
@@ -99,24 +99,24 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-24">
           {/* Left Column: Direct Inquiries */}
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="p-8 sm:p-10 rounded-[30px] bg-[#7F9AD1]/80 backdrop-blur-xl text-white border border-white/25 shadow-[0_24px_60px_rgba(5,11,46,0.28)]">
-              <h2 className="text-xl sm:text-2xl font-medium text-white mb-2 tracking-tight">
+            <div className="p-8 sm:p-10 rounded-[30px] bg-[#F6F7FA] text-[#141628] border border-[#E1E2E3]">
+              <h2 className="text-xl sm:text-2xl font-medium text-[#141628] mb-2 tracking-tight">
                 I&apos;d love to hear from you
               </h2>
-              <p className="text-sm text-white/85 leading-relaxed mb-8">
+              <p className="text-sm text-[#4C4D61] leading-relaxed mb-8">
                 Send a message through the form or reach out directly via email, phone, or LinkedIn.
               </p>
 
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white text-[#070B1E] flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-white border border-[#E1E2E3] text-[#141628] flex items-center justify-center flex-shrink-0">
                     <FiMail className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-[11px] uppercase tracking-wider text-white/75 font-medium">Email</div>
+                    <div className="text-[11px] uppercase tracking-wider text-[#6B6967] font-medium">Email</div>
                     <a
                       href={`mailto:${socialsData.email}`}
-                      className="text-base font-medium text-white hover:underline transition-colors"
+                      className="text-base font-medium text-[#141628] hover:underline transition-colors"
                     >
                       {socialsData.email}
                     </a>
@@ -124,14 +124,14 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white text-[#070B1E] flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-white border border-[#E1E2E3] text-[#141628] flex items-center justify-center flex-shrink-0">
                     <FiPhone className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-[11px] uppercase tracking-wider text-white/75 font-medium">Phone</div>
+                    <div className="text-[11px] uppercase tracking-wider text-[#6B6967] font-medium">Phone</div>
                     <a
                       href={`tel:${socialsData.phone.replace(/\s+/g, "")}`}
-                      className="text-base font-medium text-white hover:underline transition-colors"
+                      className="text-base font-medium text-[#141628] hover:underline transition-colors"
                     >
                       {socialsData.phone}
                     </a>
@@ -139,20 +139,20 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white text-[#070B1E] flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-white border border-[#E1E2E3] text-[#141628] flex items-center justify-center flex-shrink-0">
                     <FiMapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-[11px] uppercase tracking-wider text-white/75 font-medium">Location</div>
-                    <div className="text-base font-medium text-white">
+                    <div className="text-[11px] uppercase tracking-wider text-[#6B6967] font-medium">Location</div>
+                    <div className="text-base font-medium text-[#141628]">
                       {socialsData.location}
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-8 pt-8 border-t border-white/25">
-                <div className="text-[11px] uppercase tracking-[0.12em] text-white/80 mb-4">
+              <div className="mt-8 pt-8 border-t border-[#E1E2E3]">
+                <div className="text-[11px] uppercase tracking-[0.12em] text-[#6B6967] mb-4">
                   Social Channels:
                 </div>
                 <div className="flex items-center gap-3">
@@ -163,7 +163,7 @@ export default function ContactPage() {
                     whileHover={{ scale: 1.1, y: -2 }}
                     transition={{ type: "spring", stiffness: 400, damping: 20 }}
                     data-cursor="LINK"
-                    className="w-10 h-10 rounded-full bg-white text-[#070B1E] flex items-center justify-center hover:bg-[#070B1E] hover:text-white transition-colors shadow-xs"
+                    className="w-10 h-10 rounded-full bg-white border border-[#E1E2E3] text-[#141628] flex items-center justify-center hover:bg-[#141628] hover:text-white transition-colors"
                     aria-label="GitHub profile"
                   >
                     <FiGithub className="w-5 h-5" />
@@ -175,7 +175,7 @@ export default function ContactPage() {
                     whileHover={{ scale: 1.1, y: -2 }}
                     transition={{ type: "spring", stiffness: 400, damping: 20 }}
                     data-cursor="LINK"
-                    className="w-10 h-10 rounded-full bg-white text-[#070B1E] flex items-center justify-center hover:bg-[#070B1E] hover:text-white transition-colors shadow-xs"
+                    className="w-10 h-10 rounded-full bg-white border border-[#E1E2E3] text-[#141628] flex items-center justify-center hover:bg-[#141628] hover:text-white transition-colors"
                     aria-label="LinkedIn profile"
                   >
                     <FiLinkedin className="w-5 h-5" />
@@ -187,7 +187,7 @@ export default function ContactPage() {
 
           {/* Right Column: Contact Form (Crisp White Reference Card) */}
           <div className="lg:col-span-7">
-            <div className="p-8 sm:p-10 rounded-[30px] bg-white text-[#070B1E] border border-white shadow-[0_24px_60px_rgba(5,11,46,0.28)]">
+            <div className="p-8 sm:p-10 rounded-[30px] bg-white text-[#141628] border border-[#E1E2E3] shadow-[0_12px_36px_rgba(20,22,40,0.06)]">
               {submitted ? (
                 <div className="py-12 flex flex-col items-center text-center">
                   <div className="w-16 h-16 rounded-2xl bg-[#EEF1F8] border border-[#D7DFEF] flex items-center justify-center text-[#0F2BD8] mb-6 shadow-sm">

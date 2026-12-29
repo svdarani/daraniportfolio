@@ -198,7 +198,7 @@ export const NovaHero: React.FC = () => {
         {/* STICKY VIEWPORT STAGE */}
         <section
           onMouseMove={handlePointerMove}
-          className="cobalt-atmosphere sticky top-0 w-full h-[100svh] min-h-[560px] flex items-center justify-center overflow-hidden px-5 sm:px-8"
+          className="bg-white sticky top-0 w-full h-[100svh] min-h-[560px] flex items-center justify-center overflow-hidden px-5 sm:px-8"
         >
           {/* INTRO FANNED CARD-DECK SHUFFLE BURST (matches video 00:04!) */}
           <AnimatePresence>
@@ -243,13 +243,13 @@ export const NovaHero: React.FC = () => {
             )}
           </AnimatePresence>
 
-          {/* Soft Center Arc Glow Circle (frames centered hero text just like video 00:05–00:07!) */}
+          {/* Soft Center Arc Circle (frames centered hero copy just like aboichuk.com 00:05–00:07!) */}
           <div
             aria-hidden="true"
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[580px] sm:w-[760px] lg:w-[860px] aspect-square rounded-full pointer-events-none z-[1]"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[580px] sm:w-[760px] lg:w-[880px] aspect-square rounded-full pointer-events-none z-[1]"
             style={{
               background:
-                "radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(168,194,250,0.24) 40%, rgba(15,43,216,0.12) 68%, transparent 80%)",
+                "radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.96) 52%, rgba(243,244,247,0.45) 75%, transparent 100%)",
             }}
           />
 
@@ -326,7 +326,7 @@ export const NovaHero: React.FC = () => {
             className="hidden md:block absolute inset-0 pointer-events-none z-[3]"
             style={{
               background:
-                "radial-gradient(ellipse 36% 58% at 50% 50%, rgba(10, 22, 102, 0.72) 0%, rgba(10, 22, 102, 0.28) 58%, transparent 82%)",
+                "radial-gradient(ellipse 38% 60% at 50% 50%, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.88) 54%, rgba(255,255,255,0) 86%)",
             }}
           />
 
@@ -342,7 +342,7 @@ export const NovaHero: React.FC = () => {
             <motion.div
               whileHover={{ scale: 1.08, rotate: -2 }}
               transition={{ type: "spring", stiffness: 360, damping: 20 }}
-              className="relative w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full overflow-hidden ring-2 ring-white/50 shadow-[0_14px_38px_rgba(3,7,28,0.5)] mb-5 bg-[#0A1344]"
+              className="relative w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full overflow-hidden ring-2 ring-[#E1E2E3] shadow-[0_12px_32px_rgba(20,22,40,0.14)] mb-5 bg-[#F3F4F7]"
             >
               <Image
                 src="/images/darani-avatar.png"
@@ -356,7 +356,7 @@ export const NovaHero: React.FC = () => {
 
             {/* Name + Live "Available for work" pill with animated hover tooltip */}
             <div className="flex flex-wrap items-center justify-center gap-3 mb-5">
-              <span className="text-sm sm:text-base font-medium text-white">
+              <span className="text-sm sm:text-base font-medium text-[#141628]">
                 {profileData.name}
               </span>
               <div
@@ -367,9 +367,9 @@ export const NovaHero: React.FC = () => {
                 <a
                   href="#works"
                   onClick={scrollToWorks}
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-xs font-medium text-white transition-all"
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3F4F7] hover:bg-[#E7E9EF] border border-[#E1E2E3] text-xs font-medium text-[#141628] transition-all"
                 >
-                  <span className="w-2 h-2 rounded-full bg-[#3CCD29] shadow-[0_0_10px_#3CCD29] animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[#3CCD29] shadow-[0_0_8px_#3CCD29] animate-pulse" />
                   <span>Available for work</span>
                 </a>
                 <AnimatePresence>
@@ -380,7 +380,7 @@ export const NovaHero: React.FC = () => {
                       animate={{ opacity: 1, x: 0, scale: 1 }}
                       exit={{ opacity: 0, x: -4, scale: 0.94 }}
                       transition={{ duration: 0.16 }}
-                      className="hidden sm:block absolute left-full top-1/2 -translate-y-1/2 ml-2.5 px-3 py-1 rounded-lg bg-white text-[#070B1E] text-[11px] font-medium whitespace-nowrap shadow-lg pointer-events-none"
+                      className="hidden sm:block absolute left-full top-1/2 -translate-y-1/2 ml-2.5 px-3 py-1 rounded-lg bg-[#141628] text-white text-[11px] font-medium whitespace-nowrap shadow-lg pointer-events-none"
                     >
                       See my work ↓
                     </motion.span>
@@ -390,7 +390,7 @@ export const NovaHero: React.FC = () => {
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-[38px] sm:text-[54px] lg:text-[64px] font-medium text-white leading-[1.06] tracking-[-0.035em] mb-9 drop-shadow-[0_4px_24px_rgba(3,7,28,0.35)]">
+            <h1 className="text-[38px] sm:text-[54px] lg:text-[64px] font-medium text-[#141628] leading-[1.06] tracking-[-0.035em] mb-9">
               Graphic Designer &amp; <br className="hidden sm:block" />
               Front-end Developer
             </h1>
@@ -419,7 +419,7 @@ export const NovaHero: React.FC = () => {
             </div>
 
             {/* Subtle Caption */}
-            <p className="text-xs sm:text-sm text-[#DCE4F5]/90 tracking-wide">
+            <p className="text-xs sm:text-sm text-[#4C4D61] tracking-wide">
               AI &amp; Data Science Graduate (2028) · 20+ Months Experience
             </p>
           </motion.div>
@@ -427,7 +427,7 @@ export const NovaHero: React.FC = () => {
           {/* Subtle Scroll Cue at bottom of stage */}
           <motion.div
             style={{ opacity: centerOpacity }}
-            className="hidden sm:flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-white/60 absolute bottom-24 left-1/2 -translate-x-1/2 pointer-events-none z-10"
+            className="hidden sm:flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#6B6967] absolute bottom-24 left-1/2 -translate-x-1/2 pointer-events-none z-10"
           >
             <motion.span
               animate={{ y: [0, 5, 0] }}

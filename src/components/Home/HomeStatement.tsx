@@ -123,7 +123,7 @@ function ScrollToken({
           style={{ scaleX: strokeLength, transformOrigin: "left center" }}
           className="absolute inset-0 rounded-[6px] bg-[#FFE64D] -rotate-[0.8deg] z-0"
         />
-        <span className="relative z-10 text-[#070B1E] font-medium">{token.text}</span>
+        <span className="relative z-10 text-[#141628] font-medium">{token.text}</span>
       </motion.span>
     );
   }
@@ -132,7 +132,7 @@ function ScrollToken({
     const color = token.kind === "circlePink" ? "#FF4D8D" : "#38BDF8";
     return (
       <motion.span style={{ opacity }} className="relative inline-block mx-1 whitespace-nowrap">
-        <span className="relative z-10 text-white font-medium">{token.text}</span>
+        <span className="relative z-10 text-[#141628] font-medium">{token.text}</span>
         <svg
           aria-hidden="true"
           viewBox="0 0 260 68"
@@ -161,7 +161,7 @@ function ScrollToken({
         onFocus={() => setHovered(true)}
         onBlur={() => setHovered(false)}
         tabIndex={0}
-        className="relative inline-block mr-[0.26em] border-b border-dashed border-[#B8C8EB]/70 text-white cursor-pointer outline-none"
+        className="relative inline-block mr-[0.26em] border-b border-dashed border-[#A0A3B5] text-[#141628] cursor-pointer outline-none"
       >
         {token.text}
         <AnimatePresence>
@@ -172,7 +172,7 @@ function ScrollToken({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 4, scale: 0.94 }}
               transition={{ duration: 0.16 }}
-              className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 px-3 py-1.5 rounded-xl bg-white text-[#070B1E] text-xs font-medium whitespace-nowrap shadow-[0_12px_28px_rgba(3,7,28,0.5)] z-30 pointer-events-none"
+              className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 px-3 py-1.5 rounded-xl bg-[#141628] text-white text-xs font-medium whitespace-nowrap shadow-[0_12px_28px_rgba(20,22,40,0.22)] z-30 pointer-events-none"
             >
               {token.detail}
             </motion.span>
@@ -248,13 +248,13 @@ export const HomeStatement: React.FC = () => {
   return (
     <section
       id="about"
-      className="navy-surface w-full py-24 sm:py-32 lg:py-36 text-white relative overflow-hidden"
+      className="bg-white w-full py-24 sm:py-32 lg:py-36 text-[#141628] relative overflow-hidden"
     >
       <div
         ref={containerRef}
         className="max-w-[920px] mx-auto px-5 sm:px-8"
       >
-        <div className="space-y-9 text-[25px] sm:text-[34px] lg:text-[40px] font-normal leading-[1.34] tracking-[-0.025em] text-white">
+        <div className="space-y-9 text-[25px] sm:text-[34px] lg:text-[40px] font-normal leading-[1.34] tracking-[-0.025em] text-[#141628]">
           {paragraphs.map((tokens, pIdx) => (
             <p key={pIdx} className="leading-[1.38]">
               {tokens.map((token, tIdx) => {
@@ -271,10 +271,10 @@ export const HomeStatement: React.FC = () => {
             </p>
           ))}
 
-          <p className="text-white pt-1">Let&apos;s connect.</p>
+          <p className="text-[#141628] pt-1">Let&apos;s connect.</p>
         </div>
 
-        {/* Floating Colored Brand Social Pill Dock (matches video 00:10 -> 00:11!) */}
+        {/* Floating Colored Brand Social Pill Dock (exact aboichuk.com 00:10 -> 00:11!) */}
         <motion.div
           initial={{ opacity: 0, y: 20, scale: 0.96 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -282,7 +282,7 @@ export const HomeStatement: React.FC = () => {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mt-14 flex justify-center"
         >
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-3 rounded-[24px] bg-white shadow-[0_20px_55px_rgba(3,7,28,0.45)] border border-white/80">
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-3 rounded-[24px] bg-white shadow-[0_14px_40px_rgba(20,22,40,0.09),0_2px_8px_rgba(20,22,40,0.05)] border border-[#E1E2E3]">
             {socialButtons.map((item) => {
               const cls = `group relative w-11 h-11 sm:w-12 sm:h-12 rounded-[14px] flex items-center justify-center shadow-sm transition-transform duration-200 hover:-translate-y-1.5 hover:scale-110 active:scale-95 ${item.bg}`;
               if (item.external) {

@@ -247,23 +247,23 @@ export const HomeWorkSection: React.FC = () => {
       <section
         id="works"
         aria-label="Case studies"
-        className="relative w-full bg-[#050B2E] text-white py-20 sm:py-24 border-t border-white/10"
+        className="relative w-full bg-white text-[#141628] py-20 sm:py-24 border-t border-[#E1E2E3]"
       >
         <div className="max-w-[1440px] mx-auto px-2 sm:px-3 lg:px-4">
           {/* Header Row */}
           <div className="px-3 sm:px-5 flex items-end justify-between gap-4 mb-8 sm:mb-10">
             <div>
-              <span className="text-[11px] uppercase tracking-[0.2em] text-[#B8C4E4] font-medium block mb-2.5">
+              <span className="text-[11px] uppercase tracking-[0.2em] text-[#6B6967] font-medium block mb-2.5">
                 CASE STUDIES &amp; WORK
               </span>
-              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.03em] text-white">
+              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.03em] text-[#141628]">
                 Case studies
               </h2>
             </div>
 
             <Link
               href="/projects"
-              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#070B1E] hover:bg-[#DCE4F5] text-xs sm:text-sm font-medium transition-colors"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F3F4F7] text-[#141628] border border-[#E1E2E3] hover:bg-[#141628] hover:text-white text-xs sm:text-sm font-medium transition-colors"
             >
               <span>All projects</span>
               <FiArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -347,7 +347,7 @@ export const HomeWorkSection: React.FC = () => {
               </AnimatePresence>
             </motion.div>
 
-            {/* FROSTED BLUR MIST FADE + CENTERED "Show more" BUTTON (exact aboichuk.com 00:13!) */}
+            {/* FROSTED WHITE BLUR MIST FADE + CENTERED "Show more" BUTTON (exact aboichuk.com 00:13!) */}
             {!expanded && (
               <>
                 <div
@@ -364,7 +364,7 @@ export const HomeWorkSection: React.FC = () => {
                   className="absolute inset-x-0 bottom-0 h-[260px] flex items-end justify-center pb-8 pointer-events-none"
                   style={{
                     background:
-                      "linear-gradient(to top, #050B2E 10%, rgba(5,11,46,0.72) 48%, transparent 100%)",
+                      "linear-gradient(to top, #FFFFFF 14%, rgba(255,255,255,0.78) 52%, transparent 100%)",
                   }}
                 >
                   <div className="pointer-events-auto">

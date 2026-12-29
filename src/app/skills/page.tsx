@@ -30,7 +30,7 @@ const Skills = () => {
         </p>
       </div>
 
-      <div className="cobalt-atmosphere text-white overflow-hidden transition-colors duration-300">
+      <div className="bg-white text-[#141628] overflow-hidden transition-colors duration-300">
         <NovaNavbar />
         <Hero />
         <div className="flex items-center justify-center ">

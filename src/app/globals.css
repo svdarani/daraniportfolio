@@ -91,76 +91,77 @@
     --font-mono: var(--font-primary);
     --font-modernist-mono: var(--font-primary);
 
-    /* Royal Cobalt & Midnight Navy Palette (Light fallback) */
-    --theme-navy: #050b2e;
-    --theme-navy-mid: #0a1552;
-    --theme-cobalt: #0f2bd8;
-    --theme-cobalt-bright: #2845ec;
-    --theme-periwinkle: #7f9ad1;
-    --theme-mist: #c7d4ef;
-    --theme-ink: #070b1e;
-    --theme-muted: #b8c4e4;
+    /* aboichuk.com Crisp White Editorial Palette */
+    --theme-bg: #ffffff;
+    --theme-surface: #f3f4f7;
+    --theme-surface-soft: #f6f7fa;
+    --theme-border: #e1e2e3;
+    --theme-border-strong: #dfe2ea;
+    --theme-ink: #141628;
+    --theme-ink-soft: #222224;
+    --theme-muted: #4c4d61;
+    --theme-subtle: #6b6967;
 
     /* Semantic Theme Tokens */
-    --background: 230 80% 10%;
-    --foreground: 0 0% 100%;
-    --surface: 229 78% 15%;
-    --surface-foreground: 0 0% 100%;
+    --background: 0 0% 100%;
+    --foreground: 234 33% 12%;
+    --surface: 225 20% 96%;
+    --surface-foreground: 234 33% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 230 62% 7%;
-    --card-border: 225 45% 88%;
-    --popover: 229 78% 15%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 232 87% 45%;
+    --card-foreground: 234 33% 12%;
+    --card-border: 210 5% 89%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 234 33% 12%;
+    --primary: 234 33% 12%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 220 46% 66%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 228 50% 20%;
-    --muted-foreground: 223 43% 80%;
-    --accent: 231 84% 54%;
+    --secondary: 225 20% 96%;
+    --secondary-foreground: 234 33% 12%;
+    --muted: 225 20% 96%;
+    --muted-foreground: 237 12% 34%;
+    --accent: 234 33% 12%;
     --accent-foreground: 0 0% 100%;
-    --border: 0 0% 100% / 0.14;
-    --input: 0 0% 100% / 0.16;
-    --ring: 231 84% 54%;
+    --border: 220 10% 89%;
+    --input: 220 10% 88%;
+    --ring: 234 33% 12%;
     --radius: 1.5rem;
   }
 
   .dark {
-    /* Royal Cobalt & Midnight Navy Palette */
-    --background: 230 80% 10%;
-    --foreground: 0 0% 100%;
-    --surface: 229 78% 15%;
-    --surface-foreground: 0 0% 100%;
-    --card: 229 66% 18%;
-    --card-foreground: 0 0% 100%;
-    --card-border: 0 0% 100% / 0.14;
-    --popover: 229 78% 15%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 0 0% 100%;
-    --primary-foreground: 230 62% 7%;
-    --secondary: 220 46% 66%;
-    --secondary-foreground: 230 62% 7%;
-    --muted: 228 50% 20%;
-    --muted-foreground: 223 43% 80%;
-    --accent: 231 84% 54%;
+    /* Kept in crisp white editorial theme per user request */
+    --background: 0 0% 100%;
+    --foreground: 234 33% 12%;
+    --surface: 225 20% 96%;
+    --surface-foreground: 234 33% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 234 33% 12%;
+    --card-border: 210 5% 89%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 234 33% 12%;
+    --primary: 234 33% 12%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 225 20% 96%;
+    --secondary-foreground: 234 33% 12%;
+    --muted: 225 20% 96%;
+    --muted-foreground: 237 12% 34%;
+    --accent: 234 33% 12%;
     --accent-foreground: 0 0% 100%;
-    --border: 0 0% 100% / 0.14;
-    --input: 0 0% 100% / 0.16;
-    --ring: 231 84% 54%;
+    --border: 220 10% 89%;
+    --input: 220 10% 88%;
+    --ring: 234 33% 12%;
   }
 
   * {
-    border-color: rgba(255, 255, 255, 0.12);
+    border-color: #e1e2e3;
   }
 
   .dark * {
-    border-color: rgba(255, 255, 255, 0.12);
+    border-color: #e1e2e3;
   }
 
   html {
-    background-color: #050b2e;
-    color: #ffffff;
-    color-scheme: dark;
+    background-color: #ffffff;
+    color: #141628;
+    color-scheme: light;
     font-family: var(--font-primary);
   }
 
@@ -171,9 +172,9 @@
   }
 
   html.dark {
-    background-color: #050b2e;
-    color: #ffffff;
-    color-scheme: dark;
+    background-color: #ffffff;
+    color: #141628;
+    color-scheme: light;
   }
 
   body {
@@ -319,65 +320,58 @@
 }
 
 /* ==========================================================================
-   03. ROYAL COBALT & MIDNIGHT NAVY ATMOSPHERE
-   Deep midnight navy base, vibrant cobalt glows, periwinkle frosted cards,
-   and crisp white foreground surfaces.
+   03. CRISP WHITE EDITORIAL THEME (aboichuk.com inspired)
+   Pure white canvas (#FFFFFF), soft light-gray surfaces (#F3F4F7),
+   hairline dividers (#E1E2E3), and deep charcoal-navy ink (#141628).
    ========================================================================== */
 
 .cobalt-atmosphere {
-  background:
-    radial-gradient(ellipse 85% 55% at 50% -10%, rgba(168, 190, 236, 0.92) 0%, rgba(45, 76, 224, 0.78) 38%, rgba(13, 28, 130, 0.35) 68%, transparent 100%),
-    linear-gradient(180deg, #1b36c4 0%, #0d1c85 38%, #071042 75%, #050b2e 100%);
+  background: #ffffff;
 }
 
 .navy-surface {
-  background:
-    radial-gradient(ellipse 70% 50% at 80% 15%, rgba(24, 52, 195, 0.28) 0%, transparent 65%),
-    radial-gradient(ellipse 65% 45% at 15% 85%, rgba(40, 69, 236, 0.2) 0%, transparent 65%),
-    linear-gradient(180deg, #050b2e 0%, #070f3d 55%, #050b2e 100%);
+  background: #ffffff;
 }
 
 .contact-to-white {
-  background:
-    radial-gradient(ellipse 90% 55% at 50% 82%, rgba(255, 255, 255, 0.95) 0%, rgba(196, 210, 240, 0.72) 45%, rgba(40, 68, 175, 0.25) 75%, transparent 100%),
-    linear-gradient(180deg, #050b2e 0%, #0d1852 38%, #7388bc 68%, #dce4f5 84%, #ffffff 100%);
+  background: linear-gradient(180deg, #f6f7fa 0%, #ffffff 100%);
 }
 
 .nova-gradient-text {
-  background: linear-gradient(135deg, #ffffff 0%, #c8d5f7 50%, #86a1e3 100%);
+  background: linear-gradient(135deg, #141628 0%, #4c4d61 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .nova-gradient-bg {
-  background: linear-gradient(135deg, #2845ec 0%, #0f2bd8 55%, #09187a 100%);
+  background: linear-gradient(135deg, #141628 0%, #2a2d45 100%);
 }
 
 .nova-gradient-border {
-  border-image: linear-gradient(135deg, rgba(255, 255, 255, 0.45), rgba(127, 154, 209, 0.2)) 1;
+  border-image: linear-gradient(135deg, #e1e2e3, #c9cad6) 1;
 }
 
-/* Subtle, performant cobalt glow effects */
+/* Subtle editorial elevation */
 .glow-cyan,
 .glow-blue,
 .glow-violet,
 .glow-monochrome {
-  box-shadow: 0 12px 40px rgba(15, 43, 216, 0.35);
+  box-shadow: 0 12px 32px rgba(20, 22, 40, 0.08);
 }
 
 /* Glassmorphism surface */
 .nova-glass {
-  background: rgba(9, 17, 68, 0.72);
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid #e1e2e3;
 }
 
 .dark .nova-glass {
-  background: rgba(9, 17, 68, 0.72);
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid #e1e2e3;
 }
 
 /* Screen reader only class for SEO content */

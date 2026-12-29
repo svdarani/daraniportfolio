@@ -27,29 +27,29 @@ export default function ExperiencePage() {
   });
 
   return (
-    <div className="min-h-screen cobalt-atmosphere text-white selection:bg-[#2845EC] selection:text-white transition-colors duration-300">
+    <div className="min-h-screen bg-white text-[#141628] selection:bg-[#141628] selection:text-white transition-colors duration-300">
       {/* Global Navigation (Bottom Dock) */}
       <NovaNavbar />
 
       <main className="pt-20 sm:pt-28 pb-24 max-w-[1320px] mx-auto px-5 sm:px-8">
         {/* Page Header: Minimalist Display Title matching Reference Image */}
         <div className="mb-14 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/25 bg-white/10 backdrop-blur-md text-[11px] uppercase tracking-[0.14em] font-medium text-white mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#B8C8EB] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#E1E2E3] bg-[#F3F4F7] text-[11px] uppercase tracking-[0.14em] font-medium text-[#141628] mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#3CCD29] animate-pulse" />
             <span>JOURNEY &amp; CREDENTIALS</span>
           </div>
 
-          <h1 className="text-5xl sm:text-7xl lg:text-8xl font-medium tracking-[-0.03em] text-white mb-6">
-            Experience.
+          <h1 className="text-5xl sm:text-7xl lg:text-8xl font-medium tracking-[-0.03em] text-[#141628] mb-6">
+            Experience
           </h1>
 
-          <p className="text-base sm:text-xl text-[#DCE4F5] max-w-3xl font-normal leading-relaxed">
+          <p className="text-base sm:text-xl text-[#4C4D61] max-w-3xl font-normal leading-relaxed">
             Professional experience, education, and certifications.
           </p>
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-2.5 mb-12 pb-6 border-b border-neutral-300/80 dark:border-white/10">
+        <div className="flex flex-wrap items-center gap-2.5 mb-12 pb-6 border-b border-[#E1E2E3]">
           {filterTabs.map((tab) => {
             const isActive = activeTab === tab;
             return (
@@ -59,14 +59,14 @@ export default function ExperiencePage() {
                 onClick={() => setActiveTab(tab)}
                 className={`relative px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? "text-[#070B1E] font-semibold shadow-xs"
-                    : "text-white/80 hover:text-white bg-white/10 border border-white/20 hover:border-white/40"
+                    ? "text-white font-semibold shadow-xs"
+                    : "text-[#4C4D61] hover:text-[#141628] bg-[#F3F4F7] border border-[#E1E2E3] hover:border-[#C9CAD6]"
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="experience-filter-pill"
-                    className="absolute inset-0 rounded-full bg-white z-0"
+                    className="absolute inset-0 rounded-full bg-[#141628] z-0"
                     transition={{ type: "spring", stiffness: 400, damping: 30 }}
                   />
                 )}
@@ -78,7 +78,7 @@ export default function ExperiencePage() {
 
         {/* Experience List */}
         {(activeTab === "All" || activeTab === "Professional Roles" || activeTab === "Education") && (
-          <div className="border-t border-neutral-300/80 dark:border-white/10 mb-20 sm:mb-28">
+          <div className="border-t border-[#E1E2E3] mb-20 sm:mb-28">
             <AnimatePresence mode="popLayout">
               {filteredExperiences.map((item, idx) => (
                 <motion.div
@@ -88,29 +88,29 @@ export default function ExperiencePage() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.4, delay: idx * 0.05 }}
-                  className="group py-8 sm:py-12 border-b border-white/15 flex flex-col md:flex-row md:items-start justify-between gap-4 md:gap-14 transition-colors hover:bg-white/[0.04] px-3 sm:px-5 rounded-2xl"
+                  className="group py-8 sm:py-12 border-b border-[#E1E2E3] flex flex-col md:flex-row md:items-start justify-between gap-4 md:gap-14 transition-colors hover:bg-[#F6F7FA] px-3 sm:px-5 rounded-2xl"
                 >
                   {/* Left Column */}
                   <div className="max-w-2xl">
-                    <div className="flex items-center gap-2 text-xs text-[#B8C4E4] uppercase tracking-wider mb-2">
+                    <div className="flex items-center gap-2 text-xs text-[#6B6967] uppercase tracking-wider mb-2">
                       <span>{item.type}</span>
                       <span>•</span>
                       <span>{item.location}</span>
                     </div>
 
-                    <h2 className="text-xl sm:text-3xl font-medium text-white mb-3 group-hover:text-[#DCE4F5] transition-colors tracking-tight">
+                    <h2 className="text-xl sm:text-3xl font-medium text-[#141628] mb-3 tracking-tight">
                       {item.role} at {item.organization}
                     </h2>
 
-                    <p className="text-sm sm:text-base text-[#C8D5F7] leading-relaxed font-normal mb-5">
+                    <p className="text-sm sm:text-base text-[#4C4D61] leading-relaxed font-normal mb-5">
                       {item.description}
                     </p>
 
                     {/* Key Responsibilities */}
                     <div className="space-y-1.5 mb-5">
                       {item.responsibilities.map((resp, i) => (
-                        <div key={i} className="flex items-start gap-2 text-xs sm:text-sm text-[#DCE4F5]">
-                          <FiCheckCircle className="w-3.5 h-3.5 text-[#7F9AD1] mt-1 flex-shrink-0" />
+                        <div key={i} className="flex items-start gap-2 text-xs sm:text-sm text-[#4C4D61]">
+                          <FiCheckCircle className="w-3.5 h-3.5 text-[#141628] mt-1 flex-shrink-0" />
                           <span>{resp}</span>
                         </div>
                       ))}
@@ -121,7 +121,7 @@ export default function ExperiencePage() {
                       {item.skills.map((skill) => (
                         <span
                           key={skill}
-                          className="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 text-[11px] text-white"
+                          className="px-3 py-1 rounded-full bg-[#F3F4F7] border border-[#E1E2E3] text-[11px] text-[#141628]"
                         >
                           {skill}
                         </span>
@@ -130,7 +130,7 @@ export default function ExperiencePage() {
                   </div>
 
                   {/* Right Column: Period */}
-                  <div className="text-lg sm:text-2xl font-medium text-[#B8C8EB] md:text-right whitespace-nowrap self-start md:pt-1">
+                  <div className="text-lg sm:text-2xl font-medium text-[#4C4D61] md:text-right whitespace-nowrap self-start md:pt-1">
                     {item.period}
                   </div>
                 </motion.div>
@@ -143,8 +143,8 @@ export default function ExperiencePage() {
         {(activeTab === "All" || activeTab === "Certifications") && (
           <section className="mb-24 sm:mb-32">
             <div className="mb-10">
-              <h2 className="font-debata text-3xl sm:text-5xl font-bold tracking-tight text-neutral-950 dark:text-white mb-3">
-                Certifications.
+              <h2 className="text-3xl sm:text-5xl font-medium tracking-tight text-[#141628] mb-3">
+                Certifications
               </h2>
             </div>
 
@@ -156,7 +156,7 @@ export default function ExperiencePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: idx * 0.05 }}
-                  className="p-7 rounded-[28px] bg-white text-[#070B1E] border border-white shadow-[0_18px_44px_rgba(5,11,46,0.28)] flex flex-col justify-between"
+                  className="p-7 rounded-[28px] bg-[#F6F7FA] text-[#141628] border border-[#E1E2E3] flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E3E8F4]">
@@ -189,7 +189,7 @@ export default function ExperiencePage() {
         )}
 
         {/* Minimalist Bottom CTA Block */}
-        <section className="p-8 sm:p-14 rounded-[30px] bg-white text-[#070B1E] border border-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-[0_24px_60px_rgba(5,11,46,0.22)]">
+        <section className="p-8 sm:p-14 rounded-[30px] bg-[#F6F7FA] text-[#141628] border border-[#E1E2E3] flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
             <h2 className="text-2xl sm:text-4xl font-medium text-[#070B1E] mb-2 tracking-tight">
               Have an opportunity or project?

@@ -19,22 +19,22 @@ export default function AboutPage() {
   const educationItems = experiencesData.filter((e) => e.type === "Education");
 
   return (
-    <div className="min-h-screen cobalt-atmosphere text-white selection:bg-[#2845EC] selection:text-white transition-colors">
+    <div className="min-h-screen bg-white text-[#141628] selection:bg-[#141628] selection:text-white transition-colors">
       <NovaNavbar />
 
       <main className="pt-32 pb-24 max-w-[1320px] mx-auto px-5 sm:px-8">
         {/* Page Hero */}
         <div className="mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/25 text-[11px] uppercase tracking-[0.14em] font-medium text-white mb-5 shadow-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#B8C8EB] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3F4F7] border border-[#E1E2E3] text-[11px] uppercase tracking-[0.14em] font-medium text-[#141628] mb-5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#3CCD29] animate-pulse" />
             <span>ABOUT DARANI VISWANATHAN</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-medium tracking-[-0.03em] text-white leading-[1.08] mb-6 max-w-4xl">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-medium tracking-[-0.03em] text-[#141628] leading-[1.08] mb-6 max-w-4xl">
             {profileData.headline}
           </h1>
 
-          <p className="text-lg sm:text-xl text-[#DCE4F5] leading-relaxed max-w-3xl font-normal">
+          <p className="text-lg sm:text-xl text-[#4C4D61] leading-relaxed max-w-3xl font-normal">
             {profileData.shortBio}
           </p>
         </div>
@@ -42,7 +42,7 @@ export default function AboutPage() {
         {/* Summary & Portrait Section */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-28">
           <div className="lg:col-span-7 space-y-6">
-            <div className="p-8 sm:p-10 rounded-[30px] bg-white text-[#070B1E] border border-white shadow-[0_24px_60px_rgba(5,11,46,0.3)]">
+            <div className="p-8 sm:p-10 rounded-[30px] bg-[#F6F7FA] text-[#141628] border border-[#E1E2E3]">
               <h2 className="text-2xl sm:text-3xl font-medium text-[#070B1E] mb-6 tracking-tight">
                 Professional Summary
               </h2>
@@ -91,20 +91,20 @@ export default function AboutPage() {
             </div>
 
             {/* Quick Facts Card (strictly from doc) */}
-            <div className="p-6 rounded-[24px] bg-[#7F9AD1]/80 backdrop-blur-md border border-white/25 space-y-3 shadow-sm text-white">
-              <div className="text-[11px] uppercase tracking-[0.14em] text-white/85 font-medium">
+            <div className="p-6 rounded-[24px] bg-[#F6F7FA] border border-[#E1E2E3] space-y-3 text-[#141628]">
+              <div className="text-[11px] uppercase tracking-[0.14em] text-[#6B6967] font-medium">
                 Profile
               </div>
-              <div className="text-sm font-medium text-white flex items-center gap-2">
-                <FiCheckCircle className="text-white w-4 h-4 flex-shrink-0" />
+              <div className="text-sm font-medium text-[#141628] flex items-center gap-2">
+                <FiCheckCircle className="text-[#141628] w-4 h-4 flex-shrink-0" />
                 <span>Design Strategist &amp; Founder, Artza Designs</span>
               </div>
-              <div className="text-sm font-medium text-white flex items-center gap-2">
-                <FiCheckCircle className="text-white w-4 h-4 flex-shrink-0" />
+              <div className="text-sm font-medium text-[#141628] flex items-center gap-2">
+                <FiCheckCircle className="text-[#141628] w-4 h-4 flex-shrink-0" />
                 <span>20+ Months Hands-on Experience</span>
               </div>
-              <div className="text-sm font-medium text-white flex items-center gap-2">
-                <FiCheckCircle className="text-white w-4 h-4 flex-shrink-0" />
+              <div className="text-sm font-medium text-[#141628] flex items-center gap-2">
+                <FiCheckCircle className="text-[#141628] w-4 h-4 flex-shrink-0" />
                 <span>B.Tech., AI &amp; Data Science · CGPA: {profileData.education.cgpa}</span>
               </div>
             </div>
@@ -124,7 +124,7 @@ export default function AboutPage() {
             {educationItems.map((edu) => (
               <div
                 key={edu.id}
-                className="p-8 rounded-[28px] bg-white text-[#070B1E] border border-white shadow-[0_18px_44px_rgba(5,11,46,0.25)]"
+                className="p-8 rounded-[28px] bg-[#F6F7FA] text-[#141628] border border-[#E1E2E3]"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
                   <div>
@@ -148,7 +148,7 @@ export default function AboutPage() {
         </section>
 
         {/* Bottom CTA */}
-        <section className="p-10 sm:p-14 rounded-[30px] bg-white text-[#070B1E] border border-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-[0_24px_60px_rgba(5,11,46,0.22)]">
+        <section className="p-10 sm:p-14 rounded-[30px] bg-[#F6F7FA] text-[#141628] border border-[#E1E2E3] flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
             <h2 className="text-2xl sm:text-4xl font-medium text-[#070B1E] mb-2 tracking-tight">
               Let&apos;s Connect

@@ -148,19 +148,19 @@ export default function ResumePage() {
   const hasPdfFile = fs.existsSync(resumePdfPath);
 
   return (
-    <div className="min-h-screen cobalt-atmosphere text-white selection:bg-[#2845EC] selection:text-white transition-colors">
+    <div className="min-h-screen bg-white text-[#141628] selection:bg-[#141628] selection:text-white transition-colors">
       <div className="print:hidden">
         <NovaNavbar />
       </div>
 
       <main className="pt-32 pb-24 max-w-4xl mx-auto px-5 sm:px-8 print:pt-6 print:pb-6 print:max-w-none print:px-4">
         {/* Top Action Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-8 mb-8 border-b border-white/20 gap-4 print:hidden">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-8 mb-8 border-b border-[#E1E2E3] gap-4 print:hidden">
           <div>
-            <div className="text-[11px] text-[#B8C8EB] uppercase tracking-wider mb-1 font-medium">
+            <div className="text-[11px] text-[#6B6967] uppercase tracking-wider mb-1 font-medium">
               Curriculum Vitae
             </div>
-            <h1 className="text-2xl sm:text-3xl font-medium text-white">
+            <h1 className="text-2xl sm:text-3xl font-medium text-[#141628]">
               Darani Viswanathan
             </h1>
           </div>
@@ -170,21 +170,21 @@ export default function ResumePage() {
               <a
                 href="/resume.pdf"
                 download="Darani_Viswanathan_Resume.pdf"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#070B1E] hover:bg-[#DCE4F5] text-xs font-medium shadow-sm transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#141628] text-white hover:bg-[#2A2D45] text-xs font-medium shadow-sm transition-colors"
               >
                 <FiDownload className="w-4 h-4" />
                 <span>Download PDF</span>
               </a>
             ) : (
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 border border-white/25 text-xs text-white/90">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F3F4F7] border border-[#E1E2E3] text-xs text-[#4C4D61]">
                 <span>PDF Download Pending File Upload</span>
               </div>
             )}
           </div>
         </div>
 
-        {/* CV Card Sheet (Crisp White Reference Sheet) */}
-        <div className="p-6 sm:p-12 rounded-[32px] bg-white text-[#070B1E] border border-white shadow-[0_28px_72px_rgba(5,11,46,0.35)] space-y-10 print:p-6 print:bg-white print:border-none print:shadow-none">
+        {/* CV Card Sheet */}
+        <div className="p-6 sm:p-12 rounded-[32px] bg-white text-[#141628] border border-[#E1E2E3] shadow-[0_12px_40px_rgba(20,22,40,0.06)] space-y-10 print:p-6 print:bg-white print:border-none print:shadow-none">
           {/* Header */}
           <div className="pb-8 border-b border-[#E3E8F4]">
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#070B1E] mb-2">

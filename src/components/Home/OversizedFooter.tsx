@@ -17,13 +17,13 @@ export const OversizedFooter: React.FC = () => {
   ];
 
   return (
-    <footer className="w-full bg-white text-[#070B1E] pt-6 sm:pt-10 pb-24 sm:pb-28 px-5 sm:px-8 relative overflow-hidden">
+    <footer className="w-full bg-white text-[#141628] pt-6 sm:pt-10 pb-24 sm:pb-28 px-5 sm:px-8 border-t border-[#E1E2E3] relative overflow-hidden">
       <div className="max-w-[1360px] mx-auto">
-        {/* Giant Subtle Watermark Wordmark matching reference footer */}
+        {/* Giant Subtle Watermark Wordmark */}
         <div className="w-full overflow-hidden py-4 sm:py-6 select-none">
           <svg
             viewBox="0 0 1000 215"
-            className="w-full h-auto select-none block overflow-visible text-[#EEF1F7]"
+            className="w-full h-auto select-none block overflow-visible text-[#F1F2F6]"
             fill="currentColor"
             xmlns="http://www.w3.org/2000/svg"
             aria-label="darani"
@@ -43,28 +43,26 @@ export const OversizedFooter: React.FC = () => {
           </svg>
         </div>
 
-        {/* Bottom 3-Column Footer Row matching reference */}
-        <div className="pt-6 border-t border-[#E6EBF5] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          {/* Left: Soft Pill Navigation Chips */}
+        {/* Bottom 3-Column Footer Row */}
+        <div className="pt-6 border-t border-[#E1E2E3] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex flex-wrap items-center gap-2">
             {navLinks.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className="px-3.5 py-1.5 rounded-full bg-[#DCE2EE] hover:bg-[#0F2BD8] text-[#070B1E] hover:text-white text-[11px] font-medium tracking-wide transition-colors"
+                className="px-3.5 py-1.5 rounded-full bg-[#F3F4F7] hover:bg-[#141628] text-[#141628] hover:text-white text-[11px] font-medium tracking-wide transition-colors border border-[#E1E2E3]"
               >
                 {item.label}
               </Link>
             ))}
           </div>
 
-          {/* Center: Address, Email, Phone */}
-          <div className="text-[11px] sm:text-xs text-[#4C5775] md:text-center leading-relaxed space-y-0.5">
+          <div className="text-[11px] sm:text-xs text-[#4C4D61] md:text-center leading-relaxed space-y-0.5">
             <div>{socialsData.location}</div>
             <div>
               <a
                 href={`mailto:${socialsData.email}`}
-                className="hover:text-[#0F2BD8] transition-colors"
+                className="hover:text-[#141628] transition-colors"
               >
                 {socialsData.email}
               </a>
@@ -72,21 +70,20 @@ export const OversizedFooter: React.FC = () => {
             <div>
               <a
                 href={`tel:${socialsData.phone.replace(/\s+/g, "")}`}
-                className="hover:text-[#0F2BD8] transition-colors"
+                className="hover:text-[#141628] transition-colors"
               >
                 {socialsData.phone}
               </a>
             </div>
           </div>
 
-          {/* Right: LinkedIn & GitHub */}
-          <div className="flex items-center gap-4 text-[11px] sm:text-xs font-medium text-[#070B1E]">
+          <div className="flex items-center gap-4 text-[11px] sm:text-xs font-medium text-[#141628]">
             {linkedin && (
               <a
                 href={linkedin.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#0F2BD8] transition-colors"
+                className="hover:opacity-70 transition-opacity"
               >
                 LinkedIn
               </a>
@@ -96,15 +93,12 @@ export const OversizedFooter: React.FC = () => {
                 href={github.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#0F2BD8] transition-colors"
+                className="hover:opacity-70 transition-opacity"
               >
                 GitHub
               </a>
             )}
-            <Link
-              href="/resume"
-              className="hover:text-[#0F2BD8] transition-colors"
-            >
+            <Link href="/resume" className="hover:opacity-70 transition-opacity">
               Resume
             </Link>
           </div>
