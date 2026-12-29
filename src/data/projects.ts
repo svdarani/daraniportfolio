@@ -38,6 +38,32 @@ export interface ProjectItem {
 
 export const projectsData: ProjectItem[] = [
   {
+    id: "artza-designs",
+    slug: "artza-designs",
+    title: "Artza Designs",
+    subtitle: "Design Strategist & Founder",
+    category: "DESIGN",
+    filterCategory: "Branding",
+    year: "2025 – Present",
+    featured: true,
+    description:
+      "Led creative strategy, developed brand identities, and delivered 100+ promotional designs for client projects and digital campaigns.",
+    longDescription:
+      "Led creative strategy, developed brand identities, and delivered 100+ promotional designs for client projects and digital campaigns. Managed UI/UX design, website development, social media strategies, and creative team coordination across multiple projects.",
+    role: "Design Strategist & Founder",
+    tags: ["Creative Strategy", "Brand Identity", "UI/UX Design", "Website Development"],
+    technologies: ["Figma", "Canva", "Adobe Photoshop", "Affinity"],
+    image: "/images/project/artza-designs.jpg",
+    links: {},
+    features: [
+      "Led creative strategy, developed brand identities, and delivered 100+ promotional designs for client projects and digital campaigns.",
+      "Managed UI/UX design, website development, social media strategies, and creative team coordination across multiple projects.",
+    ],
+    result:
+      "Delivered 100+ promotional designs and managed UI/UX design, website development, social media strategies, and creative team coordination across multiple projects.",
+    status: "Design Strategist & Founder",
+  },
+  {
     id: "saas-connect-2025",
     slug: "saas-connect-2025",
     title: "SaaS.Connect 2025",
@@ -88,31 +114,5 @@ export const projectsData: ProjectItem[] = [
     result:
       "Worked on sponsorship-related creative materials, event promotions, and visual content to maintain a consistent event identity.",
     status: "Event Branding & Creative Design",
-  },
-  {
-    id: "artza-designs",
-    slug: "artza-designs",
-    title: "Artza Designs",
-    subtitle: "Design Strategist & Founder",
-    category: "DESIGN",
-    filterCategory: "Branding",
-    year: "2025 – Present",
-    featured: true,
-    description:
-      "Led creative strategy, developed brand identities, and delivered 100+ promotional designs for client projects and digital campaigns.",
-    longDescription:
-      "Led creative strategy, developed brand identities, and delivered 100+ promotional designs for client projects and digital campaigns. Managed UI/UX design, website development, social media strategies, and creative team coordination across multiple projects.",
-    role: "Design Strategist & Founder",
-    tags: ["Creative Strategy", "Brand Identity", "UI/UX Design", "Website Development"],
-    technologies: ["Figma", "Canva", "Adobe Photoshop", "Affinity"],
-    image: "/images/project/artza-designs.jpg",
-    links: {},
-    features: [
-      "Led creative strategy, developed brand identities, and delivered 100+ promotional designs for client projects and digital campaigns.",
-      "Managed UI/UX design, website development, social media strategies, and creative team coordination across multiple projects.",
-    ],
-    result:
-      "Delivered 100+ promotional designs and managed UI/UX design, website development, social media strategies, and creative team coordination across multiple projects.",
-    status: "Design Strategist & Founder",
   },
 ];

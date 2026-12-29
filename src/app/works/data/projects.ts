@@ -36,6 +36,26 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 1,
+    url: "artza-designs",
+    title: "Artza Designs",
+    tags: ["Brand Identity", "UI/UX Design"],
+    category: "Frontend",
+    image: "/images/project/artza-designs.jpg",
+    link: "/projects/artza-designs",
+    description:
+      "Led creative strategy, developed brand identities, and delivered 100+ promotional designs for client projects and digital campaigns.",
+    technologies: ["Figma", "Canva", "Adobe Photoshop", "Affinity"],
+    freelance: true,
+    whyIBuiltThis: {
+      description:
+        "Managed UI/UX design, website development, social media strategies, and creative team coordination across multiple projects.",
+      cards: [],
+    },
+    whatILearned: [],
+    designPrinciples: [],
+  },
+  {
+    id: 2,
     url: "saas-connect-2025",
     title: "SaaS.Connect 2025",
     tags: ["Event Branding", "Graphic Design"],
@@ -55,7 +75,7 @@ export const projects: Project[] = [
     designPrinciples: [],
   },
   {
-    id: 2,
+    id: 3,
     url: "the-next-startup-summit-2026",
     title: "The NEXT Startup Summit 2026",
     tags: ["Event Branding", "Creative Design"],
@@ -69,26 +89,6 @@ export const projects: Project[] = [
     whyIBuiltThis: {
       description:
         "Worked on sponsorship-related creative materials, event promotions, and visual content to maintain a consistent event identity.",
-      cards: [],
-    },
-    whatILearned: [],
-    designPrinciples: [],
-  },
-  {
-    id: 3,
-    url: "artza-designs",
-    title: "Artza Designs",
-    tags: ["Brand Identity", "UI/UX Design"],
-    category: "Frontend",
-    image: "/images/project/artza-designs.jpg",
-    link: "/projects/artza-designs",
-    description:
-      "Led creative strategy, developed brand identities, and delivered 100+ promotional designs for client projects and digital campaigns.",
-    technologies: ["Figma", "Canva", "Adobe Photoshop", "Affinity"],
-    freelance: true,
-    whyIBuiltThis: {
-      description:
-        "Managed UI/UX design, website development, social media strategies, and creative team coordination across multiple projects.",
       cards: [],
     },
     whatILearned: [],
