@@ -223,7 +223,7 @@ export const HomeWorkSection: React.FC = () => {
     ];
 
     const experienceCards: ShowcaseItem[] = experiencesData
-      .filter((e) => e.type !== "Education")
+      .filter((e) => e.type !== "Education" && e.id !== "artza-designs")
       .map((e, idx) => ({
         id: e.id,
         title: e.organization,

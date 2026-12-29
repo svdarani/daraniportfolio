@@ -74,4 +74,24 @@ export const projects: Project[] = [
     whatILearned: [],
     designPrinciples: [],
   },
+  {
+    id: 3,
+    url: "artza-designs",
+    title: "Artza Designs",
+    tags: ["Brand Identity", "UI/UX Design"],
+    category: "Frontend",
+    image: "/images/project/artza-designs.jpg",
+    link: "/projects/artza-designs",
+    description:
+      "Led creative strategy, developed brand identities, and delivered 100+ promotional designs for client projects and digital campaigns.",
+    technologies: ["Figma", "Canva", "Adobe Photoshop", "Affinity"],
+    freelance: true,
+    whyIBuiltThis: {
+      description:
+        "Managed UI/UX design, website development, social media strategies, and creative team coordination across multiple projects.",
+      cards: [],
+    },
+    whatILearned: [],
+    designPrinciples: [],
+  },
 ];

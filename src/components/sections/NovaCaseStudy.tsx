@@ -42,6 +42,23 @@ const caseStudies = [
     result:
       "Worked on sponsorship-related creative materials, event promotions, and visual content to maintain a consistent event identity.",
   },
+  {
+    id: "artza-designs",
+    slug: "artza-designs",
+    badge: "BRANDING & WEB",
+    title: "Artza Designs — Design Strategist & Founder",
+    summary:
+      "Led creative strategy, developed brand identities, and delivered 100+ promotional designs for client projects and digital campaigns.",
+    image: "/images/project/artza-designs.jpg",
+    problem:
+      "Developing cohesive brand identities, digital experiences, and campaign creatives for client projects.",
+    process:
+      "Led creative strategy, UI/UX design, website development, social media strategies, and creative team coordination.",
+    solution:
+      "Managed end-to-end branding, design, and web execution across multiple client projects.",
+    result:
+      "Delivered 100+ promotional designs for client projects and digital campaigns.",
+  },
 ];
 
 export const NovaCaseStudy: React.FC = () => {
