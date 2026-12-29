@@ -15,7 +15,7 @@ const caseStudies = [
     title: "SaaS.Connect 2025 — Event Branding & Graphic Design",
     summary:
       "Designed event branding materials, promotional posters, social media creatives, and marketing assets to support event promotions and audience engagement.",
-    image: "/images/project/event-branding.svg",
+    image: "/images/project/saas-connect-2025.jpg",
     problem:
       "Supporting event promotions and audience engagement with consistent event branding.",
     process:
@@ -32,7 +32,7 @@ const caseStudies = [
     title: "The NEXT Startup Summit 2026 — Event Branding & Creative Design",
     summary:
       "Contributed to website design and content presentation, helping create an engaging and user-friendly digital experience for the startup summit.",
-    image: "/images/project/event-branding.svg",
+    image: "/images/project/the-next-startup-summit-2026.jpg",
     problem:
       "Creating an engaging and user-friendly digital experience and consistent identity for the startup summit.",
     process:

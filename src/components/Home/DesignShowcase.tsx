@@ -20,7 +20,7 @@ const designGallery: DesignItem[] = [
     title: "SaaS.Connect 2025",
     category: "GRAPHIC DESIGN",
     role: "Event Branding & Graphic Design",
-    image: "/images/project/event-branding.svg",
+    image: "/images/project/saas-connect-2025.jpg",
     description:
       "Designed event branding materials, promotional posters, social media creatives, and marketing assets to support event promotions and audience engagement.",
   },
@@ -29,7 +29,7 @@ const designGallery: DesignItem[] = [
     title: "The NEXT Startup Summit 2026",
     category: "STARTUPS",
     role: "Event Branding & Creative Design",
-    image: "/images/project/event-branding.svg",
+    image: "/images/project/the-next-startup-summit-2026.jpg",
     description:
       "Contributed to website design and content presentation, helping create an engaging and user-friendly digital experience for the startup summit.",
   },

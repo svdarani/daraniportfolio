@@ -53,7 +53,7 @@ export const projectsData: ProjectItem[] = [
     role: "Event Branding & Graphic Design",
     tags: ["Event Branding", "Graphic Design", "Promotional Posters", "Social Media Creatives"],
     technologies: ["Figma", "Canva", "Adobe Photoshop", "Affinity"],
-    image: "/images/project/event-branding.svg",
+    image: "/images/project/saas-connect-2025.jpg",
     links: {},
     features: [
       "Designed event branding materials, promotional posters, social media creatives, and marketing assets to support event promotions and audience engagement.",
@@ -79,7 +79,7 @@ export const projectsData: ProjectItem[] = [
     role: "Event Branding & Creative Design",
     tags: ["Event Branding", "Creative Design", "Website Design", "Event Promotions"],
     technologies: ["Figma", "Canva", "Adobe Photoshop", "Affinity"],
-    image: "/images/project/event-branding.svg",
+    image: "/images/project/the-next-startup-summit-2026.jpg",
     links: {},
     features: [
       "Contributed to website design and content presentation, helping create an engaging and user-friendly digital experience for the startup summit.",

@@ -40,7 +40,7 @@ export const projects: Project[] = [
     title: "SaaS.Connect 2025",
     tags: ["Event Branding", "Graphic Design"],
     category: "Frontend",
-    image: "/images/project/event-branding.svg",
+    image: "/images/project/saas-connect-2025.jpg",
     link: "/projects/saas-connect-2025",
     description:
       "Designed event branding materials, promotional posters, social media creatives, and marketing assets to support event promotions and audience engagement.",
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     title: "The NEXT Startup Summit 2026",
     tags: ["Event Branding", "Creative Design"],
     category: "Frontend",
-    image: "/images/project/event-branding.svg",
+    image: "/images/project/the-next-startup-summit-2026.jpg",
     link: "/projects/the-next-startup-summit-2026",
     description:
       "Contributed to website design and content presentation, helping create an engaging and user-friendly digital experience for the startup summit.",
