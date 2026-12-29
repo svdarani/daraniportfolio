@@ -1,66 +1,154 @@
 "use client";
 
-import React from "react";
-import Link from "next/link";
-import { motion } from "framer-motion";
-import { FiArrowUpRight } from "react-icons/fi";
-import { profileData } from "@/data/profile";
+import React, { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+
+function HighlightWord({
+  children,
+  variant = "underline",
+  color = "#7F9AD1",
+}: {
+  children: React.ReactNode;
+  variant?: "underline" | "circle";
+  color?: string;
+}) {
+  return (
+    <span className="relative inline-block whitespace-nowrap mx-0.5">
+      <span className="relative z-10 text-white">{children}</span>
+      {variant === "underline" ? (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 220 18"
+          fill="none"
+          preserveAspectRatio="none"
+          className="absolute -bottom-1 left-[-4%] w-[108%] h-[14px] pointer-events-none z-0"
+        >
+          <motion.path
+            d="M3 12C55 5 140 3 217 11"
+            stroke={color}
+            strokeWidth="7"
+            strokeLinecap="round"
+            initial={{ pathLength: 0, opacity: 0 }}
+            whileInView={{ pathLength: 1, opacity: 0.72 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          />
+        </svg>
+      ) : (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 260 72"
+          fill="none"
+          preserveAspectRatio="none"
+          className="absolute -inset-x-3 -inset-y-1.5 w-[calc(100%+24px)] h-[calc(100%+12px)] pointer-events-none z-0"
+        >
+          <motion.path
+            d="M16 36C14 14 78 6 142 8C206 10 248 20 245 38C242 56 186 66 120 65C54 64 12 52 24 28"
+            stroke={color}
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            initial={{ pathLength: 0, opacity: 0 }}
+            whileInView={{ pathLength: 1, opacity: 0.8 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.95, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          />
+        </svg>
+      )}
+    </span>
+  );
+}
+
+function TooltipRole({
+  label,
+  detail,
+}: {
+  label: string;
+  detail: string;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <span
+      className="relative inline-block cursor-pointer border-b border-dashed border-[#B8C8EB]/60 text-white hover:text-[#DCE4F5] transition-colors"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onFocus={() => setOpen(true)}
+      onBlur={() => setOpen(false)}
+      tabIndex={0}
+    >
+      {label}
+      <AnimatePresence>
+        {open && (
+          <motion.span
+            role="tooltip"
+            initial={{ opacity: 0, y: 6, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 4, scale: 0.95 }}
+            transition={{ duration: 0.16 }}
+            className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 px-3 py-1.5 rounded-xl bg-white text-[#070B1E] text-xs font-medium whitespace-nowrap shadow-[0_12px_28px_rgba(3,7,28,0.45)] z-30 pointer-events-none"
+          >
+            {detail}
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </span>
+  );
+}
 
 export const HomeStatement: React.FC = () => {
   return (
     <section
       id="about"
-      className="navy-surface w-full py-20 sm:py-28 md:py-32 text-white relative overflow-hidden"
+      className="navy-surface w-full py-24 sm:py-32 lg:py-36 text-white relative overflow-hidden"
     >
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left Column: Summary Lead */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7"
-          >
-            <div className="text-[11px] uppercase tracking-[0.2em] text-[#B8C4E4] font-medium mb-5">
-              ABOUT
-            </div>
-            <h2 className="text-2xl sm:text-4xl md:text-[42px] lg:text-[44px] font-medium leading-[1.22] tracking-[-0.025em] text-white">
-              {profileData.shortBio}
-            </h2>
-          </motion.div>
+      <div className="max-w-[960px] mx-auto px-5 sm:px-8 text-center md:text-left">
+        <div className="text-[11px] uppercase tracking-[0.2em] text-[#B8C4E4] font-medium mb-8">
+          ABOUT
+        </div>
 
-          {/* Right Column: Supporting Summary + Pill CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-8 pt-6"
-          >
-            <p className="text-base sm:text-lg text-[#B8C4E4] leading-relaxed max-w-md lg:text-right font-normal">
-              Skilled in creating responsive websites, designing user-friendly interfaces, and developing creative digital solutions using modern design and development tools. Experienced in working on real-world projects, collaborating with teams, and managing multiple tasks effectively.
-            </p>
+        <div className="space-y-8 text-[24px] sm:text-[32px] lg:text-[38px] font-normal leading-[1.36] tracking-[-0.025em] text-[#B8C4E4]">
+          <p>
+            Third-year B.Tech student in Artificial Intelligence &amp; Data Science with{" "}
+            <HighlightWord variant="underline" color="#3B66FF">
+              20+ months
+            </HighlightWord>{" "}
+            of hands-on experience across graphic design, UI/UX design, web development, and branding.
+          </p>
 
-            <Link
-              href="/about"
-              data-cursor="LINK"
-              className="group inline-flex items-center gap-3 text-sm sm:text-base font-medium text-white transition-colors"
-            >
-              <span className="px-5 py-2.5 rounded-full bg-white text-[#070B1E] group-hover:bg-[#DCE4F5] transition-colors shadow-[0_8px_24px_rgba(5,11,46,0.3)]">
-                More about Darani
-              </span>
+          <p>
+            At{" "}
+            <TooltipRole
+              label="Aakam Shine Incubation Centre"
+              detail="UI/UX & Branding Intern · Nov 2025 – Jan 2026"
+            />
+            , I designed{" "}
+            <HighlightWord variant="circle" color="#7F9AD1">
+              20+ UI screens
+            </HighlightWord>{" "}
+            and{" "}
+            <HighlightWord variant="underline" color="#93B2F8">
+              100+ promotional designs
+            </HighlightWord>
+            , alongside work at{" "}
+            <TooltipRole
+              label="Aakam360 Venture Studio"
+              detail="Venture Branding & Design Intern · Sep 2025 – Oct 2025"
+            />
+            ,{" "}
+            <TooltipRole
+              label="StartNet Ventures Pvt. Ltd."
+              detail="Graphic Designer Intern · Jan 2025 – Apr 2025"
+            />{" "}
+            and{" "}
+            <TooltipRole
+              label="Artza Designs"
+              detail="Design Strategist & Founder · Apr 2025 – Present"
+            />
+            .
+          </p>
 
-              <motion.div
-                whileHover={{ scale: 1.08, rotate: 45 }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                className="w-11 h-11 rounded-full bg-white text-[#070B1E] flex items-center justify-center group-hover:bg-[#7F9AD1] group-hover:text-white transition-colors duration-300 shadow-sm"
-              >
-                <FiArrowUpRight className="w-5 h-5" />
-              </motion.div>
-            </Link>
-          </motion.div>
+          <p>
+            Skilled in creating responsive websites, designing user-friendly interfaces, and developing creative digital solutions using modern design and development tools.
+          </p>
         </div>
       </div>
     </section>

@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiVideo } from "react-icons/fi";
+import { BookCallModal } from "@/components/ui/ProjectModals";
 
 export interface NavItem {
   label: string;
@@ -25,6 +26,7 @@ export const navItems: NavItem[] = [
 export const GlassHeader: React.FC = () => {
   const pathname = usePathname();
   const [activeSection, setActiveSection] = useState<string>("About");
+  const [bookOpen, setBookOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -199,11 +201,12 @@ export const GlassHeader: React.FC = () => {
                   </div>
                 </div>
 
-                {/* 3. Right Specular "Book a call" / Contact Pill */}
-                <Link
-                  href="/contact"
+                {/* 3. Right Specular "Book a call" CTA Pill (opens interactive modal) */}
+                <button
+                  type="button"
+                  onClick={() => setBookOpen(true)}
                   aria-label="Book a call — Contact Darani"
-                  className="h-[50px] sm:h-[54px] p-[6px] flex items-center flex-shrink-0 group"
+                  className="h-[50px] sm:h-[54px] p-[6px] flex items-center flex-shrink-0 group cursor-pointer"
                 >
                   <div
                     className="h-full w-[38px] sm:w-[140px] rounded-full flex items-center justify-center gap-2 border border-white/25 group-hover:border-white/55 transition-all duration-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),inset_0_-1px_6px_rgba(127,154,209,0.25)] overflow-hidden relative"
@@ -228,11 +231,13 @@ export const GlassHeader: React.FC = () => {
                       Book a call
                     </span>
                   </div>
-                </Link>
+                </button>
               </div>
             </nav>
           </motion.header>
       </AnimatePresence>
+
+      <BookCallModal isOpen={bookOpen} onClose={() => setBookOpen(false)} />
     </>
   );
 };
