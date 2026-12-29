@@ -2,7 +2,6 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   AnimatePresence,
   motion,
@@ -10,6 +9,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
+import { SiGithub } from "react-icons/si";
 import { socialsData } from "@/data/socials";
 
 type Token =
@@ -191,55 +191,103 @@ function ScrollToken({
 
 export const HomeStatement: React.FC = () => {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const [hoveredDock, setHoveredDock] = useState<string | null>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start 88%", "end 52%"],
   });
 
   const linkedin = socialsData.links.find((l) => l.platform === "LinkedIn");
+  const github = socialsData.links.find((l) => l.platform === "GitHub");
   const whatsappDigits = socialsData.phone.replace(/\D/g, "");
 
-  const socialButtons = [
+  const socialButtons: {
+    id: string;
+    label: string;
+    tooltip: string;
+    href: string;
+    external: boolean;
+    src?: string;
+    imgClass?: string;
+    customIcon?: React.ReactNode;
+    shadow: string;
+    dividerAfter?: boolean;
+  }[] = [
     {
+      id: "behance",
+      label: "Behance",
+      tooltip: "Case studies on Behance",
+      href: "#works",
+      external: false,
+      src: "/images/social/behance.png",
+      imgClass: "scale-[1.02]",
+      shadow: "shadow-[0_6px_14px_rgba(0,87,255,0.28)]",
+    },
+    {
+      id: "github",
+      label: "GitHub",
+      tooltip: "Projects Repo on GitHub",
+      href: github?.url ?? "https://github.com/svdarani",
+      external: true,
+      customIcon: (
+        <span className="w-full h-full bg-[#0D1117] text-white flex items-center justify-center">
+          <SiGithub className="w-[22px] h-[22px] sm:w-[29px] sm:h-[29px]" />
+        </span>
+      ),
+      shadow: "shadow-[0_6px_14px_rgba(13,17,23,0.28)]",
+    },
+    {
+      id: "pinterest",
+      label: "Pinterest",
+      tooltip: "Social Creatives on Pinterest",
+      href: "#works",
+      external: false,
+      src: "/images/social/pinterest.jpg",
+      imgClass: "scale-[1.02]",
+      shadow: "shadow-[0_6px_14px_rgba(189,8,28,0.26)]",
+      dividerAfter: true,
+    },
+    {
+      id: "mail",
       label: "Mail",
+      tooltip: "Email me",
       href: `mailto:${socialsData.email}`,
       external: false,
       src: "/images/social/mail.webp",
       imgClass: "scale-[1.06]",
-      shadow: "shadow-[0_6px_14px_rgba(0,122,255,0.24)]",
+      shadow: "shadow-[0_6px_14px_rgba(0,122,255,0.26)]",
     },
     {
+      id: "linkedin",
+      label: "LinkedIn",
+      tooltip: "LinkedIn profile",
+      href: linkedin?.url ?? "https://in.linkedin.com/in/darani-viswanathan",
+      external: true,
+      src: "/images/social/linkedin.jpg",
+      imgClass: "scale-[1.04]",
+      shadow: "shadow-[0_6px_14px_rgba(10,102,194,0.26)]",
+    },
+    {
+      id: "instagram",
       label: "Instagram",
+      tooltip: "Social Media Posts",
       href: "#contact",
       external: false,
       src: "/images/social/instagram.jpg",
       imgClass: "scale-[1.04]",
-      shadow: "shadow-[0_6px_14px_rgba(225,48,108,0.24)]",
-    },
-    linkedin && {
-      label: "LinkedIn",
-      href: linkedin.url,
-      external: true,
-      src: "/images/social/linkedin.jpg",
-      imgClass: "scale-[1.04]",
-      shadow: "shadow-[0_6px_14px_rgba(10,102,194,0.24)]",
+      shadow: "shadow-[0_6px_14px_rgba(225,48,108,0.26)]",
     },
     {
+      id: "whatsapp",
       label: "WhatsApp",
+      tooltip: "Message on WhatsApp",
       href: `https://wa.me/${whatsappDigits}`,
       external: true,
       src: "/images/social/whatsapp.jpg",
       imgClass: "scale-[1.04]",
-      shadow: "shadow-[0_6px_14px_rgba(37,211,102,0.24)]",
+      shadow: "shadow-[0_6px_14px_rgba(37,211,102,0.26)]",
     },
-  ].filter(Boolean) as {
-    label: string;
-    href: string;
-    external: boolean;
-    src: string;
-    imgClass: string;
-    shadow: string;
-  }[];
+  ];
 
   let runningIndex = 0;
 
@@ -274,57 +322,73 @@ export const HomeStatement: React.FC = () => {
           </p>
         </div>
 
-        {/* Floating App-Icon Social Pill Dock */}
+        {/* Floating App-Icon Social Pill Dock with Hover Tooltip Pill */}
         <motion.div
           initial={{ opacity: 0, y: 20, scale: 0.96 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-14 flex justify-center"
+          className="mt-16 pt-10 flex justify-center"
         >
-          <div className="inline-flex items-center gap-2.5 px-3 py-2.5 rounded-full bg-white shadow-[0_14px_40px_rgba(20,22,40,0.09),0_2px_8px_rgba(20,22,40,0.05)] border border-[#E1E2E3]">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-full bg-white shadow-[0_16px_44px_rgba(20,22,40,0.09),0_2px_8px_rgba(20,22,40,0.05)] border border-[#ECEDF2]">
             {socialButtons.map((item) => {
-              const cls = `group relative w-11 h-11 sm:w-[46px] sm:h-[46px] rounded-[13px] overflow-hidden flex items-center justify-center transition-transform duration-200 hover:-translate-y-1.5 hover:scale-110 active:scale-95 ${item.shadow}`;
-              const content = (
+              const isHovered = hoveredDock === item.id;
+              const tileClass = `relative w-9 h-9 sm:w-[46px] sm:h-[46px] rounded-[11px] sm:rounded-[13px] overflow-hidden flex items-center justify-center transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:scale-110 group-focus-visible:-translate-y-1.5 group-focus-visible:scale-110 active:scale-95 ${item.shadow}`;
+              const media = item.customIcon ? (
+                item.customIcon
+              ) : (
                 <Image
-                  src={item.src}
+                  src={item.src!}
                   alt={item.label}
                   width={46}
                   height={46}
-                  className={`w-full h-full object-cover ${item.imgClass}`}
+                  className={`w-full h-full object-cover ${item.imgClass ?? ""}`}
                 />
               );
-              const node = item.external ? (
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={item.label}
-                  title={item.label}
-                  className={cls}
-                >
-                  {content}
-                </a>
-              ) : item.href.startsWith("/") ? (
-                <Link
-                  href={item.href}
-                  aria-label={item.label}
-                  title={item.label}
-                  className={cls}
-                >
-                  {content}
-                </Link>
-              ) : (
-                <a
-                  href={item.href}
-                  aria-label={item.label}
-                  title={item.label}
-                  className={cls}
-                >
-                  {content}
-                </a>
+
+              return (
+                <React.Fragment key={item.id}>
+                  <div
+                    className="relative group"
+                    onMouseEnter={() => setHoveredDock(item.id)}
+                    onMouseLeave={() => setHoveredDock(null)}
+                  >
+                    <AnimatePresence>
+                      {isHovered && (
+                        <motion.span
+                          role="tooltip"
+                          initial={{ opacity: 0, y: 6, scale: 0.94 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 4, scale: 0.95 }}
+                          transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                          className="hidden sm:block absolute bottom-full left-1/2 -translate-x-1/2 mb-4 px-4 py-2 rounded-full bg-white text-[#4C4D61] text-[13px] font-normal leading-none whitespace-nowrap shadow-[0_10px_28px_rgba(20,22,40,0.12),0_2px_6px_rgba(20,22,40,0.06)] border border-[#F0F1F5] pointer-events-none z-30"
+                        >
+                          {item.tooltip}
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+
+                    <a
+                      href={item.href}
+                      target={item.external ? "_blank" : undefined}
+                      rel={item.external ? "noopener noreferrer" : undefined}
+                      aria-label={item.tooltip}
+                      onFocus={() => setHoveredDock(item.id)}
+                      onBlur={() => setHoveredDock(null)}
+                      className="block focus:outline-none"
+                    >
+                      <span className={tileClass}>{media}</span>
+                    </a>
+                  </div>
+
+                  {item.dividerAfter && (
+                    <span
+                      aria-hidden="true"
+                      className="w-px h-6 sm:h-7 bg-[#E1E2E3] mx-0.5 flex-shrink-0"
+                    />
+                  )}
+                </React.Fragment>
               );
-              return <React.Fragment key={item.label}>{node}</React.Fragment>;
             })}
           </div>
         </motion.div>
