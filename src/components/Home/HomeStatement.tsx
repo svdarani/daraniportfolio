@@ -9,7 +9,8 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { FiFileText, FiGithub, FiLinkedin, FiMail, FiPhone } from "react-icons/fi";
+import { SiGithub, SiLinkedin } from "react-icons/si";
+import { FaEnvelope, FaFileLines, FaPhone } from "react-icons/fa6";
 import { socialsData } from "@/data/socials";
 
 type Token =
@@ -204,36 +205,37 @@ export const HomeStatement: React.FC = () => {
       label: "LinkedIn",
       href: linkedin.url,
       external: true,
-      bg: "bg-[#0A66C2] text-white",
-      icon: <FiLinkedin className="w-5 h-5" />,
+      bg: "bg-[#0A66C2] text-white shadow-[0_6px_14px_rgba(10,102,194,0.3)]",
+      icon: <SiLinkedin className="w-[22px] h-[22px]" />,
     },
     github && {
       label: "GitHub",
       href: github.url,
       external: true,
-      bg: "bg-[#070B1E] text-white",
-      icon: <FiGithub className="w-5 h-5" />,
+      bg: "bg-[#0D1117] text-white shadow-[0_6px_14px_rgba(13,17,23,0.28)]",
+      icon: <SiGithub className="w-[23px] h-[23px]" />,
+      dividerAfter: true,
     },
     {
       label: "Email",
       href: `mailto:${socialsData.email}`,
       external: false,
-      bg: "bg-gradient-to-br from-[#3B82F6] to-[#1D4ED8] text-white",
-      icon: <FiMail className="w-5 h-5" />,
+      bg: "bg-gradient-to-b from-[#2CA8FF] to-[#007AFF] text-white shadow-[0_6px_14px_rgba(0,122,255,0.28)]",
+      icon: <FaEnvelope className="w-[20px] h-[20px]" />,
     },
     {
       label: "Call",
       href: `tel:${socialsData.phone.replace(/\s+/g, "")}`,
       external: false,
-      bg: "bg-gradient-to-br from-[#22C55E] to-[#16A34A] text-white",
-      icon: <FiPhone className="w-5 h-5" />,
+      bg: "bg-gradient-to-b from-[#4CD964] to-[#28A745] text-white shadow-[0_6px_14px_rgba(40,167,69,0.28)]",
+      icon: <FaPhone className="w-[18px] h-[18px]" />,
     },
     {
       label: "Resume",
       href: "/resume",
       external: false,
-      bg: "bg-gradient-to-br from-[#EC4899] to-[#DB2777] text-white",
-      icon: <FiFileText className="w-5 h-5" />,
+      bg: "bg-gradient-to-b from-[#FF5EA0] to-[#EA4C89] text-white shadow-[0_6px_14px_rgba(234,76,137,0.28)]",
+      icon: <FaFileLines className="w-[19px] h-[19px]" />,
     },
   ].filter(Boolean) as {
     label: string;
@@ -241,6 +243,7 @@ export const HomeStatement: React.FC = () => {
     external: boolean;
     bg: string;
     icon: React.ReactNode;
+    dividerAfter?: boolean;
   }[];
 
   let runningIndex = 0;
@@ -284,40 +287,31 @@ export const HomeStatement: React.FC = () => {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mt-14 flex justify-center"
         >
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-3 rounded-[24px] bg-white shadow-[0_14px_40px_rgba(20,22,40,0.09),0_2px_8px_rgba(20,22,40,0.05)] border border-[#E1E2E3]">
+          <div className="inline-flex items-center gap-2 px-3 py-2.5 rounded-full bg-white shadow-[0_14px_40px_rgba(20,22,40,0.09),0_2px_8px_rgba(20,22,40,0.05)] border border-[#E1E2E3]">
             {socialButtons.map((item) => {
-              const cls = `group relative w-11 h-11 sm:w-12 sm:h-12 rounded-[14px] flex items-center justify-center shadow-sm transition-transform duration-200 hover:-translate-y-1.5 hover:scale-110 active:scale-95 ${item.bg}`;
-              if (item.external) {
-                return (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={item.label}
-                    title={item.label}
-                    className={cls}
-                  >
-                    {item.icon}
-                  </a>
-                );
-              }
-              if (item.href.startsWith("/")) {
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    aria-label={item.label}
-                    title={item.label}
-                    className={cls}
-                  >
-                    {item.icon}
-                  </Link>
-                );
-              }
-              return (
+              const cls = `group relative w-11 h-11 sm:w-[46px] sm:h-[46px] rounded-[13px] flex items-center justify-center transition-transform duration-200 hover:-translate-y-1.5 hover:scale-110 active:scale-95 ${item.bg}`;
+              const node = item.external ? (
                 <a
-                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                  title={item.label}
+                  className={cls}
+                >
+                  {item.icon}
+                </a>
+              ) : item.href.startsWith("/") ? (
+                <Link
+                  href={item.href}
+                  aria-label={item.label}
+                  title={item.label}
+                  className={cls}
+                >
+                  {item.icon}
+                </Link>
+              ) : (
+                <a
                   href={item.href}
                   aria-label={item.label}
                   title={item.label}
@@ -325,6 +319,17 @@ export const HomeStatement: React.FC = () => {
                 >
                   {item.icon}
                 </a>
+              );
+              return (
+                <React.Fragment key={item.label}>
+                  {node}
+                  {item.dividerAfter && (
+                    <span
+                      aria-hidden="true"
+                      className="w-px h-7 bg-[#E1E2E3] mx-0.5 flex-shrink-0"
+                    />
+                  )}
+                </React.Fragment>
               );
             })}
           </div>
