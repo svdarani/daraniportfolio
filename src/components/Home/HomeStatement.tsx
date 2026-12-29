@@ -330,10 +330,10 @@ export const HomeStatement: React.FC = () => {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mt-16 pt-10 flex justify-center"
         >
-          <div className="inline-flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-full bg-white shadow-[0_16px_44px_rgba(20,22,40,0.09),0_2px_8px_rgba(20,22,40,0.05)] border border-[#ECEDF2]">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-[18px] sm:rounded-[20px] bg-white shadow-[0_16px_44px_rgba(20,22,40,0.09),0_2px_8px_rgba(20,22,40,0.05)] border border-[#ECEDF2]">
             {socialButtons.map((item) => {
               const isHovered = hoveredDock === item.id;
-              const tileClass = `relative w-9 h-9 sm:w-[46px] sm:h-[46px] rounded-[11px] sm:rounded-[13px] overflow-hidden flex items-center justify-center transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:scale-110 group-focus-visible:-translate-y-1.5 group-focus-visible:scale-110 active:scale-95 ${item.shadow}`;
+              const tileClass = `relative w-9 h-9 sm:w-[46px] sm:h-[46px] rounded-[8px] sm:rounded-[10px] overflow-hidden flex items-center justify-center transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:scale-110 group-focus-visible:-translate-y-1.5 group-focus-visible:scale-110 active:scale-95 ${item.shadow}`;
               const media = item.customIcon ? (
                 item.customIcon
               ) : (
