@@ -18,7 +18,7 @@ export const ExperienceSection: React.FC = () => {
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
         <div className="mb-12 sm:mb-16">
-          <span className="text-[11px] uppercase tracking-[0.2em] text-[#6B6967] font-medium block mb-3">
+          <span className="text-[12px] uppercase tracking-[0.02em] leading-[1.2] text-[#6B6967] font-normal block mb-2">
             EXPERIENCE
           </span>
           <motion.h2
@@ -26,7 +26,7 @@ export const ExperienceSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-4xl sm:text-6xl lg:text-7xl font-medium tracking-[-0.03em] text-[#141628]"
+            className="text-[clamp(28px,1.5vw+22px,40px)] font-normal leading-[1.15] tracking-[-0.015em] text-[#141628]"
           >
             Experience
           </motion.h2>
@@ -43,15 +43,15 @@ export const ExperienceSection: React.FC = () => {
               className="group py-8 sm:py-10 border-b border-[#E1E2E3] flex flex-col md:flex-row md:items-start justify-between gap-4 md:gap-12 transition-colors hover:bg-[#F6F7FA] px-3 sm:px-5 rounded-2xl"
             >
               <div className="max-w-2xl">
-                <h3 className="text-xl sm:text-2xl font-medium text-[#141628] mb-2.5">
+                <h3 className="text-[20px] leading-[1.25] tracking-[-0.015em] font-medium text-[#141628] mb-2">
                   {item.role} at {item.organization}
                 </h3>
-                <p className="text-sm sm:text-base text-[#4C4D61] leading-relaxed font-normal">
+                <p className="text-[clamp(16px,0.2vw+15.4px,17px)] text-[#4C4D61] leading-[1.6] tracking-[0.003em] font-normal">
                   {item.description}
                 </p>
               </div>
 
-              <div className="text-base sm:text-xl font-medium text-[#4C4D61] md:text-right whitespace-nowrap self-start md:pt-1">
+              <div className="text-[15px] leading-[1.25] tracking-[-0.006em] font-medium text-[#4C4D61] md:text-right whitespace-nowrap self-start md:pt-1">
                 {item.period}
               </div>
             </motion.div>

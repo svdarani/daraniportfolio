@@ -252,11 +252,11 @@ export const HomeStatement: React.FC = () => {
     >
       <div
         ref={containerRef}
-        className="max-w-[920px] mx-auto px-5 sm:px-8"
+        className="max-w-[720px] mx-auto px-5 sm:px-8"
       >
-        <div className="space-y-9 text-[25px] sm:text-[34px] lg:text-[40px] font-normal leading-[1.34] tracking-[-0.025em] text-[#141628]">
+        <div className="space-y-5 text-[clamp(26px,0.75vw+23px,32px)] font-medium leading-[1.34] tracking-[0.004em] text-[#141628]">
           {paragraphs.map((tokens, pIdx) => (
-            <p key={pIdx} className="leading-[1.38]">
+            <p key={pIdx} className="text-[clamp(26px,0.75vw+23px,32px)] font-medium leading-[1.34] tracking-[0.004em]">
               {tokens.map((token, tIdx) => {
                 const idx = runningIndex++;
                 return (
@@ -271,7 +271,9 @@ export const HomeStatement: React.FC = () => {
             </p>
           ))}
 
-          <p className="text-[#141628] pt-1">Let&apos;s connect.</p>
+          <p className="text-[#141628] text-[clamp(26px,0.75vw+23px,32px)] font-medium leading-[1.34] tracking-[0.004em] pt-1">
+            Let&apos;s connect.
+          </p>
         </div>
 
         {/* Floating Colored Brand Social Pill Dock (exact aboichuk.com 00:10 -> 00:11!) */}

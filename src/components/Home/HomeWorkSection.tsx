@@ -253,17 +253,17 @@ export const HomeWorkSection: React.FC = () => {
           {/* Header Row */}
           <div className="px-3 sm:px-5 flex items-end justify-between gap-4 mb-8 sm:mb-10">
             <div>
-              <span className="text-[11px] uppercase tracking-[0.2em] text-[#6B6967] font-medium block mb-2.5">
+              <span className="text-[12px] uppercase tracking-[0.02em] leading-[1.2] text-[#6B6967] font-normal block mb-2">
                 CASE STUDIES &amp; WORK
               </span>
-              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.03em] text-[#141628]">
+              <h2 className="text-[clamp(28px,1.5vw+22px,40px)] font-normal leading-[1.15] tracking-[-0.015em] text-[#141628]">
                 Case studies
               </h2>
             </div>
 
             <Link
               href="/projects"
-              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F3F4F7] text-[#141628] border border-[#E1E2E3] hover:bg-[#141628] hover:text-white text-xs sm:text-sm font-medium transition-colors"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F3F4F7] text-[#141628] border border-[#E1E2E3] hover:bg-[#141628] hover:text-white text-[14px] leading-none font-medium transition-colors"
             >
               <span>All projects</span>
               <FiArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -327,17 +327,17 @@ export const HomeWorkSection: React.FC = () => {
                       <FiArrowUpRight className="w-4 h-4 -translate-x-1 translate-y-1 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform duration-500" />
                     </span>
 
-                    {/* Bottom Caption Bar matching fl-cap */}
+                    {/* Bottom Caption Bar — exact aboichuk.com fl-name (24/28px) & fl-tag (14px) */}
                     <span className="absolute left-6 right-5 bottom-5 z-10 flex items-end justify-between gap-4">
-                      <span className="text-xl sm:text-2xl lg:text-[28px] font-normal tracking-[-0.03em] leading-none text-white">
+                      <span className="text-[24px] sm:text-[28px] font-normal tracking-[-0.03em] leading-none text-white">
                         {item.title}
                       </span>
 
-                      <span className="flex flex-col items-end gap-1.5 flex-shrink-0">
-                        <span className="px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/25 text-[11px] sm:text-xs font-medium text-white leading-none">
+                      <span className="flex flex-col items-end gap-2 flex-shrink-0">
+                        <span className="px-[14px] py-[8px] rounded-full bg-white/20 backdrop-blur-md border border-white/25 text-[14px] font-normal text-white leading-none">
                           {item.badgeTop}
                         </span>
-                        <span className="px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/25 text-[11px] sm:text-xs font-medium text-white leading-none">
+                        <span className="px-[14px] py-[8px] rounded-full bg-white/20 backdrop-blur-md border border-white/25 text-[14px] font-normal text-white leading-none">
                           {item.badgeBottom}
                         </span>
                       </span>

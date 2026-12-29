@@ -20,10 +20,10 @@ export const CreativeDeveloperPillars: React.FC = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-[11px] uppercase tracking-[0.2em] text-[#6B6967] font-medium block mb-3">
+            <span className="text-[12px] uppercase tracking-[0.02em] leading-[1.2] text-[#6B6967] font-normal block mb-2">
               SKILLS
             </span>
-            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-medium tracking-[-0.03em] text-[#141628] leading-[1.06]">
+            <h2 className="text-[clamp(28px,1.5vw+22px,40px)] font-normal leading-[1.15] tracking-[-0.015em] text-[#141628]">
               Skills
             </h2>
           </motion.div>
@@ -61,7 +61,7 @@ export const CreativeDeveloperPillars: React.FC = () => {
                 </div>
 
                 <h3
-                  className={`text-xl sm:text-2xl font-medium mb-5 tracking-tight ${
+                  className={`text-[20px] leading-[1.25] tracking-[-0.015em] font-medium mb-4 ${
                     idx === 0 ? "text-white" : "text-[#141628]"
                   }`}
                 >

@@ -21,14 +21,14 @@ export const TalkContactSection: React.FC = () => {
             transition={{ duration: 0.6 }}
             className="lg:col-span-7"
           >
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#6B6967] font-medium mb-4">
+            <p className="text-[12px] uppercase tracking-[0.02em] leading-[1.2] text-[#6B6967] font-normal mb-3">
               CONTACT
             </p>
-            <h2 className="text-4xl sm:text-5xl lg:text-[62px] font-medium tracking-[-0.03em] text-[#141628] leading-[1.08] mb-6">
+            <h2 className="text-[clamp(28px,1.5vw+22px,40px)] font-normal leading-[1.15] tracking-[-0.015em] text-[#141628] mb-5">
               Are You Ready To Start? <br />
               Let&apos;s Talk
             </h2>
-            <p className="text-sm sm:text-base text-[#4C4D61] leading-relaxed max-w-md mb-8">
+            <p className="text-[clamp(16px,0.2vw+15.4px,17px)] text-[#4C4D61] leading-[1.6] tracking-[0.003em] max-w-md mb-7">
               Actively seeking opportunities to apply technical knowledge, gain industry experience, and contribute to innovative projects.
             </p>
             <Link
