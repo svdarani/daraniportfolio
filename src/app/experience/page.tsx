@@ -94,13 +94,15 @@ export default function ExperiencePage() {
                   <div className="max-w-2xl">
                     <div className="flex items-center gap-2 text-xs text-[#6B6967] uppercase tracking-wider mb-2">
                       <span>{item.type}</span>
-                      <span>•</span>
-                      <span>{item.location}</span>
                     </div>
 
-                    <h2 className="text-xl sm:text-3xl font-medium text-[#141628] mb-3 tracking-tight">
-                      {item.role} at {item.organization}
+                    <h2 className="text-xl sm:text-3xl font-medium text-[#141628] tracking-tight">
+                      {item.organization}
                     </h2>
+
+                    <div className="text-base sm:text-lg font-normal text-[#6B6967] mt-1 mb-3">
+                      {item.role}
+                    </div>
 
                     <p className="text-sm sm:text-base text-[#4C4D61] leading-relaxed font-normal mb-5">
                       {item.description}

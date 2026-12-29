@@ -1,29 +1,28 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { experiencesData } from "@/data/experience";
 import { FiArrowUpRight, FiPlus } from "react-icons/fi";
 
-const orgBadges: Record<string, { initials: string; style: string }> = {
+const orgLogos: Record<string, { src: string; alt: string }> = {
   "aakam-shine": {
-    initials: "AS",
-    style:
-      "bg-gradient-to-br from-[#0F2BD8] via-[#4167D8] to-[#071042] text-white",
+    src: "/images/experience/aakam-shine.png",
+    alt: "Aakam Shine logo",
   },
   aakam360: {
-    initials: "A3",
-    style: "bg-[#141628] text-white",
+    src: "/images/experience/aakam360.png",
+    alt: "Aakam360 logo",
   },
   "startnet-ventures": {
-    initials: "SN",
-    style: "bg-[#F3F4F7] text-[#141628] border border-[#DFE2EA]",
+    src: "/images/experience/startnet-ventures.png",
+    alt: "StartNet Ventures logo",
   },
   "artza-designs": {
-    initials: "AD",
-    style:
-      "bg-gradient-to-br from-[#0D1117] via-[#1F2937] to-[#3B82F6] text-white",
+    src: "/images/experience/artza-designs.png",
+    alt: "Artza Designs logo",
   },
 };
 
@@ -65,10 +64,7 @@ export const ExperienceSection: React.FC = () => {
         <div className="border-t border-[#E1E2E3]">
           {displayExperiences.map((item) => {
             const isOpen = openId === item.id;
-            const badge = orgBadges[item.id] ?? {
-              initials: item.organization.slice(0, 2).toUpperCase(),
-              style: "bg-[#141628] text-white",
-            };
+            const logo = orgLogos[item.id];
 
             return (
               <div
@@ -80,33 +76,38 @@ export const ExperienceSection: React.FC = () => {
                   onClick={() => toggle(item.id)}
                   aria-expanded={isOpen}
                   aria-controls={`exp-panel-${item.id}`}
-                  className="group w-full py-6 sm:py-7 px-2 -mx-2 rounded-2xl flex items-start sm:items-center justify-between gap-4 text-left hover:bg-[#F6F7FA]/80 transition-colors cursor-pointer"
+                  className="group w-full py-6 sm:py-7 px-2 -mx-2 rounded-2xl flex items-center justify-between gap-4 text-left hover:bg-[#F6F7FA]/80 transition-colors cursor-pointer"
                 >
-                  {/* Left: Organization Emblem + Name / Role / Location */}
-                  <div className="flex items-start sm:items-center gap-4 min-w-0">
-                    <div
-                      className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center text-xs font-semibold tracking-wider flex-shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105 ${badge.style}`}
-                    >
-                      {badge.initials}
-                    </div>
+                  {/* Left: Company Logo + Company Name / Role */}
+                  <div className="flex items-center gap-4 min-w-0">
+                    {logo ? (
+                      <div className="w-[84px] h-11 sm:w-[96px] sm:h-12 rounded-xl bg-white border border-[#E1E2E3] flex items-center justify-center p-1.5 sm:p-2 flex-shrink-0 shadow-[0_2px_8px_rgba(20,22,40,0.04)] overflow-hidden transition-transform duration-300 group-hover:scale-105">
+                        <Image
+                          src={logo.src}
+                          alt={logo.alt}
+                          width={96}
+                          height={48}
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-[84px] h-11 sm:w-[96px] sm:h-12 rounded-xl bg-[#141628] text-white flex items-center justify-center text-xs font-semibold tracking-wider flex-shrink-0">
+                        {item.organization.slice(0, 2).toUpperCase()}
+                      </div>
+                    )}
 
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                        <span className="text-[17px] sm:text-[18px] font-medium text-[#141628] leading-snug tracking-[-0.01em]">
-                          {item.organization}
-                        </span>
-                        <span className="text-[15px] sm:text-[16px] font-normal text-[#4C4D61] leading-snug">
-                          {item.role}
-                        </span>
-                      </div>
-                      <div className="text-[13px] sm:text-[14px] text-[#6B6967] mt-0.5">
-                        {item.location}
-                      </div>
+                    <div className="min-w-0 flex flex-col">
+                      <span className="text-[16px] sm:text-[18px] font-medium text-[#141628] leading-snug tracking-[-0.01em]">
+                        {item.organization}
+                      </span>
+                      <span className="text-[13px] sm:text-[15px] font-normal text-[#6B6967] leading-snug mt-0.5">
+                        {item.role}
+                      </span>
                     </div>
                   </div>
 
                   {/* Right: Period + Rotating + / × icon */}
-                  <div className="flex items-center gap-4 sm:gap-5 flex-shrink-0 pt-1 sm:pt-0">
+                  <div className="flex items-center gap-4 sm:gap-5 flex-shrink-0">
                     <span className="text-[12px] sm:text-[13px] text-[#4C4D61] tabular-nums whitespace-nowrap hidden sm:inline">
                       {item.period}
                     </span>
@@ -131,7 +132,7 @@ export const ExperienceSection: React.FC = () => {
                       transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="pb-7 sm:pb-8 pl-0 sm:pl-[64px] pr-2 sm:pr-8">
+                      <div className="pb-7 sm:pb-8 pl-0 sm:pl-[112px] pr-2 sm:pr-8">
                         {/* Mobile period label */}
                         <div className="sm:hidden text-[12px] text-[#6B6967] mb-3 tabular-nums">
                           {item.period}
