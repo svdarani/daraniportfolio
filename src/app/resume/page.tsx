@@ -1,7 +1,5 @@
 import React from "react";
 import { Metadata } from "next";
-import fs from "fs";
-import path from "path";
 import { NovaNavbar } from "@/components/layout/NovaNavbar";
 import { NovaFooter } from "@/components/layout/NovaFooter";
 import {
@@ -144,9 +142,6 @@ const resumeData = {
 };
 
 export default function ResumePage() {
-  const resumePdfPath = path.join(process.cwd(), "public", "resume.pdf");
-  const hasPdfFile = fs.existsSync(resumePdfPath);
-
   return (
     <div className="min-h-screen bg-white text-[#141628] selection:bg-[#141628] selection:text-white transition-colors">
       <div className="print:hidden">
@@ -166,20 +161,14 @@ export default function ResumePage() {
           </div>
 
           <div>
-            {hasPdfFile ? (
-              <a
-                href="/resume.pdf"
-                download="Darani_Viswanathan_Resume.pdf"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#141628] text-white hover:bg-[#2A2D45] text-xs font-medium shadow-sm transition-colors"
-              >
-                <FiDownload className="w-4 h-4" />
-                <span>Download PDF</span>
-              </a>
-            ) : (
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F3F4F7] border border-[#E1E2E3] text-xs text-[#4C4D61]">
-                <span>PDF Download Pending File Upload</span>
-              </div>
-            )}
+            <a
+              href="/resume.pdf"
+              download="Darani_Viswanathan_Resume.pdf"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#141628] text-white hover:bg-[#2A2D45] text-xs font-medium shadow-sm transition-colors"
+            >
+              <FiDownload className="w-4 h-4" />
+              <span>Download PDF</span>
+            </a>
           </div>
         </div>
 

@@ -7,22 +7,26 @@ import { AnimatePresence, motion } from "framer-motion";
 import { experiencesData } from "@/data/experience";
 import { FiArrowUpRight, FiPlus } from "react-icons/fi";
 
-const orgLogos: Record<string, { src: string; alt: string }> = {
+const orgLogos: Record<string, { src: string; alt: string; padding?: string }> = {
   "aakam-shine": {
-    src: "/images/experience/aakam-shine.png",
+    src: "/images/experience/aakam-shine-icon.png",
     alt: "Aakam Shine logo",
+    padding: "p-1.5",
   },
   aakam360: {
-    src: "/images/experience/aakam360.png",
+    src: "/images/experience/aakam360-icon.png",
     alt: "Aakam360 logo",
+    padding: "p-1.5",
   },
   "startnet-ventures": {
-    src: "/images/experience/startnet-ventures.png",
+    src: "/images/experience/startnet-ventures-icon.png",
     alt: "StartNet Ventures logo",
+    padding: "p-1.5",
   },
   "artza-designs": {
-    src: "/images/experience/artza-designs.png",
+    src: "/images/experience/artza-designs-icon.png",
     alt: "Artza Designs logo",
+    padding: "p-2",
   },
 };
 
@@ -81,17 +85,19 @@ export const ExperienceSection: React.FC = () => {
                   {/* Left: Company Logo + Company Name / Role */}
                   <div className="flex items-center gap-4 min-w-0">
                     {logo ? (
-                      <div className="w-[84px] h-11 sm:w-[96px] sm:h-12 rounded-xl bg-white border border-[#E1E2E3] flex items-center justify-center p-1.5 sm:p-2 flex-shrink-0 shadow-[0_2px_8px_rgba(20,22,40,0.04)] overflow-hidden transition-transform duration-300 group-hover:scale-105">
+                      <div
+                        className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#F8F9FB] border border-[#E6E8EE] flex items-center justify-center flex-shrink-0 overflow-hidden shadow-[0_1px_4px_rgba(20,22,40,0.05)] transition-transform duration-300 group-hover:scale-105 ${logo.padding ?? "p-1.5"}`}
+                      >
                         <Image
                           src={logo.src}
                           alt={logo.alt}
-                          width={96}
+                          width={48}
                           height={48}
                           className="w-full h-full object-contain"
                         />
                       </div>
                     ) : (
-                      <div className="w-[84px] h-11 sm:w-[96px] sm:h-12 rounded-xl bg-[#141628] text-white flex items-center justify-center text-xs font-semibold tracking-wider flex-shrink-0">
+                      <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#141628] text-white flex items-center justify-center text-xs font-semibold tracking-wider flex-shrink-0">
                         {item.organization.slice(0, 2).toUpperCase()}
                       </div>
                     )}
@@ -132,7 +138,7 @@ export const ExperienceSection: React.FC = () => {
                       transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="pb-7 sm:pb-8 pl-0 sm:pl-[112px] pr-2 sm:pr-8">
+                      <div className="pb-7 sm:pb-8 pl-0 sm:pl-[64px] pr-2 sm:pr-8">
                         {/* Mobile period label */}
                         <div className="sm:hidden text-[12px] text-[#6B6967] mb-3 tabular-nums">
                           {item.period}
