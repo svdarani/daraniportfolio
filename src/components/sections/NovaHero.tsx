@@ -156,6 +156,18 @@ export const NovaHero: React.FC = () => {
             }}
           />
 
+          {/* MOBILE-ONLY Top "Available for work" pill (desktop keeps inline beside name) */}
+          <div className="sm:hidden absolute top-6 left-1/2 -translate-x-1/2 z-20">
+            <a
+              href="#works"
+              onClick={scrollToWorks}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F3F4F7]/95 backdrop-blur-sm border border-[#E1E2E3] shadow-[0_4px_14px_rgba(20,22,40,0.06)] text-[14px] leading-none font-normal text-[#141628] whitespace-nowrap"
+            >
+              <span className="w-2 h-2 rounded-full bg-[#3CCD29] shadow-[0_0_8px_#3CCD29] animate-pulse" />
+              <span>Available for work</span>
+            </a>
+          </div>
+
           {/* CENTERED HERO COPY */}
           <motion.div
             style={{ y: centerY, scale: centerScale, opacity: centerOpacity }}
@@ -186,7 +198,7 @@ export const NovaHero: React.FC = () => {
                 {profileData.name}
               </span>
               <div
-                className="relative"
+                className="relative hidden sm:block"
                 onMouseEnter={() => setTipOpen(true)}
                 onMouseLeave={() => setTipOpen(false)}
               >
