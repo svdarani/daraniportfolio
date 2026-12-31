@@ -1,22 +1,13 @@
 "use client";
 
 import React from "react";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import Hero from "./components/hero";
-import Grid from "./components/bentoGrid";
 import { NovaNavbar } from "@/components/layout/NovaNavbar";
-import Hire from "./components/Hire";
-import SlidingImages from "../../components/Projects";
-import Footer from "../../components/Footer";
-import Image from "next/image";
+import { NovaFooter } from "@/components/layout/NovaFooter";
+import { CreativeDeveloperPillars } from "@/components/Home/CreativeDeveloperPillars";
 
-const Skills = () => {
-  const githubImageRef = useRef(null);
-  const githubImageInView = useInView(githubImageRef, { once: true });
-
+const SkillsPage = () => {
   return (
-    <>
+    <div className="min-h-screen bg-white text-[#141628] flex flex-col selection:bg-[#141628] selection:text-white transition-colors duration-300">
       {/* SEO Content - Hidden but accessible to search engines */}
       <div className="sr-only">
         <h1>
@@ -30,41 +21,15 @@ const Skills = () => {
         </p>
       </div>
 
-      <div className="bg-white text-[#141628] overflow-hidden transition-colors duration-300">
-        <NovaNavbar />
-        <Hero />
-        <div className="flex items-center justify-center ">
-          <Grid />
-        </div>
-        <div
-          className="w-full flex justify-center items-center mb-[100px]"
-          ref={githubImageRef}
-        >
-          <motion.div
-            initial={{ y: 100, opacity: 0 }}
-            animate={
-              githubImageInView ? { y: 0, opacity: 1 } : { y: 100, opacity: 0 }
-            }
-            transition={{
-              duration: 1.2,
-              ease: [0.25, 0.46, 0.45, 0.94],
-              opacity: { duration: 0.8, ease: "easeOut" },
-            }}
-          >
-            <Image
-              src="/images/github-bg.png"
-              alt="GitHub"
-              width={1325}
-              height={1000}
-            />
-          </motion.div>
-        </div>
-        <Hire />
-        <SlidingImages />
-        <Footer />
-      </div>
-    </>
+      <NovaNavbar />
+
+      <main className="flex-1 flex flex-col justify-center pt-12 sm:pt-16">
+        <CreativeDeveloperPillars showExploreLink={false} />
+      </main>
+
+      <NovaFooter />
+    </div>
   );
 };
 
-export default Skills;
+export default SkillsPage;

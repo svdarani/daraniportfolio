@@ -7,7 +7,13 @@ import { FiArrowUpRight } from "react-icons/fi";
 import { skillCategories } from "@/data/skills";
 import { SkillLogo, hasSkillLogo } from "./SkillLogo";
 
-export const CreativeDeveloperPillars: React.FC = () => {
+interface CreativeDeveloperPillarsProps {
+  showExploreLink?: boolean;
+}
+
+export const CreativeDeveloperPillars: React.FC<CreativeDeveloperPillarsProps> = ({
+  showExploreLink = true,
+}) => {
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
 
   return (
@@ -31,13 +37,15 @@ export const CreativeDeveloperPillars: React.FC = () => {
             </h2>
           </motion.div>
 
-          <Link
-            href="/skills"
-            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#141628] border border-[#E1E2E3] hover:bg-[#141628] hover:text-white text-sm font-medium transition-colors w-fit"
-          >
-            <span>Explore Skills</span>
-            <FiArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
+          {showExploreLink && (
+            <Link
+              href="/skills"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#141628] border border-[#E1E2E3] hover:bg-[#141628] hover:text-white text-sm font-medium transition-colors w-fit"
+            >
+              <span>Explore Skills</span>
+              <FiArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
