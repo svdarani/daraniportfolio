@@ -26,6 +26,7 @@ interface ShowcaseItem {
   tags: string[];
   image?: string;
   href: string;
+  liveUrl?: string;
   accentClass: string;
   lightCard?: boolean;
 }
@@ -176,13 +177,26 @@ function CaseStudyModal({
                   </button>
                 </div>
 
-                <Link
-                  href={item.href}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#070B1E] hover:bg-[#0F2BD8] text-white text-sm font-medium transition-colors"
-                >
-                  <span>Open full page</span>
-                  <FiArrowUpRight className="w-4 h-4" />
-                </Link>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {item.liveUrl && (
+                    <a
+                      href={item.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F3F4F7] border border-[#E1E2E3] hover:bg-[#141628] hover:text-white text-[#141628] text-sm font-medium transition-colors"
+                    >
+                      <span>Live site</span>
+                      <FiArrowUpRight className="w-4 h-4" />
+                    </a>
+                  )}
+                  <Link
+                    href={item.href}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#070B1E] hover:bg-[#0F2BD8] text-white text-sm font-medium transition-colors"
+                  >
+                    <span>Open full page</span>
+                    <FiArrowUpRight className="w-4 h-4" />
+                  </Link>
+                </div>
               </div>
             </div>
           </motion.div>
@@ -209,6 +223,7 @@ export const HomeWorkSection: React.FC = () => {
       tags: p.technologies,
       image: p.image,
       href: `/projects/${p.slug}`,
+      liveUrl: p.links?.live,
       accentClass:
         idx % 2 === 0
           ? "bg-gradient-to-br from-[#0F2BD8] to-[#050B2E]"

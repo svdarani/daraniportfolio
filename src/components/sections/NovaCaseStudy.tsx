@@ -59,6 +59,23 @@ const caseStudies = [
     result:
       "Worked on sponsorship-related creative materials, event promotions, and visual content to maintain a consistent event identity.",
   },
+  {
+    id: "tamirabot",
+    slug: "tamirabot",
+    badge: "WEB DESIGN & B2B",
+    title: "Tamirabot — EV Charging Products Website",
+    summary:
+      "Responsive B2B website showcasing EV charging connectors, portable chargers, cables, adapters, and custom precision machining capabilities across desktop, tablet, and mobile.",
+    image: "/images/project/tamirabot.jpg",
+    problem:
+      "OEMs and charging infrastructure buyers needed a clear, scannable site to browse EV charging hardware, production capabilities, and submit quote requests.",
+    process:
+      "Structured Products, Production Capability, search, language switcher, and direct Request a Quote flows with responsive layouts.",
+    solution:
+      "Delivered a clean, high-contrast B2B web interface presenting hardware specs, standards, and quote CTAs clearly on every screen size.",
+    result:
+      "Live website at tamirabot.com serving global B2B EV charging and precision machining customers.",
+  },
 ];
 
 export const NovaCaseStudy: React.FC = () => {

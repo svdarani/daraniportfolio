@@ -17,7 +17,7 @@ export interface ProjectItem {
   title: string;
   subtitle?: string;
   category: "DESIGN" | "EVENTS";
-  filterCategory: "Events" | "Branding" | "Graphic Design";
+  filterCategory: "Events" | "Branding" | "Graphic Design" | "Web Design";
   year: string;
   featured: boolean;
   description: string;
@@ -114,5 +114,44 @@ export const projectsData: ProjectItem[] = [
     result:
       "Worked on sponsorship-related creative materials, event promotions, and visual content to maintain a consistent event identity.",
     status: "Event Branding & Creative Design",
+  },
+  {
+    id: "tamirabot",
+    slug: "tamirabot",
+    title: "Tamirabot",
+    subtitle: "Web Design & Front-end Development",
+    category: "DESIGN",
+    filterCategory: "Web Design",
+    year: "2026",
+    featured: true,
+    description:
+      "Responsive B2B website for Tamirabot showcasing EV charging connectors (CCS2, Type 2 AC, Type 6), portable EV chargers, charging cables, EV adapters, and precision machining capabilities.",
+    longDescription:
+      "Designed and structured a responsive B2B web experience for Tamirabot (incubated at IIT Madras Research Park), making its EV charging hardware portfolio—CCS2, Type 2 AC, and Type 6 connectors, portable chargers, cables, and adapters—along with custom CNC production capabilities clear and accessible across desktop, tablet, and mobile.",
+    role: "UI/UX & Web Design",
+    tags: ["Web Design", "UI/UX Design", "Responsive Design", "B2B Product Showcase"],
+    technologies: ["Figma", "HTML5", "CSS3", "React.js"],
+    image: "/images/project/tamirabot.jpg",
+    links: {
+      live: "https://www.tamirabot.com/",
+    },
+    problem:
+      "B2B OEMs, charging station manufacturers, and fleet operators needed a clear digital catalog to explore technical EV charging components, production capabilities, and request custom quotes.",
+    process: [
+      "Structured clear top-level navigation covering Products, Production Capability, About Us, Contact Us, search, and language selection.",
+      "Designed responsive hero and product portfolio cards tailored for desktop, tablet, and mobile viewports.",
+      "Highlighted direct Request a Quote and Explore Products actions for streamlined B2B inquiries.",
+    ],
+    features: [
+      "Responsive multi-device B2B storefront across desktop, tablet, and mobile for EV charging products and precision machining.",
+      "Dedicated Products and Production Capability cards highlighting connectors, portable chargers, cables, adapters, and CNC components.",
+      "Integrated search bar, language switcher, and direct Request a Quote / WhatsApp contact entry points.",
+      "Clear presentation of Make in India EV manufacturing standards including IEC 62196, ISO 9001, IP55/IP67, and BIS compliance.",
+    ],
+    solution:
+      "Delivered a clean, fast-scanning B2B website balancing bold typographic hierarchy with structured product discovery and instant quote actions.",
+    result:
+      "Live production website at tamirabot.com showcasing Tamirabot's EV charging portfolio and precision machining capabilities to global B2B customers.",
+    status: "Live · B2B Web Experience",
   },
 ];

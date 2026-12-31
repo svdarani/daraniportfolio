@@ -11,6 +11,8 @@ import { FiArrowUpRight, FiSearch } from "react-icons/fi";
 
 const categories = [
   "All",
+  "Branding",
+  "Web Design",
   "Events",
 ];
 

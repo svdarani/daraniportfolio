@@ -94,4 +94,25 @@ export const projects: Project[] = [
     whatILearned: [],
     designPrinciples: [],
   },
+  {
+    id: 4,
+    url: "tamirabot",
+    title: "Tamirabot",
+    tags: ["Web Design", "B2B EV Products"],
+    category: "Frontend",
+    image: "/images/project/tamirabot.jpg",
+    link: "/projects/tamirabot",
+    livePreview: "https://www.tamirabot.com/",
+    description:
+      "Responsive B2B website for Tamirabot showcasing EV charging connectors, portable EV chargers, charging cables, adapters, and precision machining capabilities.",
+    technologies: ["Figma", "HTML5", "CSS3", "React.js"],
+    freelance: true,
+    whyIBuiltThis: {
+      description:
+        "Clear B2B product discovery and quote workflows across desktop, tablet, and mobile for an IIT Madras Research Park incubated EV manufacturing startup.",
+      cards: [],
+    },
+    whatILearned: [],
+    designPrinciples: [],
+  },
 ];
