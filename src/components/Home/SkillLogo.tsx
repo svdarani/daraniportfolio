@@ -16,6 +16,7 @@ import { VscVscode } from "react-icons/vsc";
 interface SkillLogoProps {
   name: string;
   className?: string;
+  darkSurface?: boolean;
 }
 
 const PythonLogo: React.FC<{ className?: string }> = ({ className }) => (
@@ -146,7 +147,10 @@ const CapCutLogo: React.FC<{ className?: string }> = ({ className }) => (
   </svg>
 );
 
-const LOGO_MAP: Record<string, (props: { className?: string }) => React.ReactNode> = {
+const LOGO_MAP: Record<
+  string,
+  (props: { className?: string; darkSurface?: boolean }) => React.ReactNode
+> = {
   Java: ({ className }) => (
     <FaJava className={`${className ?? ""} text-[#F89820]`} aria-hidden="true" />
   ),
@@ -169,8 +173,11 @@ const LOGO_MAP: Record<string, (props: { className?: string }) => React.ReactNod
   Affinity: ({ className }) => (
     <SiAffinity className={`${className ?? ""} text-[#1B72BE]`} aria-hidden="true" />
   ),
-  GitHub: ({ className }) => (
-    <SiGithub className={`${className ?? ""} text-[#181717]`} aria-hidden="true" />
+  GitHub: ({ className, darkSurface }) => (
+    <SiGithub
+      className={`${className ?? ""} ${darkSurface ? "text-white" : "text-[#181717]"}`}
+      aria-hidden="true"
+    />
   ),
   "VS Code": ({ className }) => (
     <VscVscode className={`${className ?? ""} text-[#007ACC]`} aria-hidden="true" />
@@ -185,8 +192,9 @@ export function hasSkillLogo(name: string): boolean {
 export const SkillLogo: React.FC<SkillLogoProps> = ({
   name,
   className = "w-3.5 h-3.5",
+  darkSurface = false,
 }) => {
   const renderer = LOGO_MAP[name];
   if (!renderer) return null;
-  return <>{renderer({ className })}</>;
+  return <>{renderer({ className, darkSurface })}</>;
 };

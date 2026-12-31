@@ -3,7 +3,7 @@
 import React from "react";
 import { NovaNavbar } from "@/components/layout/NovaNavbar";
 import { NovaFooter } from "@/components/layout/NovaFooter";
-import { CreativeDeveloperPillars } from "@/components/Home/CreativeDeveloperPillars";
+import { AshhhSkillsShowcase } from "./components/AshhhSkillsShowcase";
 
 const SkillsPage = () => {
   return (
@@ -23,8 +23,8 @@ const SkillsPage = () => {
 
       <NovaNavbar />
 
-      <main className="flex-1 flex flex-col justify-center pt-12 sm:pt-16">
-        <CreativeDeveloperPillars showExploreLink={false} />
+      <main className="flex-1">
+        <AshhhSkillsShowcase />
       </main>
 
       <NovaFooter />
