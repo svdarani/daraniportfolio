@@ -27,6 +27,18 @@ const experienceWatermarkLogos: Record<string, { src: string; alt: string }> = {
     src: "/images/experience/artza-designs.png",
     alt: "Artza Designs logo",
   },
+  "education-btech": {
+    src: "/images/experience/sri-shanmugha.png",
+    alt: "Sri Shanmugha College of Engineering and Technology logo",
+  },
+  "education-hsc": {
+    src: "/images/experience/spb-school.png",
+    alt: "SPB Matriculation Higher Secondary School logo",
+  },
+  "education-sslc": {
+    src: "/images/experience/spb-school.png",
+    alt: "SPB Matriculation Higher Secondary School logo",
+  },
 };
 
 const filterTabs = [
