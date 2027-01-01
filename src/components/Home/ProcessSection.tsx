@@ -5,34 +5,18 @@ import {
   AnimatePresence,
   motion,
   useMotionValue,
+  useMotionValueEvent,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
-import {
-  FiCheckSquare,
-  FiCode,
-  FiEye,
-  FiGlobe,
-  FiImage,
-  FiLayers,
-  FiLayout,
-  FiMessageSquare,
-  FiMonitor,
-  FiShield,
-  FiSliders,
-  FiSmartphone,
-  FiTarget,
-  FiTrendingUp,
-  FiZap,
-} from "react-icons/fi";
 
 interface ProcessStep {
   num: number;
   title: string;
   description: string;
   labels: [string, string, string];
-  icon: "briefing" | "strategy" | "prototype" | "build" | "launch";
+  layout: "left" | "stack" | "right";
 }
 
 const STEPS: ProcessStep[] = [
@@ -41,7 +25,7 @@ const STEPS: ProcessStep[] = [
     title: "Meeting & briefing",
     description: "A first call to agree on the goal and what success looks like",
     labels: ["Conversation", "Requirements", "Goal"],
-    icon: "briefing",
+    layout: "left",
   },
   {
     num: 2,
@@ -49,7 +33,7 @@ const STEPS: ProcessStep[] = [
     description:
       "Before any screens, we map the user journey and agree on the look with a moodboard",
     labels: ["User journey", "Moodboard", "Direction"],
-    icon: "strategy",
+    layout: "left",
   },
   {
     num: 3,
@@ -57,7 +41,7 @@ const STEPS: ProcessStep[] = [
     description:
       "Your key flows become a working prototype within days, ready to try on any device and share with your team before anything is final",
     labels: ["UI controls", "Form fields", "Key flows"],
-    icon: "prototype",
+    layout: "stack",
   },
   {
     num: 4,
@@ -65,288 +49,665 @@ const STEPS: ProcessStep[] = [
     description:
       "The approved prototype becomes the real product, with responsive layouts, accessibility built in and every error handled, ready for real users",
     labels: ["Accessibility", "Error handling", "Responsive"],
-    icon: "build",
+    layout: "right",
   },
   {
     num: 5,
     title: "Testing & launch",
     description: "We test every screen and state, then go live",
     labels: ["Tests passed", "Page speed", "Live results"],
-    icon: "launch",
+    layout: "left",
   },
 ];
 
-const TICKS_BETWEEN = 12;
-
-/** Crisp halftone dot header strip matching aboichuk.com line-art style */
-const HalftoneDots: React.FC<{ className?: string }> = ({ className = "" }) => (
-  <div
-    aria-hidden="true"
-    className={`pointer-events-none ${className}`}
-    style={{
-      backgroundImage: "radial-gradient(#141628 0.7px, transparent 0.7px)",
-      backgroundSize: "4.5px 4.5px",
-      opacity: 0.45,
-    }}
-  />
+/** Halftone dot fill pattern helper */
+const HalftonePattern: React.FC<{ id?: string }> = ({ id = "proc-ht" }) => (
+  <defs>
+    <pattern id={id} width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1.6" cy="1.6" r="0.65" fill="#141628" fillOpacity="0.4" />
+    </pattern>
+  </defs>
 );
 
-/** Isometric foreground browser card art per step */
-const StepFrontArt: React.FC<{ icon: ProcessStep["icon"] }> = ({ icon }) => {
-  if (icon === "briefing") {
-    return (
-      <div className="flex flex-col h-full">
-        <div className="relative h-7 border-b border-[#141628]/80 px-2.5 flex items-center gap-1.5 overflow-hidden">
-          <HalftoneDots className="inset-0 absolute opacity-35" />
-          <span className="relative w-1.5 h-1.5 rounded-full border border-[#141628] bg-white" />
-          <span className="relative w-1.5 h-1.5 rounded-full border border-[#141628] bg-white" />
-          <span className="relative w-1.5 h-1.5 rounded-full border border-[#141628] bg-white" />
-          <span className="relative ml-2 flex-1 h-2.5 rounded-full border border-[#141628]/70 bg-white/90" />
-        </div>
-        <div className="flex-1 grid grid-cols-2 divide-x divide-[#141628]/80">
-          {/* Left participant */}
-          <div className="relative flex flex-col items-center justify-end p-2 overflow-hidden">
-            <svg viewBox="0 0 80 90" className="w-full h-full max-w-[92px]" fill="none" stroke="#141628" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M26 36c0-10 7-17 15-17s14 7 14 17c0 6-2 11-5 15" />
-              <path d="M31 28c4-3 12-4 17 2" />
-              <circle cx="42" cy="36" r="10" fill="#fff" />
-              <path d="M40 35h.5M46 35h.5" strokeWidth="2" />
-              <path d="M40 40c2 1.5 4 1.5 5 0" />
-              <path d="M22 88c2-18 8-28 20-28s18 10 20 28" fill="#fff" />
-              <path d="M35 60l7 10 7-10" />
-              <path d="M28 70l-6 8m38-12 7-8" />
-            </svg>
-          </div>
-          {/* Right participant */}
-          <div className="relative flex flex-col items-center justify-end p-2 overflow-hidden">
-            <svg viewBox="0 0 80 90" className="w-full h-full max-w-[92px]" fill="none" stroke="#141628" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M28 31c2-10 10-14 20-12 6 1 9 6 8 13" />
-              <circle cx="40" cy="36" r="10.5" fill="#fff" />
-              <path d="M36 35h.5M43 35h.5" strokeWidth="2" />
-              <path d="M37 40c2 1.5 4.5 1.5 6 0" />
-              <path d="M18 88c3-19 10-29 22-29s19 10 22 29" fill="#fff" />
-              <path d="M33 59v8m14-8v8m-14 2h14" />
-              <path d="M25 68l-6-7" />
-            </svg>
-          </div>
-        </div>
-        <div className="relative h-6 border-t border-[#141628]/80 flex items-center justify-center gap-2 overflow-hidden">
-          <HalftoneDots className="inset-0 absolute opacity-35" />
-          <span className="relative w-3 h-3 rounded-full border border-[#141628] bg-white" />
-          <span className="relative w-3 h-3 rounded-full border border-[#141628] bg-white" />
-          <span className="relative w-3 h-3 rounded-full border border-[#141628] bg-white" />
-        </div>
-      </div>
-    );
-  }
-
-  if (icon === "strategy") {
-    return (
-      <div className="flex flex-col h-full">
-        <div className="relative h-7 border-b border-[#141628]/80 px-2.5 flex items-center justify-between overflow-hidden">
-          <HalftoneDots className="inset-0 absolute opacity-30" />
-          <span className="relative text-[9px] font-mono tracking-wider text-[#141628]">FLOW MAP</span>
-          <span className="relative flex gap-1">
-            <span className="w-1.5 h-1.5 rounded-full border border-[#141628] bg-white" />
-            <span className="w-1.5 h-1.5 rounded-full border border-[#141628] bg-white" />
-          </span>
-        </div>
-        <div className="flex-1 p-3 grid grid-cols-3 gap-2 items-center relative">
-          <div className="col-span-3 flex items-center justify-between gap-1.5">
-            {["Discover", "Frame", "Design"].map((step, i) => (
-              <React.Fragment key={step}>
-                <div className="flex-1 h-11 rounded-lg border border-[#141628] bg-white flex flex-col items-center justify-center gap-0.5">
-                  <span className="w-2.5 h-0.5 bg-[#141628]/60 rounded" />
-                  <span className="text-[7px] font-mono text-[#141628]">{step}</span>
-                </div>
-                {i < 2 && <span className="text-[9px] text-[#141628]">→</span>}
-              </React.Fragment>
-            ))}
-          </div>
-          <div className="col-span-2 h-14 rounded-lg border border-[#141628]/80 relative overflow-hidden bg-white">
-            <HalftoneDots className="inset-0 absolute opacity-20" />
-            <div className="relative p-2 space-y-1.5">
-              <div className="h-1.5 w-3/4 rounded bg-[#141628]/80" />
-              <div className="h-1 w-1/2 rounded bg-[#141628]/40" />
-              <div className="h-1 w-2/3 rounded bg-[#141628]/30" />
-            </div>
-          </div>
-          <div className="h-14 rounded-lg border border-[#141628] bg-white flex items-center justify-center">
-            <FiImage className="w-5 h-5 text-[#141628] stroke-[1.4]" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (icon === "prototype") {
-    return (
-      <div className="flex flex-col h-full">
-        <div className="relative h-7 border-b border-[#141628]/80 px-2.5 flex items-center gap-1.5 overflow-hidden">
-          <HalftoneDots className="inset-0 absolute opacity-35" />
-          <FiCode className="relative w-3 h-3 text-[#141628]" />
-          <span className="relative text-[9px] font-mono text-[#141628]">prototype.tsx</span>
-        </div>
-        <div className="flex-1 p-3 grid grid-cols-12 gap-2">
-          <div className="col-span-7 rounded-lg border border-[#141628] bg-white p-2 flex flex-col justify-between">
-            <div className="space-y-1.5">
-              <div className="h-2 w-2/3 rounded border border-[#141628]" />
-              <div className="h-1.5 w-5/6 rounded bg-[#141628]/20" />
-              <div className="h-1.5 w-4/5 rounded bg-[#141628]/20" />
-            </div>
-            <div className="flex gap-1.5 pt-2">
-              <span className="h-4 px-2 rounded-full border border-[#141628] bg-[#141628]" />
-              <span className="h-4 px-2 rounded-full border border-[#141628] bg-white" />
-            </div>
-          </div>
-          <div className="col-span-5 flex flex-col gap-2">
-            <div className="flex-1 rounded-lg border border-[#141628] bg-white p-1.5 flex items-center justify-center">
-              <FiSliders className="w-5 h-5 text-[#141628] stroke-[1.4]" />
-            </div>
-            <div className="h-8 rounded-lg border border-[#141628]/80 relative overflow-hidden bg-white flex items-center justify-center">
-              <HalftoneDots className="inset-0 absolute opacity-25" />
-              <span className="relative text-[8px] font-mono text-[#141628]">LIVE UI</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (icon === "build") {
-    return (
-      <div className="flex flex-col h-full">
-        <div className="relative h-7 border-b border-[#141628]/80 px-2.5 flex items-center justify-between overflow-hidden">
-          <HalftoneDots className="inset-0 absolute opacity-35" />
-          <span className="relative text-[9px] font-mono text-[#141628]">BUILD v1.0</span>
-          <span className="relative px-1.5 py-0.5 rounded bg-white border border-[#141628] text-[7px] font-mono text-[#141628]">
-            READY
-          </span>
-        </div>
-        <div className="flex-1 p-3 grid grid-cols-12 gap-2 items-stretch">
-          <div className="col-span-8 rounded-lg border border-[#141628] bg-white p-2 flex flex-col justify-between">
-            <div className="flex items-center justify-between border-b border-[#141628]/25 pb-1.5">
-              <span className="w-10 h-1.5 rounded bg-[#141628]" />
-              <FiMonitor className="w-3.5 h-3.5 text-[#141628]" />
-            </div>
-            <div className="grid grid-cols-2 gap-1.5 pt-2 flex-1">
-              <div className="rounded border border-[#141628]/60 p-1.5">
-                <div className="h-1.5 w-3/4 bg-[#141628]/70 rounded mb-1" />
-                <div className="h-1 w-full bg-[#141628]/25 rounded" />
-              </div>
-              <div className="rounded border border-[#141628]/60 p-1.5">
-                <div className="h-1.5 w-2/3 bg-[#141628]/70 rounded mb-1" />
-                <div className="h-1 w-4/5 bg-[#141628]/25 rounded" />
-              </div>
-            </div>
-          </div>
-          <div className="col-span-4 rounded-xl border border-[#141628] bg-white p-1.5 flex flex-col items-center justify-between">
-            <span className="w-4 h-0.5 rounded bg-[#141628]/50" />
-            <FiSmartphone className="w-6 h-6 text-[#141628] stroke-[1.4]" />
-            <span className="text-[7px] font-mono text-[#141628]">100%</span>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
+/** Word-by-word staggered blur/rise text matching the video */
+const WordReveal: React.FC<{
+  text: string;
+  className?: string;
+  baseDelay?: number;
+}> = ({ text, className = "", baseDelay = 0 }) => {
+  const words = text.split(" ");
   return (
-    <div className="flex flex-col h-full">
-      <div className="relative h-7 border-b border-[#141628]/80 px-2.5 flex items-center justify-between overflow-hidden">
-        <HalftoneDots className="inset-0 absolute opacity-35" />
-        <span className="relative text-[9px] font-mono text-[#141628]">PRODUCTION</span>
-        <span className="relative inline-flex items-center gap-1 text-[8px] font-mono text-[#141628]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
-          LIVE
-        </span>
-      </div>
-      <div className="flex-1 p-3 flex flex-col justify-between gap-2">
-        <div className="flex items-end gap-1.5 h-16 px-2 pt-2 border-b border-[#141628]/60">
-          {[32, 48, 42, 65, 78, 94].map((h, i) => (
-            <div
-              key={i}
-              className="flex-1 rounded-t border border-b-0 border-[#141628] bg-white relative overflow-hidden"
-              style={{ height: `${h}%` }}
-            >
-              {i >= 4 && <HalftoneDots className="inset-0 absolute opacity-35" />}
-            </div>
-          ))}
-        </div>
-        <div className="flex items-center justify-between text-[8px] font-mono text-[#141628]">
-          <span className="inline-flex items-center gap-1">
-            <FiZap className="w-3 h-3" /> 99 Perf
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <FiGlobe className="w-3 h-3" /> Deployed
-          </span>
-        </div>
-      </div>
-    </div>
+    <>
+      {words.map((word, i) => (
+        <motion.span
+          key={`${word}-${i}`}
+          initial={{ opacity: 0.08, y: 7, filter: "blur(5px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          exit={{ opacity: 0, y: -5, filter: "blur(4px)" }}
+          transition={{
+            duration: 0.36,
+            delay: baseDelay + i * 0.028,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className={`inline-block mr-[0.26em] ${className}`}
+        >
+          {word}
+        </motion.span>
+      ))}
+    </>
   );
 };
 
-/** 3 stacked back isometric layer glyphs per step */
-function getLayerIcons(icon: ProcessStep["icon"]): [React.ReactNode, React.ReactNode, React.ReactNode] {
-  const cls = "w-7 h-7 sm:w-8 sm:h-8 text-[#141628] stroke-[1.35]";
-  switch (icon) {
-    case "briefing":
-      return [<FiMessageSquare key="a" className={cls} />, <FiCheckSquare key="b" className={cls} />, <FiTarget key="c" className={cls} />];
-    case "strategy":
-      return [<FiLayers key="a" className={cls} />, <FiImage key="b" className={cls} />, <FiEye key="c" className={cls} />];
-    case "prototype":
-      return [<FiSliders key="a" className={cls} />, <FiLayout key="b" className={cls} />, <FiCode key="c" className={cls} />];
-    case "build":
-      return [<FiEye key="a" className={cls} />, <FiShield key="b" className={cls} />, <FiSmartphone key="c" className={cls} />];
-    case "launch":
-      return [<FiCheckSquare key="a" className={cls} />, <FiZap key="b" className={cls} />, <FiTrendingUp key="c" className={cls} />];
+/* =====================================================================
+   STEP 1: Video Call Browser (Left) + Conversation / Requirements / Goal
+   ===================================================================== */
+const Step1Art: React.FC = () => (
+  <div className="relative w-full max-w-[580px] h-[255px] sm:h-[300px]" style={{ perspective: "1100px" }}>
+    {/* Dashed perspective horizon guides */}
+    <svg viewBox="0 0 600 320" fill="none" className="absolute -inset-6 w-[calc(100%+48px)] h-[calc(100%+48px)] pointer-events-none" aria-hidden="true">
+      <line x1="0" y1="160" x2="600" y2="160" stroke="#141628" strokeOpacity="0.35" strokeWidth="1" />
+      <polygon points="10,160 110,60 515,82 590,160 515,238 110,260" stroke="#141628" strokeOpacity="0.3" strokeWidth="1" strokeDasharray="3 4" />
+    </svg>
+
+    {/* Plane 3: Goal (Target) */}
+    <motion.div
+      initial={{ opacity: 0, x: -70, scale: 0.9 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ duration: 0.45, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
+      style={{ rotateY: -22 }}
+      className="absolute right-[2%] top-[16%] w-[26%] h-[68%] rounded-xl bg-white border border-[#141628] shadow-[0_8px_20px_rgba(20,22,40,0.06)] flex items-center justify-center z-[1]"
+    >
+      <span className="hidden sm:block absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-mono text-[#4C4D61] whitespace-nowrap">Goal</span>
+      <svg viewBox="0 0 90 110" className="w-4/5 h-4/5" fill="none" stroke="#141628" strokeWidth="1.2">
+        <HalftonePattern id="ht-target" />
+        <circle cx="45" cy="55" r="34" fill="url(#ht-target)" />
+        <circle cx="45" cy="55" r="24" fill="#fff" />
+        <circle cx="45" cy="55" r="15" fill="url(#ht-target)" />
+        <circle cx="45" cy="55" r="6" fill="#fff" />
+        <circle cx="45" cy="55" r="2" fill="#141628" />
+      </svg>
+    </motion.div>
+
+    {/* Plane 2: Requirements (Checklist) */}
+    <motion.div
+      initial={{ opacity: 0, x: -55, scale: 0.92 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ duration: 0.45, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      style={{ rotateY: -20 }}
+      className="absolute right-[17%] top-[13%] w-[27%] h-[74%] rounded-xl bg-white border border-[#141628] shadow-[0_10px_24px_rgba(20,22,40,0.08)] flex items-center justify-center z-[2]"
+    >
+      <span className="hidden sm:block absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-mono text-[#4C4D61] whitespace-nowrap">Requirements</span>
+      <svg viewBox="0 0 90 120" className="w-3/4 h-4/5" fill="none" stroke="#141628" strokeWidth="1.2">
+        <rect x="12" y="16" width="66" height="90" rx="6" fill="#fff" />
+        <rect x="30" y="10" width="30" height="12" rx="3" fill="#fff" />
+        {[34, 52, 70, 88].map((y, idx) => (
+          <g key={y}>
+            <rect x="20" y={y} width="9" height="9" rx="1.5" />
+            {idx < 2 && <path d={`M22 ${y + 5}l2.5 2.5 4-5`} strokeWidth="1.3" strokeLinecap="round" />}
+            <line x1="34" y1={y + 4.5} x2={idx % 2 === 0 ? "68" : "60"} y2={y + 4.5} />
+          </g>
+        ))}
+      </svg>
+    </motion.div>
+
+    {/* Plane 1: Conversation (Chat bubbles) */}
+    <motion.div
+      initial={{ opacity: 0, x: -40, scale: 0.94 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+      style={{ rotateY: -18 }}
+      className="absolute right-[32%] top-[10%] w-[28%] h-[80%] rounded-xl bg-white border border-[#141628] shadow-[0_12px_28px_rgba(20,22,40,0.09)] flex items-center justify-center z-[3]"
+    >
+      <span className="hidden sm:block absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-mono text-[#4C4D61] whitespace-nowrap">Conversation</span>
+      <svg viewBox="0 0 100 120" className="w-4/5 h-4/5" fill="none" stroke="#141628" strokeWidth="1.2">
+        <path d="M12 24h46a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H26l-10 8v-8h-4a5 5 0 0 1-5-5V29a5 5 0 0 1 5-5Z" fill="#fff" />
+        <line x1="18" y1="36" x2="50" y2="36" />
+        <line x1="18" y1="44" x2="42" y2="44" />
+        <path d="M40 62h44a5 5 0 0 1 5 5v20a5 5 0 0 1-5 5h-4v8l-10-8H40a5 5 0 0 1-5-5V67a5 5 0 0 1 5-5Z" fill="#fff" />
+        <line x1="46" y1="74" x2="78" y2="74" />
+        <line x1="46" y1="82" x2="68" y2="82" />
+      </svg>
+    </motion.div>
+
+    {/* Foreground Video Call Window */}
+    <motion.div
+      initial={{ opacity: 0, x: -16, scale: 0.96 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      style={{ rotateY: -9 }}
+      className="absolute left-[1%] top-[8%] w-[51%] sm:w-[47%] h-[84%] rounded-xl bg-white border border-[#141628] shadow-[0_16px_36px_rgba(20,22,40,0.12)] overflow-hidden z-[4]"
+    >
+      <svg viewBox="0 0 280 220" className="w-full h-full" fill="none" stroke="#141628" strokeWidth="1.2">
+        <HalftonePattern id="ht-s1" />
+        <rect x="0" y="0" width="280" height="28" fill="url(#ht-s1)" stroke="none" />
+        <line x1="0" y1="28" x2="280" y2="28" />
+        <circle cx="14" cy="11" r="2.8" fill="#fff" />
+        <circle cx="24" cy="11" r="2.8" fill="#fff" />
+        <circle cx="34" cy="11" r="2.8" fill="#fff" />
+        <rect x="52" y="16" width="210" height="8" rx="4" fill="#fff" />
+        <rect x="10" y="38" width="260" height="148" rx="6" fill="#fff" />
+        <line x1="140" y1="38" x2="140" y2="186" />
+        {/* Left participant */}
+        <path d="M52 106c0-18 12-30 26-30s24 12 24 30c0 12-4 20-9 26" />
+        <circle cx="78" cy="100" r="16" fill="#fff" />
+        <circle cx="73" cy="98" r="1.4" fill="#141628" />
+        <circle cx="83" cy="98" r="1.4" fill="#141628" />
+        <path d="M74 106c3 2.5 6 2.5 9 0" strokeLinecap="round" />
+        <path d="M40 186c4-32 16-48 38-48s34 16 38 48" fill="#fff" />
+        <path d="M98 148l16-14" strokeLinecap="round" />
+        {/* Right participant */}
+        <path d="M184 92c4-18 20-24 36-18 10 4 14 14 12 24" />
+        <circle cx="208" cy="100" r="17" fill="#fff" />
+        <circle cx="202" cy="98" r="1.4" fill="#141628" />
+        <circle cx="214" cy="98" r="1.4" fill="#141628" />
+        <path d="M203 107c3 2.5 7 2.5 10 0" strokeLinecap="round" />
+        <path d="M168 186c5-32 17-48 40-48s35 16 40 48" fill="#fff" />
+        <path d="M182 152l-16-14" strokeLinecap="round" />
+        {/* Bottom controls */}
+        <rect x="0" y="194" width="280" height="26" fill="url(#ht-s1)" stroke="none" />
+        <line x1="0" y1="194" x2="280" y2="194" />
+        <circle cx="122" cy="207" r="6" fill="#fff" />
+        <circle cx="140" cy="207" r="6" fill="#fff" />
+        <circle cx="158" cy="207" r="6" fill="#fff" />
+      </svg>
+    </motion.div>
+  </div>
+);
+
+/* =====================================================================
+   STEP 2: Whiteboard + Designer (Left) + User journey / Moodboard / Direction
+   ===================================================================== */
+const Step2Art: React.FC = () => (
+  <div className="relative w-full max-w-[580px] h-[255px] sm:h-[300px]" style={{ perspective: "1100px" }}>
+    <svg viewBox="0 0 600 320" fill="none" className="absolute -inset-6 w-[calc(100%+48px)] h-[calc(100%+48px)] pointer-events-none" aria-hidden="true">
+      <line x1="0" y1="160" x2="600" y2="160" stroke="#141628" strokeOpacity="0.35" strokeWidth="1" />
+      <polygon points="10,160 110,60 515,82 590,160 515,238 110,260" stroke="#141628" strokeOpacity="0.3" strokeWidth="1" strokeDasharray="3 4" />
+    </svg>
+
+    {/* Plane 3: Direction (Compass) */}
+    <motion.div
+      initial={{ opacity: 0, x: -70, scale: 0.9 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ duration: 0.45, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
+      style={{ rotateY: -22 }}
+      className="absolute right-[2%] top-[16%] w-[26%] h-[68%] rounded-xl bg-white border border-[#141628] shadow-[0_8px_20px_rgba(20,22,40,0.06)] flex items-center justify-center z-[1]"
+    >
+      <span className="hidden sm:block absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-mono text-[#4C4D61] whitespace-nowrap">Direction</span>
+      <svg viewBox="0 0 90 110" className="w-4/5 h-4/5" fill="none" stroke="#141628" strokeWidth="1.2">
+        <circle cx="45" cy="55" r="32" fill="#fff" />
+        <circle cx="45" cy="55" r="25" strokeDasharray="2 3" />
+        <path d="M45 26L52 55L45 84L38 55Z" fill="#fff" />
+        <path d="M45 26L52 55L45 55Z" fill="#141628" fillOpacity="0.16" />
+        <circle cx="45" cy="55" r="3" fill="#141628" />
+      </svg>
+    </motion.div>
+
+    {/* Plane 2: Moodboard */}
+    <motion.div
+      initial={{ opacity: 0, x: -55, scale: 0.92 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ duration: 0.45, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      style={{ rotateY: -20 }}
+      className="absolute right-[17%] top-[13%] w-[27%] h-[74%] rounded-xl bg-white border border-[#141628] shadow-[0_10px_24px_rgba(20,22,40,0.08)] flex items-center justify-center z-[2]"
+    >
+      <span className="hidden sm:block absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-mono text-[#4C4D61] whitespace-nowrap">Moodboard</span>
+      <svg viewBox="0 0 100 120" className="w-4/5 h-4/5" fill="none" stroke="#141628" strokeWidth="1.2">
+        <rect x="10" y="14" width="38" height="44" rx="4" fill="#fff" />
+        <path d="M16 48l10-12 8 9 6-7 4 10H16Z" />
+        <rect x="54" y="14" width="36" height="24" rx="4" fill="#fff" />
+        <line x1="60" y1="24" x2="82" y2="24" />
+        <circle cx="62" cy="54" r="7" fill="#fff" />
+        <circle cx="80" cy="54" r="7" fill="#fff" />
+        <rect x="10" y="68" width="80" height="36" rx="4" fill="#fff" />
+        <line x1="18" y1="80" x2="62" y2="80" />
+        <line x1="18" y1="90" x2="48" y2="90" />
+      </svg>
+    </motion.div>
+
+    {/* Plane 1: User journey */}
+    <motion.div
+      initial={{ opacity: 0, x: -40, scale: 0.94 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+      style={{ rotateY: -18 }}
+      className="absolute right-[32%] top-[10%] w-[28%] h-[80%] rounded-xl bg-white border border-[#141628] shadow-[0_12px_28px_rgba(20,22,40,0.09)] flex items-center justify-center z-[3]"
+    >
+      <span className="hidden sm:block absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-mono text-[#4C4D61] whitespace-nowrap">User journey</span>
+      <svg viewBox="0 0 100 120" className="w-4/5 h-4/5" fill="none" stroke="#141628" strokeWidth="1.2">
+        <rect x="12" y="16" width="76" height="34" rx="4" fill="#fff" />
+        <circle cx="28" cy="33" r="6" />
+        <line x1="42" y1="29" x2="78" y2="29" />
+        <line x1="42" y1="37" x2="68" y2="37" />
+        <path d="M18 92L38 72L56 84L82 60" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.4" />
+        <circle cx="18" cy="92" r="3" fill="#fff" />
+        <circle cx="38" cy="72" r="3" fill="#fff" />
+        <circle cx="56" cy="84" r="3" fill="#fff" />
+        <circle cx="82" cy="60" r="3" fill="#fff" />
+        <line x1="14" y1="102" x2="86" y2="102" strokeDasharray="3 3" />
+      </svg>
+    </motion.div>
+
+    {/* Foreground Whiteboard + Designer Figure */}
+    <motion.div
+      initial={{ opacity: 0, x: -16, scale: 0.96 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      style={{ rotateY: -9 }}
+      className="absolute left-[1%] top-[8%] w-[51%] sm:w-[47%] h-[84%] flex items-center justify-center z-[4]"
+    >
+      <svg viewBox="0 0 280 230" className="w-full h-full" fill="none" stroke="#141628" strokeWidth="1.2">
+        <HalftonePattern id="ht-s2" />
+        <rect x="10" y="18" width="210" height="148" rx="8" fill="#fff" />
+        <rect x="18" y="26" width="194" height="132" rx="4" fill="url(#ht-s2)" fillOpacity="0.35" stroke="none" />
+        {/* Rising graph */}
+        <path d="M36 128L70 96L102 110L138 66L164 82L188 52" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="70" cy="96" r="3.5" fill="#fff" />
+        <circle cx="138" cy="66" r="3.5" fill="#fff" />
+        <circle cx="188" cy="52" r="3.5" fill="#fff" />
+        {/* Sticky notes */}
+        {[34, 62, 152, 178].map((x) => (
+          <rect key={x} x={x} y="34" width="18" height="18" rx="2" fill="#fff" />
+        ))}
+        {/* Stand legs */}
+        <path d="M30 166v44M200 166v44M16 210h28M186 210h28" strokeLinecap="round" />
+        {/* Designer figure standing right */}
+        <circle cx="230" cy="84" r="10" fill="#fff" />
+        <path d="M214 148c0-26 6-46 16-46s16 20 16 46v18h-32Z" fill="#fff" />
+        <path d="M214 114l-18-16M222 166l-4 46M238 166l6 46" strokeLinecap="round" />
+      </svg>
+    </motion.div>
+  </div>
+);
+
+/* =====================================================================
+   STEP 3: HORIZONTAL EXPLODED ISOMETRIC STACK (exact 00:14 of video!)
+   ===================================================================== */
+const Step3Art: React.FC = () => (
+  <div className="relative w-full max-w-[560px] h-[270px] sm:h-[310px] flex items-center justify-center">
+    {/* Dashed guide lines */}
+    <svg viewBox="0 0 560 310" fill="none" className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+      <line x1="0" y1="158" x2="560" y2="158" stroke="#141628" strokeOpacity="0.28" strokeWidth="1" />
+      <polygon points="150,48 480,104 370,280 78,196" stroke="#141628" strokeOpacity="0.22" strokeWidth="1" strokeDasharray="3 4" />
+    </svg>
+
+    {/* Left floating mono labels matching 00:14 */}
+    <div className="hidden sm:flex flex-col justify-between h-[175px] absolute left-4 top-8 text-[11px] font-mono text-[#4C4D61] z-20 pointer-events-none">
+      <span>Key flows</span>
+      <span>Form fields</span>
+      <span>UI controls</span>
+    </div>
+
+    {/* Stacked vertical isometric planes */}
+    <div className="relative w-[300px] sm:w-[340px] h-[250px] sm:h-[280px]" style={{ perspective: "900px" }}>
+      {/* Base Tablet Device */}
+      <motion.div
+        initial={{ opacity: 0, y: 26 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        style={{ rotateX: 58, rotateZ: -26 }}
+        className="absolute inset-x-0 bottom-0 h-[185px] rounded-[22px] bg-white border-2 border-[#141628] shadow-[0_18px_32px_rgba(20,22,40,0.14)] p-4 grid grid-cols-3 gap-2.5 z-[1]"
+      >
+        <div className="rounded-xl border border-[#141628]/70 bg-[#F4F6FA]" />
+        <div className="rounded-xl border border-[#141628]/70 bg-white" />
+        <div className="rounded-xl border border-[#141628]/70 bg-[#F4F6FA]" />
+        <div className="col-span-3 h-3 rounded-full border border-[#141628]/50 bg-white mt-auto" />
+      </motion.div>
+
+      {/* Layer 1: UI controls */}
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: -28 }}
+        transition={{ duration: 0.45, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+        style={{ rotateX: 58, rotateZ: -26 }}
+        className="absolute inset-x-2 bottom-2 h-[175px] rounded-[18px] bg-white/95 border border-[#141628] shadow-[0_10px_20px_rgba(20,22,40,0.08)] p-4 flex flex-col justify-center gap-3 z-[2]"
+      >
+        <div className="flex items-center gap-3">
+          <span className="h-6 flex-1 rounded-full border border-[#141628]" />
+          <span className="w-12 h-6 rounded-full border border-[#141628] flex items-center justify-end p-1">
+            <span className="w-4 h-4 rounded-full bg-[#141628]" />
+          </span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="w-5 h-5 rounded-full border border-[#141628]" />
+          <span className="w-5 h-5 rounded-full border border-[#141628] bg-[#141628]/20" />
+          <span className="h-5 flex-1 rounded-full border border-[#141628] border-dashed" />
+        </div>
+      </motion.div>
+
+      {/* Layer 2: Form fields */}
+      <motion.div
+        initial={{ opacity: 0, y: 0 }}
+        animate={{ opacity: 1, y: -68 }}
+        transition={{ duration: 0.45, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        style={{ rotateX: 58, rotateZ: -26 }}
+        className="absolute inset-x-2 bottom-2 h-[175px] rounded-[18px] bg-white/95 border border-[#141628] shadow-[0_10px_20px_rgba(20,22,40,0.08)] p-4 flex flex-col justify-between z-[3]"
+      >
+        <div className="h-7 rounded-lg border border-[#141628] px-3 flex items-center">
+          <span className="h-1.5 w-20 rounded bg-[#141628]/50" />
+        </div>
+        <div className="h-7 rounded-lg border border-[#141628] px-3 flex items-center">
+          <span className="h-1.5 w-28 rounded bg-[#141628]/40" />
+        </div>
+        <div className="h-10 rounded-lg border border-[#141628] border-dashed p-2">
+          <span className="block h-1.5 w-16 rounded bg-[#141628]/30" />
+        </div>
+      </motion.div>
+
+      {/* Layer 3: Key flows (top) */}
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: -112 }}
+        transition={{ duration: 0.45, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+        style={{ rotateX: 58, rotateZ: -26 }}
+        className="absolute inset-x-2 bottom-2 h-[175px] rounded-[18px] bg-white/95 border border-[#141628] shadow-[0_12px_26px_rgba(20,22,40,0.1)] p-4 flex items-center justify-between gap-2 z-[4]"
+      >
+        <div className="flex-1 h-24 rounded-lg border border-[#141628] p-2 space-y-1.5">
+          <div className="h-2 w-2/3 rounded bg-[#141628]/70" />
+          <div className="h-1.5 w-full rounded bg-[#141628]/25" />
+          <div className="h-1.5 w-4/5 rounded bg-[#141628]/25" />
+        </div>
+        <span className="text-sm text-[#141628] font-bold">→</span>
+        <div className="flex-1 h-24 rounded-lg border border-[#141628] p-2 space-y-1.5">
+          <div className="h-2 w-1/2 rounded bg-[#141628]/70" />
+          <div className="h-8 rounded border border-[#141628]/50" />
+        </div>
+        <span className="text-sm text-[#141628] font-bold">→</span>
+        <div className="w-12 h-24 rounded-lg border border-[#141628] flex items-center justify-center">
+          <span className="w-5 h-5 rounded-full border border-[#141628]" />
+        </div>
+      </motion.div>
+    </div>
+  </div>
+);
+
+/* =====================================================================
+   STEP 4: REVERSED — Laptop Code (Right) + Accessibility / Error / Responsive (Left)
+   ===================================================================== */
+const Step4Art: React.FC = () => (
+  <div className="relative w-full max-w-[580px] h-[255px] sm:h-[300px]" style={{ perspective: "1100px" }}>
+    <svg viewBox="0 0 600 320" fill="none" className="absolute -inset-6 w-[calc(100%+48px)] h-[calc(100%+48px)] pointer-events-none" aria-hidden="true">
+      <line x1="0" y1="160" x2="600" y2="160" stroke="#141628" strokeOpacity="0.35" strokeWidth="1" />
+      <polygon points="10,160 85,82 490,60 590,160 490,260 85,238" stroke="#141628" strokeOpacity="0.3" strokeWidth="1" strokeDasharray="3 4" />
+    </svg>
+
+    {/* Plane 3 (far left): Responsive Mobile */}
+    <motion.div
+      initial={{ opacity: 0, x: 70, scale: 0.9 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ duration: 0.45, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
+      style={{ rotateY: 22 }}
+      className="absolute left-[2%] top-[18%] w-[16%] h-[66%] rounded-2xl bg-white border border-[#141628] shadow-[0_8px_20px_rgba(20,22,40,0.08)] flex flex-col items-center p-2 gap-1.5 z-[1]"
+    >
+      <span className="hidden sm:block absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-mono text-[#4C4D61] whitespace-nowrap">Responsive</span>
+      <span className="w-6 h-1 rounded-full bg-[#141628]/40" />
+      <div className="w-full flex-1 rounded-lg border border-[#141628]/70 p-1 space-y-1">
+        <div className="h-6 rounded bg-[#141628]/10 border border-[#141628]/30" />
+        <div className="h-1.5 w-4/5 rounded bg-[#141628]/40" />
+        <div className="h-1.5 w-3/5 rounded bg-[#141628]/25" />
+      </div>
+    </motion.div>
+
+    {/* Plane 2 (mid left): Error handling */}
+    <motion.div
+      initial={{ opacity: 0, x: 55, scale: 0.92 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ duration: 0.45, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      style={{ rotateY: 18 }}
+      className="absolute left-[15%] top-[15%] w-[21%] h-[70%] rounded-xl bg-white border border-[#141628] shadow-[0_10px_24px_rgba(20,22,40,0.08)] flex flex-col items-center justify-center p-2.5 gap-2 z-[2]"
+    >
+      <span className="hidden sm:block absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-mono text-[#4C4D61] whitespace-nowrap">Error handling</span>
+      <svg viewBox="0 0 80 100" className="w-full h-full" fill="none" stroke="#141628" strokeWidth="1.2">
+        <path d="M40 16l24 42H16L40 16Z" fill="#fff" />
+        <line x1="40" y1="30" x2="40" y2="44" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="40" cy="51" r="1.5" fill="#141628" />
+        <rect x="14" y="68" width="52" height="10" rx="3" />
+        <rect x="14" y="84" width="38" height="8" rx="3" strokeDasharray="3 2" />
+      </svg>
+    </motion.div>
+
+    {/* Plane 1 (inner left): Accessibility */}
+    <motion.div
+      initial={{ opacity: 0, x: 40, scale: 0.94 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+      style={{ rotateY: 14 }}
+      className="absolute left-[31%] top-[13%] w-[22%] h-[74%] rounded-xl bg-white border border-[#141628] shadow-[0_12px_28px_rgba(20,22,40,0.09)] flex items-center justify-center p-2.5 z-[3]"
+    >
+      <span className="hidden sm:block absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-mono text-[#4C4D61] whitespace-nowrap">Accessibility</span>
+      <svg viewBox="0 0 80 100" className="w-full h-full" fill="none" stroke="#141628" strokeWidth="1.2">
+        <circle cx="40" cy="30" r="12" fill="#fff" />
+        <circle cx="40" cy="24" r="3" />
+        <path d="M33 31h14M40 31v7m-4 4l4-4 4 4" strokeLinecap="round" />
+        <rect x="14" y="54" width="52" height="12" rx="4" />
+        <text x="40" y="63" textAnchor="middle" fill="#141628" stroke="none" fontSize="8" fontFamily="monospace">AA+</text>
+        <line x1="16" y1="78" x2="64" y2="78" />
+        <line x1="22" y1="86" x2="58" y2="86" />
+      </svg>
+    </motion.div>
+
+    {/* Foreground Laptop (RIGHT) */}
+    <motion.div
+      initial={{ opacity: 0, x: 18, scale: 0.96 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      style={{ rotateY: 8 }}
+      className="absolute right-[1%] top-[10%] w-[51%] sm:w-[49%] h-[80%] flex items-center justify-center z-[4]"
+    >
+      <svg viewBox="0 0 280 210" className="w-full h-full" fill="none" stroke="#141628" strokeWidth="1.2">
+        <HalftonePattern id="ht-s4" />
+        <rect x="26" y="12" width="228" height="148" rx="10" fill="#fff" />
+        <rect x="36" y="22" width="208" height="128" rx="4" fill="url(#ht-s4)" fillOpacity="0.35" />
+        {/* Code lines */}
+        {[40, 56, 72, 88, 104, 120, 134].map((y, idx) => (
+          <rect
+            key={y}
+            x={idx % 3 === 1 ? "64" : "50"}
+            y={y}
+            width={[110, 84, 132, 68, 102, 92, 60][idx]}
+            height="6"
+            rx="3"
+            fill="#fff"
+          />
+        ))}
+        {/* Base */}
+        <path d="M6 164h268l-14 26H20L6 164Z" fill="#fff" />
+        <rect x="108" y="170" width="64" height="10" rx="3" />
+      </svg>
+    </motion.div>
+  </div>
+);
+
+/* =====================================================================
+   STEP 5: Rocket Launch + Clouds (Left) + Tests / Page speed / Live results
+   ===================================================================== */
+const Step5Art: React.FC = () => (
+  <div className="relative w-full max-w-[580px] h-[255px] sm:h-[300px]" style={{ perspective: "1100px" }}>
+    <svg viewBox="0 0 600 320" fill="none" className="absolute -inset-6 w-[calc(100%+48px)] h-[calc(100%+48px)] pointer-events-none" aria-hidden="true">
+      <line x1="0" y1="160" x2="600" y2="160" stroke="#141628" strokeOpacity="0.35" strokeWidth="1" />
+      <polygon points="10,160 110,60 515,82 590,160 515,238 110,260" stroke="#141628" strokeOpacity="0.3" strokeWidth="1" strokeDasharray="3 4" />
+    </svg>
+
+    {/* Plane 3: Live results (Bar chart) */}
+    <motion.div
+      initial={{ opacity: 0, x: -70, scale: 0.9 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ duration: 0.45, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
+      style={{ rotateY: -22 }}
+      className="absolute right-[2%] top-[16%] w-[26%] h-[68%] rounded-xl bg-white border border-[#141628] shadow-[0_8px_20px_rgba(20,22,40,0.06)] flex items-center justify-center z-[1]"
+    >
+      <span className="hidden sm:block absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-mono text-[#4C4D61] whitespace-nowrap">Live results</span>
+      <svg viewBox="0 0 90 110" className="w-4/5 h-4/5" fill="none" stroke="#141628" strokeWidth="1.2">
+        <line x1="12" y1="90" x2="80" y2="90" />
+        <rect x="18" y="64" width="12" height="26" fill="#fff" />
+        <rect x="38" y="48" width="12" height="42" fill="#fff" />
+        <rect x="58" y="28" width="12" height="62" fill="#141628" fillOpacity="0.12" />
+        <path d="M18 54L44 36L72 18" strokeLinecap="round" strokeDasharray="3 3" />
+      </svg>
+    </motion.div>
+
+    {/* Plane 2: Page speed (Speedometer) */}
+    <motion.div
+      initial={{ opacity: 0, x: -55, scale: 0.92 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ duration: 0.45, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      style={{ rotateY: -20 }}
+      className="absolute right-[17%] top-[13%] w-[27%] h-[74%] rounded-xl bg-white border border-[#141628] shadow-[0_10px_24px_rgba(20,22,40,0.08)] flex items-center justify-center z-[2]"
+    >
+      <span className="hidden sm:block absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-mono text-[#4C4D61] whitespace-nowrap">Page speed</span>
+      <svg viewBox="0 0 100 110" className="w-4/5 h-4/5" fill="none" stroke="#141628" strokeWidth="1.2">
+        <path d="M16 74a34 34 0 1 1 68 0" fill="#fff" strokeWidth="1.5" />
+        <path d="M24 74a26 26 0 1 1 52 0" strokeDasharray="3 4" />
+        <line x1="50" y1="74" x2="72" y2="48" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="50" cy="74" r="4.5" fill="#141628" />
+        <text x="50" y="92" textAnchor="middle" fill="#141628" stroke="none" fontSize="9" fontFamily="monospace">99%</text>
+      </svg>
+    </motion.div>
+
+    {/* Plane 1: Tests passed */}
+    <motion.div
+      initial={{ opacity: 0, x: -40, scale: 0.94 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+      style={{ rotateY: -18 }}
+      className="absolute right-[32%] top-[10%] w-[28%] h-[80%] rounded-xl bg-white border border-[#141628] shadow-[0_12px_28px_rgba(20,22,40,0.09)] flex items-center justify-center z-[3]"
+    >
+      <span className="hidden sm:block absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-mono text-[#4C4D61] whitespace-nowrap">Tests passed</span>
+      <svg viewBox="0 0 90 120" className="w-3/4 h-4/5" fill="none" stroke="#141628" strokeWidth="1.2">
+        <rect x="12" y="14" width="66" height="92" rx="6" fill="#fff" />
+        {[30, 50, 70, 90].map((y) => (
+          <g key={y}>
+            <circle cx="26" cy={y} r="5" fill="#fff" />
+            <path d={`M23.5 ${y}l2 2 3.5-4`} strokeWidth="1.3" strokeLinecap="round" />
+            <line x1="36" y1={y} x2="68" y2={y} />
+          </g>
+        ))}
+      </svg>
+    </motion.div>
+
+    {/* Foreground Rocket Launch with Concentric Rings & Clouds */}
+    <motion.div
+      initial={{ opacity: 0, y: 24, scale: 0.94 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      className="absolute left-[1%] top-[6%] w-[50%] sm:w-[46%] h-[88%] flex items-center justify-center z-[4]"
+    >
+      <svg viewBox="0 0 260 250" className="w-full h-full" fill="none" stroke="#141628" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
+        <HalftonePattern id="ht-s5" />
+        {/* Launch clouds */}
+        <path d="M26 218c-8-14 4-30 22-26 6-14 28-18 42-6 14-10 38-6 44 10 18-6 36 8 28 24Z" fill="#fff" />
+        <path d="M32 216c-5-9 3-20 18-17 5-10 22-14 34-4 12-8 32-4 36 8 15-4 28 6 22 15Z" fill="url(#ht-s5)" stroke="none" />
+        {/* Concentric rings */}
+        <ellipse cx="106" cy="146" rx="56" ry="20" transform="rotate(-18 106 146)" strokeWidth="1.4" fill="none" />
+        <ellipse cx="118" cy="112" rx="44" ry="15" transform="rotate(-18 118 112)" strokeWidth="1.4" fill="none" />
+        {/* Rocket body */}
+        <motion.g
+          animate={{ y: [0, -5, 0] }}
+          transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <path d="M138 22c14 24 22 68 18 122l-30 12c-16-46-12-90 12-134Z" fill="#fff" />
+          <path d="M126 156l-20 18 12-34M156 144l14 26-26-10" fill="#fff" />
+          <circle cx="137" cy="96" r="8" fill="#fff" />
+          <path d="M128 164l-8 26 22-18" fill="url(#ht-s5)" />
+        </motion.g>
+      </svg>
+    </motion.div>
+  </div>
+);
+
+function renderStepArt(num: number) {
+  switch (num) {
+    case 1:
+      return <Step1Art />;
+    case 2:
+      return <Step2Art />;
+    case 3:
+      return <Step3Art />;
+    case 4:
+      return <Step4Art />;
+    default:
+      return <Step5Art />;
   }
 }
+
+/* =====================================================================
+   FISHEYE RULER SCRUBBER TICK (dynamic height + darkness near needle!)
+   ===================================================================== */
+const RulerTick: React.FC<{
+  index: number;
+  totalTicks: number;
+  needlePos: number; // 0..1
+}> = ({ index, totalTicks, needlePos }) => {
+  const pos = index / Math.max(1, totalTicks - 1);
+  const dist = Math.abs(pos - needlePos);
+  const isNear = dist < 0.085;
+  const isPassed = pos <= needlePos;
+  const scaleY = isNear ? 1 + (1 - dist / 0.085) * 0.85 : 1;
+
+  return (
+    <span
+      className="w-px h-3 rounded-full origin-center transition-colors duration-150"
+      style={{
+        transform: `scaleY(${scaleY.toFixed(2)})`,
+        backgroundColor: isNear
+          ? "#141628"
+          : isPassed
+          ? "rgba(20, 22, 40, 0.45)"
+          : "#D8DCE5",
+      }}
+    />
+  );
+};
 
 export const ProcessSection: React.FC = () => {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [progressValue, setProgressValue] = useState(0);
 
-  // Interactive 3D parallax over the right illustration panel
+  // Subtle interactive mouse parallax on the art stage
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const smx = useSpring(mx, { stiffness: 120, damping: 20, mass: 0.4 });
-  const smy = useSpring(my, { stiffness: 120, damping: 20, mass: 0.4 });
-  const frontX = useTransform(smx, [-1, 1], [-8, 8]);
-  const frontY = useTransform(smy, [-1, 1], [-6, 6]);
-  const l1X = useTransform(smx, [-1, 1], [-4, 4]);
-  const l1Y = useTransform(smy, [-1, 1], [-4, 4]);
-  const l2X = useTransform(smx, [-1, 1], [3, -3]);
-  const l2Y = useTransform(smy, [-1, 1], [2, -2]);
-  const l3X = useTransform(smx, [-1, 1], [8, -8]);
-  const l3Y = useTransform(smy, [-1, 1], [5, -5]);
+  const smx = useSpring(mx, { stiffness: 120, damping: 22, mass: 0.4 });
+  const smy = useSpring(my, { stiffness: 120, damping: 22, mass: 0.4 });
+  const stageX = useTransform(smx, [-1, 1], [-8, 8]);
+  const stageY = useTransform(smy, [-1, 1], [-6, 6]);
 
-  // Scroll-scrubbed progress driving active step on desktop
+  // Smooth scroll progress across the pinned runway (exact video cadence!)
   const { scrollYProgress } = useScroll({
     target: wrapRef,
     offset: ["start start", "end end"],
   });
 
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    if (typeof window !== "undefined" && window.innerWidth < 1024) return;
+    const clamped = Math.max(0, Math.min(1, v));
+    setProgressValue(clamped);
+    const idx = Math.min(
+      STEPS.length - 1,
+      Math.max(0, Math.floor(clamped * STEPS.length))
+    );
+    setActiveIndex(idx);
+  });
+
+  // Keep progress synced when clicking step nodes on mobile or desktop
   useEffect(() => {
-    const unsubscribe = scrollYProgress.on("change", (v) => {
-      if (typeof window !== "undefined" && window.innerWidth < 1024) return;
-      const idx = Math.min(STEPS.length - 1, Math.max(0, Math.floor(v * STEPS.length)));
-      setActiveIndex(idx);
-    });
-    return () => unsubscribe();
-  }, [scrollYProgress]);
+    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      setProgressValue(activeIndex / (STEPS.length - 1));
+    }
+  }, [activeIndex]);
 
   const selectStep = useCallback((idx: number) => {
     const clamped = Math.max(0, Math.min(STEPS.length - 1, idx));
     setActiveIndex(clamped);
+    setProgressValue(clamped / (STEPS.length - 1));
 
     if (typeof window !== "undefined" && window.innerWidth >= 1024 && wrapRef.current) {
       const rect = wrapRef.current.getBoundingClientRect();
       const wrapTop = window.scrollY + rect.top;
       const scrollable = Math.max(0, wrapRef.current.offsetHeight - window.innerHeight);
       if (scrollable > 0) {
-        const targetProgress = (clamped + 0.25) / STEPS.length;
+        const target = (clamped + 0.12) / STEPS.length;
         window.scrollTo({
-          top: wrapTop + Math.min(scrollable, scrollable * targetProgress),
+          top: wrapTop + Math.min(scrollable, scrollable * target),
           behavior: "smooth",
         });
       }
@@ -355,10 +716,8 @@ export const ProcessSection: React.FC = () => {
 
   const handleArtMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width) * 2 - 1;
-    const y = ((e.clientY - r.top) / r.height) * 2 - 1;
-    mx.set(x);
-    my.set(y);
+    mx.set(((e.clientX - r.left) / r.width) * 2 - 1);
+    my.set(((e.clientY - r.top) / r.height) * 2 - 1);
   };
 
   const handleArtLeave = () => {
@@ -366,128 +725,129 @@ export const ProcessSection: React.FC = () => {
     my.set(0);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowRight") {
-      e.preventDefault();
-      selectStep(activeIndex + 1);
-    } else if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      selectStep(activeIndex - 1);
-    }
-  };
-
   const current = STEPS[activeIndex];
-  const layerIcons = getLayerIcons(current.icon);
+  const TICKS_PER_GAP = 14;
+  const TOTAL_TICKS = (STEPS.length - 1) * TICKS_PER_GAP;
 
   return (
     <div
       id="process"
       ref={wrapRef}
-      className="relative w-full bg-white lg:h-[260vh] border-t border-[#E1E2E3]"
+      className="relative w-full bg-white lg:h-[380vh] border-t border-[#E1E2E3]"
     >
       <section
         aria-label="5 steps from the first call to launch"
-        onKeyDown={handleKeyDown}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            selectStep(activeIndex + 1);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            selectStep(activeIndex - 1);
+          }
+        }}
         className="w-full py-20 sm:py-24 lg:py-0 lg:sticky lg:top-0 lg:min-h-[100svh] flex flex-col justify-center bg-white text-[#141628]"
       >
         <div className="max-w-[1220px] w-full mx-auto px-5 sm:px-8">
-          {/* Two-Tone Heading matching reference screenshot */}
-          <motion.h2
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="text-center text-[clamp(28px,1.5vw+22px,40px)] font-normal leading-[1.15] tracking-[-0.02em] text-[#7D8193] mb-9 sm:mb-11"
-          >
+          {/* Two-Tone Heading */}
+          <h2 className="text-center text-[clamp(28px,1.5vw+22px,40px)] font-normal leading-[1.15] tracking-[-0.02em] text-[#7D8193] mb-8 sm:mb-10">
             <span className="text-[#141628]">5 steps</span> from the first call to launch
-          </motion.h2>
+          </h2>
 
-          {/* Interactive Ruler Timeline Scrubber Bar */}
+          {/* EXACT VIDEO RULER TIMELINE WITH CONTINUOUS SLIDING NEEDLE + FISHEYE TICKS */}
           <div className="flex justify-center mb-7 sm:mb-9">
             <div
               role="tablist"
               aria-label="Process steps"
-              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-2 rounded-full bg-[#FAFBFD] border border-[#E6E8EE] shadow-[0_6px_22px_rgba(20,22,40,0.05)] max-w-full overflow-x-auto"
+              className="relative inline-flex items-center px-2.5 sm:px-3 py-2 rounded-full bg-[#FAFBFD] border border-[#E6E8EE] shadow-[0_6px_22px_rgba(20,22,40,0.05)] max-w-full overflow-x-auto"
             >
-              {STEPS.map((step, idx) => {
-                const isActive = idx === activeIndex;
-                const isPassed = idx < activeIndex;
-                return (
-                  <React.Fragment key={step.num}>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => selectStep(idx)}
-                      className={`relative flex items-center justify-center rounded-full transition-colors duration-200 cursor-pointer flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#141628]/30 ${
-                        isActive
-                          ? "bg-[#141628] text-white pl-1.5 pr-4 py-1.5 shadow-[0_6px_16px_rgba(20,22,40,0.22)]"
-                          : isPassed
-                          ? "w-7 h-7 bg-[#E8EAF0] border border-[#C9CDD8] text-[#141628] hover:bg-[#DDE0E8]"
-                          : "w-7 h-7 bg-white border border-[#DCE0E8] text-[#6B6967] hover:border-[#141628]/40 hover:text-[#141628]"
-                      }`}
-                    >
-                      <span
-                        className={`inline-flex items-center justify-center rounded-full text-[11px] font-medium leading-none flex-shrink-0 ${
+              {/* Moving vertical dark needle pill (desktop continuous scrub!) */}
+              <div
+                aria-hidden="true"
+                className="hidden sm:block absolute top-1.5 bottom-1.5 w-[5px] rounded-full bg-[#141628] pointer-events-none z-0 opacity-85 transition-opacity"
+                style={{
+                  left: `calc(16px + ${Math.max(0, Math.min(1, progressValue))} * (100% - 36px))`,
+                }}
+              />
+
+              <div className="relative z-10 inline-flex items-center gap-1 sm:gap-1.5">
+                {STEPS.map((step, idx) => {
+                  const isActive = idx === activeIndex;
+                  const isPassed = idx < activeIndex;
+                  const isLast = idx === STEPS.length - 1;
+
+                  return (
+                    <React.Fragment key={step.num}>
+                      <motion.button
+                        layout
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => selectStep(idx)}
+                        transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                        className={`relative flex items-center justify-center rounded-full transition-colors duration-200 cursor-pointer flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#141628]/30 ${
                           isActive
-                            ? "w-6 h-6 bg-white/15 text-white mr-2"
-                            : "w-full h-full"
+                            ? `bg-[#141628] text-white py-1.5 shadow-[0_8px_18px_rgba(20,22,40,0.25)] ${
+                                isLast ? "pl-4 pr-1.5" : "pl-1.5 pr-4"
+                              }`
+                            : isPassed
+                            ? "w-7 h-7 bg-[#141628] text-white hover:opacity-90"
+                            : "w-7 h-7 bg-white border border-[#DCE0E8] text-[#6B6967] hover:border-[#141628]/40 hover:text-[#141628]"
                         }`}
                       >
-                        {step.num}
-                      </span>
-                      {isActive && (
-                        <motion.span
-                          layout
-                          initial={{ opacity: 0, width: 0 }}
-                          animate={{ opacity: 1, width: "auto" }}
-                          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                          className="text-[13px] font-medium whitespace-nowrap overflow-hidden"
+                        {isActive && isLast && (
+                          <span className="text-[13px] font-medium whitespace-nowrap mr-2">
+                            {step.title}
+                          </span>
+                        )}
+                        <span
+                          className={`inline-flex items-center justify-center rounded-full text-[11px] font-medium leading-none flex-shrink-0 ${
+                            isActive ? "w-6 h-6 bg-white/15 text-white" : "w-full h-full"
+                          }`}
                         >
-                          {step.title}
-                        </motion.span>
-                      )}
-                    </button>
+                          {step.num}
+                        </span>
+                        {isActive && !isLast && (
+                          <span className="text-[13px] font-medium whitespace-nowrap ml-2">
+                            {step.title}
+                          </span>
+                        )}
+                      </motion.button>
 
-                    {/* Vertical Hairline Ruler Tick Marks between steps */}
-                    {idx < STEPS.length - 1 && (
-                      <div
-                        aria-hidden="true"
-                        className="hidden sm:flex items-center gap-[5px] md:gap-[7px] px-1.5 md:px-2 flex-shrink-0"
-                      >
-                        {Array.from({ length: TICKS_BETWEEN }).map((_, t) => (
-                          <span
-                            key={t}
-                            className={`w-px rounded-full transition-colors duration-300 ${
-                              t % 4 === 0 ? "h-3.5" : "h-2.5"
-                            } ${
-                              idx < activeIndex
-                                ? "bg-[#141628]/55"
-                                : idx === activeIndex && t < 3
-                                ? "bg-[#141628]/45"
-                                : "bg-[#D8DCE5]"
-                            }`}
-                          />
-                        ))}
-                      </div>
-                    )}
-                  </React.Fragment>
-                );
-              })}
+                      {/* Fisheye ruler ticks between step nodes */}
+                      {idx < STEPS.length - 1 && (
+                        <div
+                          aria-hidden="true"
+                          className="hidden sm:flex items-center gap-[5px] md:gap-[6px] px-1.5 md:px-2 flex-shrink-0"
+                        >
+                          {Array.from({ length: TICKS_PER_GAP }).map((_, t) => (
+                            <RulerTick
+                              key={t}
+                              index={idx * TICKS_PER_GAP + t}
+                              totalTicks={TOTAL_TICKS}
+                              needlePos={progressValue}
+                            />
+                          ))}
+                        </div>
+                      )}
+                    </React.Fragment>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
-          {/* Main Split Showcase Card */}
-          <div className="rounded-[28px] bg-[#F8F9FB] border border-[#E9EBF0] shadow-[0_14px_44px_rgba(20,22,40,0.05)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[420px] sm:min-h-[470px]">
-            {/* Left Copy Column */}
+          {/* MAIN SPLIT SHOWCASE CARD */}
+          <div className="rounded-[28px] bg-[#F8F9FB] border border-[#E9EBF0] shadow-[0_14px_44px_rgba(20,22,40,0.05)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[430px] sm:min-h-[480px]">
+            {/* Left Copy Column with staggered word-by-word blur reveal */}
             <div className="lg:col-span-5 p-7 sm:p-10 lg:p-11 flex flex-col justify-between gap-10">
               <div className="flex items-center justify-between">
                 <AnimatePresence mode="wait">
                   <motion.span
-                    key={`num-${current.num}`}
-                    initial={{ opacity: 0, scale: 0.8 }}
+                    key={`badge-${current.num}`}
+                    initial={{ opacity: 0, scale: 0.78 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.8 }}
+                    exit={{ opacity: 0, scale: 0.78 }}
                     transition={{ duration: 0.22 }}
                     className="w-10 h-10 rounded-full bg-white border border-[#E6E8EE] shadow-[0_4px_12px_rgba(20,22,40,0.06)] flex items-center justify-center text-sm font-medium text-[#4C4D61]"
                   >
@@ -502,119 +862,41 @@ export const ProcessSection: React.FC = () => {
 
               <div>
                 <AnimatePresence mode="wait">
-                  <motion.div
-                    key={`copy-${current.num}`}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                  >
+                  <motion.div key={`text-${current.num}`}>
                     <h3 className="text-[22px] sm:text-[26px] font-medium text-[#141628] leading-[1.2] tracking-[-0.015em] mb-3">
-                      {current.title}
+                      <WordReveal text={current.title} baseDelay={0} />
                     </h3>
                     <p className="text-[15px] sm:text-[16px] text-[#4C4D61] leading-[1.6] max-w-[36ch]">
-                      {current.description}
+                      <WordReveal text={current.description} baseDelay={0.08} />
                     </p>
                   </motion.div>
                 </AnimatePresence>
               </div>
             </div>
 
-            {/* Right Interactive Isometric Line-Art Panel */}
+            {/* Right Interactive Isometric Illustration Stage */}
             <div
               onMouseMove={handleArtMove}
               onMouseLeave={handleArtLeave}
-              className="lg:col-span-7 m-2.5 sm:m-4 rounded-[22px] bg-[#E8EAF0] relative overflow-hidden min-h-[290px] sm:min-h-[360px] flex items-center justify-center p-5 sm:p-8 select-none"
+              className="lg:col-span-7 m-2.5 sm:m-4 rounded-[22px] bg-[#E8EAF0] relative overflow-hidden min-h-[300px] sm:min-h-[370px] flex items-center justify-center p-5 sm:p-8 select-none"
             >
-              {/* Dashed Horizon & Perspective Guide Lines */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 600 380"
-                fill="none"
-                preserveAspectRatio="none"
-                className="absolute inset-0 w-full h-full pointer-events-none"
+              <motion.div
+                style={{ x: stageX, y: stageY }}
+                className="w-full h-full flex items-center justify-center"
               >
-                <line x1="0" y1="190" x2="600" y2="190" stroke="#141628" strokeOpacity="0.32" strokeWidth="1" />
-                <polygon
-                  points="20,190 120,95 520,120 580,190 520,265 120,285"
-                  stroke="#141628"
-                  strokeOpacity="0.28"
-                  strokeWidth="1"
-                  strokeDasharray="3 4"
-                />
-              </svg>
-
-              {/* Stacked Interactive Isometric Layer Composition */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`art-${current.num}`}
-                  initial={{ opacity: 0, x: 24, scale: 0.96 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, x: -20, scale: 0.96 }}
-                  transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative w-full max-w-[560px] h-[250px] sm:h-[290px]"
-                  style={{ perspective: "1100px" }}
-                >
-                  {/* Floating Mono Labels above the 3 right planes */}
-                  <div className="hidden sm:flex items-center justify-end gap-5 pr-4 absolute -top-2 right-0 left-[46%] text-[10px] md:text-[11px] font-mono text-[#4C4D61] tracking-[0.02em] z-20 pointer-events-none">
-                    <span className="truncate">{current.labels[0]}</span>
-                    <span className="truncate">{current.labels[1]}</span>
-                    <span className="truncate">{current.labels[2]}</span>
-                  </div>
-
-                  {/* Plane 3 (deepest right) */}
+                <AnimatePresence mode="wait">
                   <motion.div
-                    style={{ x: l3X, y: l3Y, rotateY: -22 }}
-                    className="absolute right-[2%] top-[18%] w-[28%] h-[68%] rounded-xl bg-white border border-[#141628]/80 shadow-[0_8px_22px_rgba(20,22,40,0.08)] flex flex-col items-center justify-center p-2 z-[1]"
+                    key={`scene-${current.num}`}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="w-full flex items-center justify-center"
                   >
-                    <HalftoneDots className="inset-x-0 top-0 h-5 absolute rounded-t-xl opacity-25" />
-                    <div className="relative flex flex-col items-center gap-2">
-                      {layerIcons[2]}
-                      <span className="text-[9px] font-mono text-[#4C4D61] text-center sm:hidden">
-                        {current.labels[2]}
-                      </span>
-                    </div>
+                    {renderStepArt(current.num)}
                   </motion.div>
-
-                  {/* Plane 2 (middle right) */}
-                  <motion.div
-                    style={{ x: l2X, y: l2Y, rotateY: -20 }}
-                    className="absolute right-[16%] top-[14%] w-[29%] h-[74%] rounded-xl bg-white border border-[#141628]/85 shadow-[0_10px_26px_rgba(20,22,40,0.09)] flex flex-col items-center justify-center p-2 z-[2]"
-                  >
-                    <HalftoneDots className="inset-x-0 top-0 h-5 absolute rounded-t-xl opacity-30" />
-                    <div className="relative flex flex-col items-center gap-2">
-                      {layerIcons[1]}
-                      <div className="space-y-1 w-10 sm:w-12 mt-1">
-                        <div className="h-1 w-full rounded bg-[#141628]/25" />
-                        <div className="h-1 w-3/4 rounded bg-[#141628]/20" />
-                      </div>
-                    </div>
-                  </motion.div>
-
-                  {/* Plane 1 (front-most right card) */}
-                  <motion.div
-                    style={{ x: l1X, y: l1Y, rotateY: -18 }}
-                    className="absolute right-[31%] top-[11%] w-[30%] h-[79%] rounded-xl bg-white border border-[#141628] shadow-[0_12px_30px_rgba(20,22,40,0.1)] flex flex-col items-center justify-center p-2 z-[3]"
-                  >
-                    <HalftoneDots className="inset-x-0 top-0 h-5 absolute rounded-t-xl opacity-30" />
-                    <div className="relative flex flex-col items-center gap-2">
-                      {layerIcons[0]}
-                      <div className="space-y-1 w-10 sm:w-12 mt-1">
-                        <div className="h-1 w-full rounded bg-[#141628]/35" />
-                        <div className="h-1 w-2/3 rounded bg-[#141628]/25" />
-                      </div>
-                    </div>
-                  </motion.div>
-
-                  {/* Main Foreground Browser/Frame Card (left) */}
-                  <motion.div
-                    style={{ x: frontX, y: frontY, rotateY: -11 }}
-                    className="absolute left-[1%] top-[9%] w-[52%] sm:w-[49%] h-[82%] rounded-xl bg-white border border-[#141628] shadow-[0_16px_38px_rgba(20,22,40,0.12)] overflow-hidden z-[4]"
-                  >
-                    <StepFrontArt icon={current.icon} />
-                  </motion.div>
-                </motion.div>
-              </AnimatePresence>
+                </AnimatePresence>
+              </motion.div>
             </div>
           </div>
         </div>
