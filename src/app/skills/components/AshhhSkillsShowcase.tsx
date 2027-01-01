@@ -481,43 +481,56 @@ export const AshhhSkillsShowcase: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* Card 1: Programming Languages (Amber Glow) */}
+            {/* Card 1: UI/UX & Graphic Design (Purple Glow) */}
             <motion.article
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="relative overflow-hidden min-h-[300px] sm:min-h-[320px] p-6 sm:p-7 rounded-[20px] border border-white/10 text-white flex flex-col justify-between gap-6 transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/30 hover:shadow-[0_18px_42px_rgba(20,22,40,0.28)]"
+              className="relative overflow-hidden min-h-[300px] sm:min-h-[320px] p-6 sm:p-7 rounded-[20px] border border-white/10 text-white flex flex-col justify-between gap-5 transition-all duration-300 hover:-translate-y-1 hover:border-purple-400/30 hover:shadow-[0_18px_42px_rgba(20,22,40,0.28)]"
               style={{
                 background:
-                  "radial-gradient(120% 90% at 100% 100%, rgba(245, 158, 11, 0.2), transparent 58%), #1E1E1E",
+                  "radial-gradient(120% 90% at 100% 100%, rgba(168, 85, 247, 0.22), transparent 58%), #1E1E1E",
               }}
             >
-              <ul className="relative z-10 flex flex-wrap gap-5" aria-label="Programming Languages">
-                {programmingTools.map((tool) => (
-                  <LogoBubble
-                    key={tool.name}
-                    item={tool}
-                    size="featured"
-                    accentRing="ring-amber-400/60"
-                    activeName={selectedTool?.name ?? null}
-                    onSelect={handleSelect}
-                  />
-                ))}
-              </ul>
+              <div className="relative z-10 flex flex-col gap-4">
+                <ul className="flex flex-wrap gap-4" aria-label="Design Tools">
+                  {designTools.map((tool) => (
+                    <LogoBubble
+                      key={tool.name}
+                      item={tool}
+                      size="featured"
+                      accentRing="ring-purple-400/60"
+                      activeName={selectedTool?.name ?? null}
+                      onSelect={handleSelect}
+                    />
+                  ))}
+                </ul>
+
+                <ul className="flex flex-wrap gap-2" aria-label="Design capabilities">
+                  {designCapabilities.map((cap) => (
+                    <li
+                      key={cap}
+                      className="px-3.5 py-1.5 rounded-full bg-[#141414] text-[#E5E5E5] text-[12.5px] ring-1 ring-white/5 hover:ring-purple-400/35 hover:text-white hover:bg-[#1A1A1A] transition-all cursor-default"
+                    >
+                      {cap}
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
               <div className="relative z-10 sm:pr-[42%]">
                 <h3 className="text-[21px] sm:text-[22px] font-medium tracking-[-0.02em] leading-[1.3] mb-2">
-                  Programming Languages
+                  UI/UX &amp; Graphic Design
                 </h3>
                 <p className="text-[14.5px] sm:text-[15px] text-[#9CA3AF] font-normal leading-[1.6]">
-                  Building programming foundations and problem-solving solutions
-                  across Java, Python, and AI &amp; Data Science coursework.
+                  Designing intuitive interfaces, brand identities, and 100+
+                  promotional creatives across startups, events, and campaigns.
                 </p>
               </div>
 
-              <div className="hidden sm:block absolute -right-12 -bottom-16 w-[62%] max-w-[290px] aspect-[5/4] -rotate-12 pointer-events-none">
-                <ProgrammingWireframe />
+              <div className="hidden sm:block absolute -right-14 -bottom-4 w-[66%] max-w-[310px] aspect-[5/4] -rotate-12 pointer-events-none">
+                <DesignWireframe />
               </div>
             </motion.article>
 
@@ -564,56 +577,43 @@ export const AshhhSkillsShowcase: React.FC = () => {
               </div>
             </motion.article>
 
-            {/* Card 3: UI/UX & Graphic Design (Purple Glow) */}
+            {/* Card 3: Programming Languages (Amber Glow) */}
             <motion.article
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="relative overflow-hidden min-h-[300px] sm:min-h-[320px] p-6 sm:p-7 rounded-[20px] border border-white/10 text-white flex flex-col justify-between gap-5 transition-all duration-300 hover:-translate-y-1 hover:border-purple-400/30 hover:shadow-[0_18px_42px_rgba(20,22,40,0.28)]"
+              className="relative overflow-hidden min-h-[300px] sm:min-h-[320px] p-6 sm:p-7 rounded-[20px] border border-white/10 text-white flex flex-col justify-between gap-6 transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/30 hover:shadow-[0_18px_42px_rgba(20,22,40,0.28)]"
               style={{
                 background:
-                  "radial-gradient(120% 90% at 100% 100%, rgba(168, 85, 247, 0.22), transparent 58%), #1E1E1E",
+                  "radial-gradient(120% 90% at 100% 100%, rgba(245, 158, 11, 0.2), transparent 58%), #1E1E1E",
               }}
             >
-              <div className="relative z-10 flex flex-col gap-4">
-                <ul className="flex flex-wrap gap-4" aria-label="Design Tools">
-                  {designTools.map((tool) => (
-                    <LogoBubble
-                      key={tool.name}
-                      item={tool}
-                      size="featured"
-                      accentRing="ring-purple-400/60"
-                      activeName={selectedTool?.name ?? null}
-                      onSelect={handleSelect}
-                    />
-                  ))}
-                </ul>
-
-                <ul className="flex flex-wrap gap-2" aria-label="Design capabilities">
-                  {designCapabilities.map((cap) => (
-                    <li
-                      key={cap}
-                      className="px-3.5 py-1.5 rounded-full bg-[#141414] text-[#E5E5E5] text-[12.5px] ring-1 ring-white/5 hover:ring-purple-400/35 hover:text-white hover:bg-[#1A1A1A] transition-all cursor-default"
-                    >
-                      {cap}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="relative z-10 flex flex-wrap gap-5" aria-label="Programming Languages">
+                {programmingTools.map((tool) => (
+                  <LogoBubble
+                    key={tool.name}
+                    item={tool}
+                    size="featured"
+                    accentRing="ring-amber-400/60"
+                    activeName={selectedTool?.name ?? null}
+                    onSelect={handleSelect}
+                  />
+                ))}
+              </ul>
 
               <div className="relative z-10 sm:pr-[42%]">
                 <h3 className="text-[21px] sm:text-[22px] font-medium tracking-[-0.02em] leading-[1.3] mb-2">
-                  UI/UX &amp; Graphic Design
+                  Programming Languages
                 </h3>
                 <p className="text-[14.5px] sm:text-[15px] text-[#9CA3AF] font-normal leading-[1.6]">
-                  Designing intuitive interfaces, brand identities, and 100+
-                  promotional creatives across startups, events, and campaigns.
+                  Building programming foundations and problem-solving solutions
+                  across Java, Python, and AI &amp; Data Science coursework.
                 </p>
               </div>
 
-              <div className="hidden sm:block absolute -right-14 -bottom-4 w-[66%] max-w-[310px] aspect-[5/4] -rotate-12 pointer-events-none">
-                <DesignWireframe />
+              <div className="hidden sm:block absolute -right-12 -bottom-16 w-[62%] max-w-[290px] aspect-[5/4] -rotate-12 pointer-events-none">
+                <ProgrammingWireframe />
               </div>
             </motion.article>
 

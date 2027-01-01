@@ -1,12 +1,10 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { FaJava } from "react-icons/fa6";
 import {
   SiAdobephotoshop,
-  SiAffinity,
-  SiCanva,
-  SiFirebase,
   SiGithub,
   SiNodedotjs,
   SiReact,
@@ -122,15 +120,6 @@ const PhotoshopLogo: React.FC<{ className?: string }> = ({ className }) => (
   </span>
 );
 
-const CanvaLogo: React.FC<{ className?: string }> = ({ className }) => (
-  <span
-    className={`inline-flex items-center justify-center rounded-full bg-white overflow-hidden ${className ?? ""}`}
-    aria-hidden="true"
-  >
-    <SiCanva className="w-full h-full text-[#00C4CC]" />
-  </span>
-);
-
 const CapCutLogo: React.FC<{ className?: string }> = ({ className }) => (
   <svg
     viewBox="0 0 32 32"
@@ -165,13 +154,38 @@ const LOGO_MAP: Record<
   ),
   SQL: ({ className }) => <SqlLogo className={className} />,
   Firebase: ({ className }) => (
-    <SiFirebase className={`${className ?? ""} text-[#FF9100]`} aria-hidden="true" />
+    <Image
+      src="/images/skills/firebase.png"
+      alt="Firebase"
+      width={64}
+      height={64}
+      className={`${className ?? ""} object-contain`}
+    />
   ),
   Figma: ({ className }) => <FigmaLogo className={className} />,
-  Canva: ({ className }) => <CanvaLogo className={className} />,
+  Canva: ({ className }) => (
+    <Image
+      src="/images/skills/canva.png"
+      alt="Canva"
+      width={64}
+      height={64}
+      className={`${className ?? ""} object-contain rounded-full`}
+    />
+  ),
   "Adobe Photoshop": ({ className }) => <PhotoshopLogo className={className} />,
   Affinity: ({ className }) => (
-    <SiAffinity className={`${className ?? ""} text-[#1B72BE]`} aria-hidden="true" />
+    <span
+      className={`inline-flex items-center justify-center rounded-[22%] overflow-hidden ${className ?? ""}`}
+      aria-hidden="true"
+    >
+      <Image
+        src="/images/skills/affinity.png"
+        alt="Affinity"
+        width={64}
+        height={64}
+        className="w-full h-full object-cover"
+      />
+    </span>
   ),
   GitHub: ({ className, darkSurface }) => (
     <SiGithub

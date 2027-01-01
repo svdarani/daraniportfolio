@@ -1,16 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { NovaNavbar } from "@/components/layout/NovaNavbar";
 import { NovaFooter } from "@/components/layout/NovaFooter";
 import { socialsData } from "@/data/socials";
+import { SiGithub } from "react-icons/si";
 import {
   FiMail,
   FiPhone,
   FiMapPin,
-  FiGithub,
-  FiLinkedin,
   FiCheckCircle,
   FiAlertCircle,
 } from "react-icons/fi";
@@ -104,7 +104,7 @@ export default function ContactPage() {
                 I&apos;d love to hear from you
               </h2>
               <p className="text-sm text-[#4C4D61] leading-relaxed mb-8">
-                Send a message through the form or reach out directly via email, phone, or LinkedIn.
+                Send a message through the form or reach out directly via email, phone, or any of my social channels.
               </p>
 
               <div className="space-y-6">
@@ -155,31 +155,95 @@ export default function ContactPage() {
                 <div className="text-[11px] uppercase tracking-[0.12em] text-[#6B6967] mb-4">
                   Social Channels:
                 </div>
-                <div className="flex items-center gap-3">
-                  <motion.a
-                    href={socialsData.links.find((l) => l.platform === "GitHub")?.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ scale: 1.1, y: -2 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                    data-cursor="LINK"
-                    className="w-10 h-10 rounded-full bg-white border border-[#E1E2E3] text-[#141628] flex items-center justify-center hover:bg-[#141628] hover:text-white transition-colors"
-                    aria-label="GitHub profile"
-                  >
-                    <FiGithub className="w-5 h-5" />
-                  </motion.a>
-                  <motion.a
-                    href={socialsData.links.find((l) => l.platform === "LinkedIn")?.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ scale: 1.1, y: -2 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                    data-cursor="LINK"
-                    className="w-10 h-10 rounded-full bg-white border border-[#E1E2E3] text-[#141628] flex items-center justify-center hover:bg-[#141628] hover:text-white transition-colors"
-                    aria-label="LinkedIn profile"
-                  >
-                    <FiLinkedin className="w-5 h-5" />
-                  </motion.a>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {[
+                    {
+                      label: "Behance",
+                      title: "Case studies on Behance",
+                      href: "/projects",
+                      external: false,
+                      src: "/images/social/behance.png",
+                      imgClass: "scale-[1.02]",
+                    },
+                    {
+                      label: "GitHub",
+                      title: "Projects Repo on GitHub",
+                      href:
+                        socialsData.links.find((l) => l.platform === "GitHub")?.url ??
+                        "https://github.com/svdarani",
+                      external: true,
+                      github: true,
+                    },
+                    {
+                      label: "Pinterest",
+                      title: "Social Creatives on Pinterest",
+                      href: "/projects",
+                      external: false,
+                      src: "/images/social/pinterest.jpg",
+                      imgClass: "scale-[1.02]",
+                    },
+                    {
+                      label: "Mail",
+                      title: "Email me",
+                      href: `mailto:${socialsData.email}`,
+                      external: false,
+                      src: "/images/social/mail.webp",
+                      imgClass: "scale-[1.06]",
+                    },
+                    {
+                      label: "LinkedIn",
+                      title: "LinkedIn profile",
+                      href:
+                        socialsData.links.find((l) => l.platform === "LinkedIn")?.url ??
+                        "https://in.linkedin.com/in/darani-viswanathan",
+                      external: true,
+                      src: "/images/social/linkedin.jpg",
+                      imgClass: "scale-[1.04]",
+                    },
+                    {
+                      label: "Instagram",
+                      title: "Social Media Posts",
+                      href: "#name",
+                      external: false,
+                      src: "/images/social/instagram.jpg",
+                      imgClass: "scale-[1.04]",
+                    },
+                    {
+                      label: "WhatsApp",
+                      title: "Message on WhatsApp",
+                      href: `https://wa.me/${socialsData.phone.replace(/\D/g, "")}`,
+                      external: true,
+                      src: "/images/social/whatsapp.jpg",
+                      imgClass: "scale-[1.04]",
+                    },
+                  ].map((item) => (
+                    <motion.a
+                      key={item.label}
+                      href={item.href}
+                      target={item.external ? "_blank" : undefined}
+                      rel={item.external ? "noopener noreferrer" : undefined}
+                      whileHover={{ scale: 1.1, y: -3 }}
+                      whileTap={{ scale: 0.95 }}
+                      transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                      title={item.title}
+                      aria-label={item.title}
+                      className="w-11 h-11 rounded-[10px] overflow-hidden bg-white border border-[#E1E2E3] flex items-center justify-center shadow-[0_4px_12px_rgba(20,22,40,0.06)] hover:shadow-[0_10px_22px_rgba(20,22,40,0.12)] transition-shadow"
+                    >
+                      {item.github ? (
+                        <span className="w-full h-full bg-[#0D1117] text-white flex items-center justify-center">
+                          <SiGithub className="w-6 h-6" />
+                        </span>
+                      ) : (
+                        <Image
+                          src={item.src!}
+                          alt={item.label}
+                          width={44}
+                          height={44}
+                          className={`w-full h-full object-cover ${item.imgClass ?? ""}`}
+                        />
+                      )}
+                    </motion.a>
+                  ))}
                 </div>
               </div>
             </div>

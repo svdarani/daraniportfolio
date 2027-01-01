@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { NovaNavbar } from "@/components/layout/NovaNavbar";
@@ -8,6 +9,25 @@ import { NovaFooter } from "@/components/layout/NovaFooter";
 import { experiencesData } from "@/data/experience";
 import { achievementsData } from "@/data/achievements";
 import { FiArrowUpRight, FiCheckCircle } from "react-icons/fi";
+
+const experienceWatermarkLogos: Record<string, { src: string; alt: string }> = {
+  "aakam-shine": {
+    src: "/images/experience/aakam-shine.png",
+    alt: "Aakam Shine logo",
+  },
+  aakam360: {
+    src: "/images/experience/aakam360.png",
+    alt: "Aakam360 logo",
+  },
+  "startnet-ventures": {
+    src: "/images/experience/startnet-ventures.png",
+    alt: "StartNet Ventures logo",
+  },
+  "artza-designs": {
+    src: "/images/experience/artza-designs.png",
+    alt: "Artza Designs logo",
+  },
+};
 
 const filterTabs = [
   "All",
@@ -80,7 +100,9 @@ export default function ExperiencePage() {
         {(activeTab === "All" || activeTab === "Professional Roles" || activeTab === "Education") && (
           <div className="border-t border-[#E1E2E3] mb-20 sm:mb-28">
             <AnimatePresence mode="popLayout">
-              {filteredExperiences.map((item, idx) => (
+              {filteredExperiences.map((item, idx) => {
+                const watermark = experienceWatermarkLogos[item.id];
+                return (
                 <motion.div
                   key={item.id}
                   layout
@@ -88,10 +110,26 @@ export default function ExperiencePage() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.4, delay: idx * 0.05 }}
-                  className="group py-8 sm:py-12 border-b border-[#E1E2E3] flex flex-col md:flex-row md:items-start justify-between gap-4 md:gap-14 transition-colors hover:bg-[#F6F7FA] px-3 sm:px-5 rounded-2xl"
+                  className="group relative overflow-hidden py-8 sm:py-12 border-b border-[#E1E2E3] flex flex-col md:flex-row md:items-start justify-between gap-4 md:gap-14 transition-colors hover:bg-[#F6F7FA] px-3 sm:px-5 rounded-2xl"
                 >
+                  {/* Hover Background Company Logo Watermark */}
+                  {watermark && (
+                    <div
+                      aria-hidden="true"
+                      className="hidden md:flex items-center justify-end pointer-events-none select-none absolute right-8 bottom-6 w-[280px] lg:w-[340px] h-[110px] lg:h-[130px] opacity-0 translate-x-5 scale-95 group-hover:opacity-[0.2] group-hover:translate-x-0 group-hover:scale-100 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] z-0"
+                    >
+                      <Image
+                        src={watermark.src}
+                        alt={watermark.alt}
+                        fill
+                        sizes="340px"
+                        className="object-contain object-right"
+                      />
+                    </div>
+                  )}
+
                   {/* Left Column */}
-                  <div className="max-w-2xl">
+                  <div className="relative z-10 max-w-2xl">
                     <div className="flex items-center gap-2 text-xs text-[#6B6967] uppercase tracking-wider mb-2">
                       <span>{item.type}</span>
                     </div>
@@ -132,11 +170,12 @@ export default function ExperiencePage() {
                   </div>
 
                   {/* Right Column: Period */}
-                  <div className="text-lg sm:text-2xl font-medium text-[#4C4D61] md:text-right whitespace-nowrap self-start md:pt-1">
+                  <div className="relative z-10 text-lg sm:text-2xl font-medium text-[#4C4D61] md:text-right whitespace-nowrap self-start md:pt-1">
                     {item.period}
                   </div>
                 </motion.div>
-              ))}
+                );
+              })}
             </AnimatePresence>
           </div>
         )}
