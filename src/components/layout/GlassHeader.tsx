@@ -13,15 +13,15 @@ import { socialsData } from "@/data/socials";
 export interface NavItem {
   label: string;
   href: string;
-  targetId?: string;
   dividerBefore?: boolean;
 }
 
 export const navItems: NavItem[] = [
-  { label: "About", href: "/about", targetId: "about" },
-  { label: "Skills", href: "/skills", targetId: "skills" },
-  { label: "Experience", href: "/experience", targetId: "experience" },
-  { label: "Projects", href: "/projects", targetId: "works" },
+  { label: "About", href: "/about" },
+  { label: "Skills", href: "/skills" },
+  { label: "Experience", href: "/experience" },
+  { label: "Projects", href: "/projects" },
+  { label: "Contact", href: "/contact" },
   { label: "Resume", href: "/resume", dividerBefore: true },
 ];
 
@@ -41,12 +41,12 @@ export const GlassHeader: React.FC = () => {
   const whatsappUrl = `https://wa.me/${socialsData.phone.replace(/\D/g, "")}`;
 
   const mobileSocials = [
-    { label: "Behance", href: "#works", src: "/images/social/behance.png", external: false },
+    { label: "Behance", href: "/projects", src: "/images/social/behance.png", external: false },
     { label: "GitHub", href: githubUrl, github: true, external: true },
-    { label: "Pinterest", href: "#works", src: "/images/social/pinterest.jpg", external: false },
+    { label: "Pinterest", href: "/projects", src: "/images/social/pinterest.jpg", external: false },
     { label: "Mail", href: `mailto:${socialsData.email}`, src: "/images/social/mail.webp", external: false },
     { label: "LinkedIn", href: linkedinUrl, src: "/images/social/linkedin.jpg", external: true },
-    { label: "Instagram", href: "#contact", src: "/images/social/instagram.jpg", external: false },
+    { label: "Instagram", href: "/contact", src: "/images/social/instagram.jpg", external: false },
     { label: "WhatsApp", href: whatsappUrl, src: "/images/social/whatsapp.jpg", external: true },
   ];
 
@@ -83,19 +83,8 @@ export const GlassHeader: React.FC = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [pathname]);
 
-  const handleItemClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    item: NavItem
-  ) => {
+  const handleItemClick = () => {
     setMenuOpen(false);
-    if (pathname === "/" && item.targetId) {
-      const el = document.getElementById(item.targetId);
-      if (el) {
-        e.preventDefault();
-        el.scrollIntoView({ behavior: "smooth" });
-        setActiveSection(item.label);
-      }
-    }
   };
 
   const isItemActive = (item: NavItem) => {
@@ -159,9 +148,7 @@ export const GlassHeader: React.FC = () => {
                 <Link
                   key={item.label}
                   href={item.href}
-                  onClick={(e: React.MouseEvent<HTMLAnchorElement>) =>
-                    handleItemClick(e, item)
-                  }
+                  onClick={handleItemClick}
                   className="block py-4 first:pt-1 text-[17px] font-medium text-white/95 hover:text-white transition-colors"
                 >
                   {item.label}
@@ -348,10 +335,8 @@ export const GlassHeader: React.FC = () => {
                           )}
                           <Link
                             href={item.href}
-                            onClick={(e: React.MouseEvent<HTMLAnchorElement>) =>
-                              handleItemClick(e, item)
-                            }
-                            className={`relative px-2.5 sm:px-3.5 py-1.5 rounded-full text-[12px] sm:text-[13.5px] leading-none transition-colors duration-200 whitespace-nowrap ${
+                            onClick={handleItemClick}
+                            className={`relative px-2.5 sm:px-3 py-1.5 rounded-full text-[12px] sm:text-[13.5px] leading-none transition-colors duration-200 whitespace-nowrap ${
                               hideOnTiny ? "hidden sm:inline-flex" : "inline-flex"
                             } items-center justify-center ${
                               active
